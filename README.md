@@ -78,4 +78,4 @@ The application will use a cohesive premium design system, responsive layouts, c
 
 All assessments require explicit authorization, defined targets, permitted test methods, rate limits and stop conditions. No testing of third-party or production systems is permitted without documented authorization.
 
-**Current status:** M0 documentation baseline established and Cloudflare-first planning recorded. M1 application, TRACEVEIL portal, assessment runner, runtime protection service and production deployment are not yet claimed to exist.
+**Current status:** M0 documentation baseline complete. M1.0 application foundation scaffold is now present on `phase3-rebuild`: React/Vite shell, Cloudflare Worker health route, pinned toolchain and local setup guide. It is not yet verified by a clean install/build, and authentication, tenant isolation, database schema, documents, AI retrieval, tool actions, TRACEVEIL portal, assessment runner and production deployment are not yet implemented.
