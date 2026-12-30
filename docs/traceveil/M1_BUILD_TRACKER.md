@@ -12,7 +12,7 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration; the previous CI run was cancelled before validation and no workflow run is associated with the current head, so no successful test/build is claimed.
+- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration; the latest workflow run for the current head is queued; no successful test/build is claimed.
 - No D1 migration, working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration or automated M1 security test suite has been implemented yet.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
@@ -131,7 +131,7 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 |---|---|---|
 | 2026-12-30 | M0 documentation baseline and M1 design/specification verified on `phase3-rebuild`. | Architecture, implementation spec, UI/UX system, security matrix and roadmap files. |
 | 2026-12-30 | M1.0 foundation scaffold committed: npm workspace, React/Vite app shell, Cloudflare Worker health route, environment hygiene and local setup guide. | `apps/web/`, root toolchain files and `docs/traceveil/LOCAL_DEVELOPMENT.md`. |
-| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. The prior run was cancelled before validation; no successful workflow result is being claimed. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52810387594). |
+| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. The latest run for the current head is queued; no successful workflow result is being claimed. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52816574459). |
 | 2026-12-30 | Started M1.1 with a responsive workspace shell, Alpha/Beta visual context switcher, primary navigation, honest setup states and empty states. | `apps/web/src/App.tsx` and `apps/web/src/styles.css`; all unfinished capabilities are visibly labelled as preview/in progress. |
 | 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
 | 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
