@@ -3,11 +3,12 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "tertiary" | "danger";
   icon?: ReactNode;
+  block?: boolean;
 };
 
-export function Button({ variant = "secondary", icon, className = "", children, ...props }: ButtonProps) {
+export function Button({ variant = "secondary", icon, block = false, className = "", children, ...props }: ButtonProps) {
   return (
-    <button className={`button button-${variant} ${className}`.trim()} {...props}>
+    <button className={`button button-${variant} ${block ? "button-block" : ""} ${className}`.trim()} {...props}>
       {children}
       {icon && <span aria-hidden="true">{icon}</span>}
     </button>
