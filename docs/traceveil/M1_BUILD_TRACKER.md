@@ -14,6 +14,23 @@ This tracker is the execution record for M1. Update each item only after the rel
 - No M1 web application, Worker API, D1 migration, R2 bucket configuration, authentication flow or automated M1 test suite has been implemented yet.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
+## M0 — Documentation baseline
+
+<details>
+<summary>Verified complete — all M0 deliverables checked</summary>
+
+- [x] Product charter and scope.
+- [x] System architecture and assessment/runtime separation.
+- [x] Security requirements.
+- [x] Governance and Rules of Engagement.
+- [x] Roadmap and architecture decisions.
+- [x] M1 UI/UX design direction and implementation specification.
+- [x] M1 security test matrix.
+
+Each listed document was fetched successfully from the `phase3-rebuild` branch on 2026-12-30. This verifies document presence and the stated planning baseline; it does not claim that M1 code, Cloudflare infrastructure or a deployed application exists.
+
+</details>
+
 ## Build sequence
 
 ### M1.0 — Repository and local development foundation
