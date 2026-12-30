@@ -34,12 +34,12 @@ Each listed document was fetched successfully from the `phase3-rebuild` branch o
 ## Build sequence
 
 ### M1.0 — Repository and local development foundation
-- [ ] Confirm branch and preserve all existing stage material.
-- [ ] Establish the application workspace layout from `M1_IMPLEMENTATION_SPEC.md`.
-- [ ] Pin supported Node.js and package-manager versions.
-- [ ] Add formatting, linting, type-checking and test commands.
-- [ ] Add safe environment-variable examples; ensure real credentials are ignored.
-- [ ] Add a local development guide that does not require Cloudflare credentials for UI work.
+- [x] Confirm work is isolated to `phase3-rebuild`; preserve all existing stage material.
+- [x] Establish the application workspace layout from `M1_IMPLEMENTATION_SPEC.md` (`apps/web`, `packages/*` workspace slots and documentation).
+- [x] Pin Node.js 26 LTS and npm 12.2.3; pin the initial React/Vite/Cloudflare toolchain versions.
+- [ ] Complete formatting, linting, type-checking and test commands (formatting/type-check/build scripts exist; lint and automated test coverage remain to be added).
+- [x] Add safe environment-variable examples; ignore real credentials and local Cloudflare state.
+- [x] Add a local development guide that does not require Cloudflare credentials for UI work.
 - [ ] Verify clean install, lint, type-check and build in a reproducible environment.
 
 **Exit gate:** A clean checkout can install dependencies and run the empty application locally without production secrets.
@@ -126,4 +126,5 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | Date | Update | Evidence |
 |---|---|---|
 | 2026-12-30 | M0 documentation baseline and M1 design/specification verified on `phase3-rebuild`. | Architecture, implementation spec, UI/UX system, security matrix and roadmap files. |
-| 2026-12-30 | Confirmed no M1 application source or infrastructure resources are present in the branch root. | Repository root listing and source-file inspection. |
+| 2026-12-30 | M1.0 foundation scaffold committed: npm workspace, React/Vite app shell, Cloudflare Worker health route, environment hygiene and local setup guide. | `apps/web/`, root toolchain files and `docs/traceveil/LOCAL_DEVELOPMENT.md`. |
+| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. Execution is not yet evidenced; no successful workflow run is being claimed. | `.github/workflows/traceveil-ci.yml`; awaiting a run visible in GitHub Actions. |
