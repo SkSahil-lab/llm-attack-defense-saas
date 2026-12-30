@@ -19,7 +19,7 @@ export function createAuth(env: Env) {
       minPasswordLength: 12,
       maxPasswordLength: 128,
     },
-    plugins: [organization()],
+    plugins: [organization({ allowUserToCreateOrganization: false })],
     advanced: {
       ipAddress: {
         ipAddressHeaders: ["cf-connecting-ip"],

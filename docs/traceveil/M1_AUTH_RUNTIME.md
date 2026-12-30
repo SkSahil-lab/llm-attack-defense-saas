@@ -8,7 +8,7 @@
 ## Implemented
 
 - Better Auth server configuration with the native D1 adapter.
-- Organization plugin registration.
+- Organization plugin registration with self-service organization creation explicitly disabled; Alpha/Beta workspaces will be provisioned through controlled local seed/setup operations.
 - Email/password sign-in configuration with public sign-up disabled.
 - 12-character minimum password length and 128-character maximum.
 - Static `BETTER_AUTH_URL` base URL and trusted origin; do not derive auth origin from an untrusted Host header.
