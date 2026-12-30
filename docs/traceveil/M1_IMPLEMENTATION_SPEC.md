@@ -37,7 +37,7 @@ docs/
   traceveil/            Product and security documentation
 ```
 
-Exact workspace tooling will be selected after checking compatibility with the current Cloudflare Workers/Vite toolchain.
+Use the Cloudflare Vite plugin with React + Vite for the full-stack Worker/static-assets integration. Follow current Cloudflare guidance and verify generated configuration against the installed plugin version. Exact workspace tooling is pinned during implementation.
 
 ## 4. Cloudflare service responsibilities
 
@@ -58,7 +58,7 @@ Hide vector storage behind an interface. Store opaque document/chunk identifiers
 
 ## 5. Identity and authorization
 
-Use a maintained authentication library compatible with Workers and D1; verify the selected version's current support and migration behavior before implementation. Do not invent a home-grown password/session system.
+Use Better Auth as the initial authentication candidate: its current documentation describes native Cloudflare D1 support. Pin and verify the selected package version during implementation. Configure Cloudflare-specific compatibility, read client IP from the trusted `CF-Connecting-IP` header for rate limiting, and use a high-entropy server-only secret. Do not invent a home-grown password/session system. Better Auth's D1 integration uses D1 batch operations because D1 does not support interactive transactions.
 
 Minimum requirements:
 - Passwords handled only by the authentication library using a suitable password hashing scheme.
