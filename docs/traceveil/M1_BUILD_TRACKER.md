@@ -1,7 +1,7 @@
 # M1 Build Tracker — Two-Tenant AI SaaS Target
 
 **Branch:** `phase3-rebuild`  
-**Status:** Planning complete; application implementation not yet started.  
+**Status:** M0 documentation complete; M1.0 scaffold committed; M1.1 interface implementation in progress.  
 **Hosting direction:** Cloudflare-first.  
 **Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
 
@@ -11,7 +11,9 @@ This tracker is the execution record for M1. Update each item only after the rel
 
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
-- No M1 web application, Worker API, D1 migration, R2 bucket configuration, authentication flow or automated M1 test suite has been implemented yet.
+- M1 web application shell and Worker health endpoint are present under `apps/web/`; current screens are explicitly non-persistent previews.
+- No D1 migration, R2 bucket configuration, real authentication, tenant authorization, document ingestion, model integration or automated M1 test suite has been implemented yet.
+- GitHub Actions validation workflow exists, but recent runs remain queued without an assigned runner; no build success is claimed.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
 ## M0 — Documentation baseline
@@ -45,12 +47,12 @@ Each listed document was fetched successfully from the `phase3-rebuild` branch o
 **Exit gate:** A clean checkout can install dependencies and run the empty application locally without production secrets.
 
 ### M1.1 — Premium interface foundation
-- [ ] Build responsive app shell, navigation, organization switcher and account menu.
-- [ ] Implement typography, spacing, surface, border, focus and semantic status tokens.
-- [ ] Build reusable accessible form, button, dialog, table, empty-state and notification components.
-- [ ] Implement sign-in, onboarding and organization workspace screens.
-- [ ] Implement loading, empty, error, denied and success states.
-- [ ] Review wide desktop, laptop and narrow mobile layouts.
+- [x] Build responsive app shell, primary navigation, visual organization switcher and account menu.
+- [ ] Consolidate typography, spacing, surface, border, focus and semantic status tokens into a documented token layer.
+- [ ] Complete reusable accessible form, button, dialog, table, empty-state and notification components (initial button, status, page-heading, empty-state and notice primitives exist).
+- [x] Implement sign-in, onboarding and organization workspace screens as clearly labelled non-persistent UI previews; authentication and persistence are not connected.
+- [ ] Implement and verify loading, empty, error, denied and success states for real API responses.
+- [ ] Review wide desktop, laptop, tablet and narrow mobile layouts.
 
 **Exit gate:** The interface is coherent and usable at all target widths; no fabricated metrics or activity are shown.
 
@@ -129,3 +131,6 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | 2026-12-30 | M1.0 foundation scaffold committed: npm workspace, React/Vite app shell, Cloudflare Worker health route, environment hygiene and local setup guide. | `apps/web/`, root toolchain files and `docs/traceveil/LOCAL_DEVELOPMENT.md`. |
 | 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. The latest run is queued; no successful workflow result is being claimed. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52809286178). |
 | 2026-12-30 | Started M1.1 with a responsive workspace shell, Alpha/Beta visual context switcher, primary navigation, honest setup states and empty states. | `apps/web/src/App.tsx` and `apps/web/src/styles.css`; all unfinished capabilities are visibly labelled as preview/in progress. |
+| 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
+| 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
+
