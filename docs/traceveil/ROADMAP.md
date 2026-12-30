@@ -4,7 +4,6 @@
 **Hosting direction:** Cloudflare-first for the web application and suitable control-plane services; isolated assessment execution is a separate workload.
 
 ## M0 — Product definition, architecture and governance
-<badge></badge>
 **Status: Complete (documentation baseline).**
 
 - [x] Product charter and scope documented.
