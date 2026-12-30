@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local Worker development.
+# Replace this placeholder with a random secret of at least 32 characters.
+# This example value must never be used in a shared or deployed environment.
+BETTER_AUTH_SECRET="local-only-change-this-to-a-random-secret-of-at-least-32-characters"
+BETTER_AUTH_URL="http://localhost:5173"
