@@ -49,3 +49,13 @@ VaultGate may inform runtime protection. Review code, architecture, security pos
 ## ADR-012 — Test quality and evidence
 **Status:** Accepted  
 Every test must be versioned and declare scope, prerequisites, actions, expected evidence, limitations and safety budgets. Separate deterministic security checks from probabilistic model evaluations. A refusal alone is not proof of a security boundary.
+
+## ADR-013 — Better Auth for identity; application-owned authorization for tenant resources
+**Status:** Accepted for M1 implementation; dependency not yet installed  
+Use Better Auth `1.7.32` with its native Cloudflare D1 adapter and Organization plugin as the maintained identity/session and membership foundation. Pin the exact version rather than using `latest`. The plugin supplies organization, membership and invitation primitives plus Owner/Admin/Member roles; it is not the authorization boundary for application data.
+
+Every protected Worker route must independently derive the authenticated user from the validated server session, verify current membership in the requested organization, evaluate the required action, and scope every resource query by that organization. Never trust a browser-selected active organization, role claim, model output or URL organization ID as proof of access. Re-check authorization immediately before mutations and side effects. Alpha/Beta isolation and negative tests are mandatory.
+
+Generate Better Auth's core and plugin schema from the pinned configuration, review the generated SQL, and commit it as a versioned D1 migration. Keep application-owned tables in subsequent migrations. Do not create an unauthenticated or public migration endpoint, run migrations during ordinary requests, or provision a remote D1 database as part of local implementation. Apply remote migrations only after separate owner approval.
+
+Version note: Better Auth's 1.7.2 release fixed a D1 incompatibility in programmatic migration index introspection; the selected 1.7.32 release is later than that fix. Still validate migrations against the actual Worker-bound D1 runtime before treating them as proven.
