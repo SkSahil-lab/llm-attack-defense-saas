@@ -39,7 +39,7 @@ Each listed document was fetched successfully from the `phase3-rebuild` branch o
 - [x] Confirm work is isolated to `phase3-rebuild`; preserve all existing stage material.
 - [x] Establish the application workspace layout from `M1_IMPLEMENTATION_SPEC.md` (`apps/web`, `packages/*` workspace slots and documentation).
 - [x] Pin Node.js 26 LTS and npm 12.2.3; pin the initial React/Vite/Cloudflare toolchain versions.
-- [ ] Complete formatting, linting, type-checking and test commands (formatting/type-check/build scripts exist; lint and automated test coverage remain to be added).
+- [ ] Complete formatting, linting, type-checking and test commands (format/type-check/build/test scripts and three Worker endpoint tests now exist; linting and executed verification remain outstanding).
 - [x] Add safe environment-variable examples; ignore real credentials and local Cloudflare state.
 - [x] Add a local development guide that does not require Cloudflare credentials for UI work.
 - [ ] Verify clean install, lint, type-check and build in a reproducible environment.
@@ -133,4 +133,5 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | 2026-12-30 | Started M1.1 with a responsive workspace shell, Alpha/Beta visual context switcher, primary navigation, honest setup states and empty states. | `apps/web/src/App.tsx` and `apps/web/src/styles.css`; all unfinished capabilities are visibly labelled as preview/in progress. |
 | 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
 | 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
+| 2026-12-30 | Added a Vitest test runner and three deterministic Worker endpoint tests; CI now runs unit tests before the production build. | `apps/web/vitest.config.ts`, `apps/web/worker/index.test.ts`, root and app package scripts; tests are committed but not yet confirmed passing in CI. |
 
