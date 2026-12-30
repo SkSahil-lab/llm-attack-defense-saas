@@ -6,9 +6,9 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   block?: boolean;
 };
 
-export function Button({ variant = "secondary", icon, block = false, className = "", children, ...props }: ButtonProps) {
+export function Button({ type = "button", variant = "secondary", icon, block = false, className = "", children, ...props }: ButtonProps) {
   return (
-    <button className={`button button-${variant} ${block ? "button-block" : ""} ${className}`.trim()} {...props}>
+    <button type={type} className={`button button-${variant} ${block ? "button-block" : ""} ${className}`.trim()} {...props}>
       {children}
       {icon && <span aria-hidden="true">{icon}</span>}
     </button>
