@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  color: #f1f0ed;
+  background: #10131b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --muted: #8f96a6;
+  --line: rgba(210, 218, 235, 0.13);
+  --accent: #c7a978;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+.foundation {
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 76px);
+  background: radial-gradient(ellipse at 78% 18%, rgba(68, 83, 112, 0.24), transparent 42%), linear-gradient(145deg, #10131b 0%, #151a25 58%, #10131b 100%);
+}
+.eyebrow, .brand, .status, .footer-line { font-family: "DM Mono", ui-monospace, monospace; letter-spacing: 0.12em; font-size: 10px; }
+.eyebrow { color: var(--muted); }
+.brand { margin-top: 12px; color: #f1f0ed; font-size: 12px; }
+.brand span { color: var(--accent); padding: 0 8px; }
+.welcome {
+  width: min(760px, 100%);
+  margin: clamp(100px, 18vh, 190px) auto 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(28px, 6vw, 64px);
+  background: linear-gradient(145deg, rgba(31, 38, 52, 0.88), rgba(21, 26, 37, 0.78));
+  box-shadow: 0 32px 100px rgba(0, 0, 0, 0.28);
+}
+.status { color: var(--accent); display: flex; align-items: center; gap: 10px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #86b99c; box-shadow: 0 0 14px rgba(134, 185, 156, 0.6); }
+h1 { margin: 34px 0 18px; font-size: clamp(38px, 6vw, 68px); line-height: 1.08; letter-spacing: -0.055em; }
+h1 em { color: var(--accent); font-style: normal; }
+.welcome p { max-width: 540px; color: #aab0bd; font-size: 15px; line-height: 1.85; }
+.footer-line { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: #727b8d; }
+@media (max-width: 520px) { .welcome { margin-top: 72px; } .footer-line { font-size: 9px; } }
