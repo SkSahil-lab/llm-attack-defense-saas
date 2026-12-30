@@ -71,6 +71,8 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [Roadmap and acceptance criteria](docs/traceveil/ROADMAP.md)
 - [Architecture decisions](docs/traceveil/DECISIONS.md)
 - [UI/UX design system](docs/traceveil/UI_UX_DESIGN_SYSTEM.md)
+- [M1 implementation specification](docs/traceveil/M1_IMPLEMENTATION_SPEC.md)
+- [M1 security test matrix](docs/traceveil/M1_SECURITY_TEST_MATRIX.md)
 
 ## Safety and status
 
