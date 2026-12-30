@@ -4,9 +4,18 @@
 **Hosting direction:** Cloudflare-first for the web application and suitable control-plane services; isolated assessment execution is a separate workload.
 
 ## M0 — Product definition, architecture and governance
+<badge></badge>
 **Status: Complete (documentation baseline).**
 
-Deliverables: product charter and scope; system architecture; security requirements; assessment governance and Rules of Engagement; roadmap and architecture decisions.
+- [x] Product charter and scope documented.
+- [x] System architecture documented, including assessment/runtime separation and runner boundaries.
+- [x] Security requirements documented.
+- [x] Assessment governance and Rules of Engagement documented.
+- [x] Roadmap and architecture decisions documented.
+- [x] M1 premium UI/UX direction and implementation specification added as build preparation.
+- [x] M1 security test matrix and acceptance criteria documented.
+
+**Verification:** All required M0 documents were fetched successfully from `phase3-rebuild` on 2026-12-30. M0 completion means the planning and governance baseline is documented; it does not mean the application or infrastructure has been implemented.
 
 Acceptance: product vs. development-workstream distinction is clear; assessment is first and runtime protection is separate; two-tenant target is defined; hosting and runner boundaries are documented; authorization, evidence handling and safety requirements are explicit; no unbuilt component is claimed to exist.
 
