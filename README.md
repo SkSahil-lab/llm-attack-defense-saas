@@ -25,33 +25,35 @@ Phase 1 and Phase 2 are learning/demo repositories. Their presence is not proof 
 
 ## First realistic assessment target
 
-Build a deliberately small two-tenant AI application:
+Build a real, usable two-tenant AI application:
+- Company Alpha and Company Beta, with separate administrators and employees.
+- Authentication and server-side role-based and tenant authorization.
+- Tenant-separated records and private documents.
+- RAG retrieval with document-level authorization before context assembly.
+- One allowlisted, controlled AI tool.
+- Real API endpoints, persistent data and audit events.
 
-- Company Alpha and Company Beta
-- Separate administrators and employees
-- Authentication and role-based authorization
-- Tenant-separated records and private documents
-- RAG retrieval with document-level authorization
-- One allowlisted, controlled AI tool
-- API endpoints and audit events
+TRACEVEIL will assess this target. It is a test environment, not a second commercial product. Its critical security flows must be real, not UI-only simulations.
 
-TRACEVEIL will assess this target. It is a test environment, not a second commercial product.
+## Hosting direction
 
-## Product capabilities
+Cloudflare-first for the customer-facing application and suitable control-plane services:
+- Workers for the API and potentially static frontend assets.
+- D1 for initial relational metadata.
+- R2 for private uploads and evidence artifacts.
+- Queues or Workflows for asynchronous dispatch after quota/behavior validation.
+- Workers AI and Vectorize are optional candidates, not assumed dependencies.
 
-- Customer organizations, users, projects and AI application inventory
-- Authorized assessment planning and scope enforcement
-- Red-team test execution and blue-team control validation
-- OWASP LLM application risk coverage, plus conventional application/API security
-- RAG, vector retrieval, tool, MCP and agent security testing
-- Isolated hosted runner first; customer-controlled private runner as a later deployment option
-- Findings, evidence, severity, remediation, retesting and reports
-- Runtime protection as a separate later capability, with VaultGate considered as an input
+Cloudflare Free has finite quotas and service eligibility can vary. Verify current account limits before enabling components. The isolated assessment runner is a separate workload; heavy scanners and untrusted test execution do not run inside ordinary Worker requests. No paid resources, domain purchase or public deployment will be enabled without explicit approval.
+
+## Product experience
+
+The application will use a cohesive premium design system, responsive layouts, clear information hierarchy, accessible interaction states and polished onboarding. Visual quality is a requirement alongside real authentication, authorization, persistence, auditability and testability.
 
 ## Development priorities
 
-1. M0 — product charter, architecture, governance and security requirements
-2. M1 — two-tenant demonstration AI application
+1. M0 — product charter, architecture, governance and security requirements (**documentation baseline complete**)
+2. M1 — premium two-tenant demonstration AI application
 3. M2 — TRACEVEIL platform foundation and customer/project workflows
 4. M3 — assessment engine and red-team test packs
 5. M4 — blue-team validation and regression
@@ -68,9 +70,10 @@ TRACEVEIL will assess this target. It is a test environment, not a second commer
 - [Rules of engagement and governance](docs/traceveil/GOVERNANCE_AND_ROE.md)
 - [Roadmap and acceptance criteria](docs/traceveil/ROADMAP.md)
 - [Architecture decisions](docs/traceveil/DECISIONS.md)
+- [UI/UX design system](docs/traceveil/UI_UX_DESIGN_SYSTEM.md)
 
 ## Safety and status
 
-All assessments must have explicit authorization, defined targets, permitted test methods, rate limits and stop conditions. No testing of third-party or production systems is permitted without documented authorization.
+All assessments require explicit authorization, defined targets, permitted test methods, rate limits and stop conditions. No testing of third-party or production systems is permitted without documented authorization.
 
-**Current status:** M0 documentation baseline established. No two-tenant application, assessment runner, runtime protection service or production deployment is claimed to exist yet.
+**Current status:** M0 documentation baseline established and Cloudflare-first planning recorded. M1 application, TRACEVEIL portal, assessment runner, runtime protection service and production deployment are not yet claimed to exist.
