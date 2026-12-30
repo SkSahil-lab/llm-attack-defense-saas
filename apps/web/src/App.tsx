@@ -128,7 +128,7 @@ function App() {
               {notificationsOpen && <div className="topbar-popover"><strong>You're all caught up</strong><p>There are no real workspace notifications yet.</p></div>}
             </div>
             <span className="topbar-divider" />
-            <button className="topbar-avatar" aria-label="Open account menu" onClick={() => setProfileMenu(!profileMenu)}>PV</button>
+            <button className="topbar-avatar" aria-label="Open sign-in preview" onClick={() => selectSection("Sign in")}>PV</button>
           </div>
         </header>
 
