@@ -277,3 +277,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(78, 126, 174, .5
   .assistant-controls { align-items: flex-start; flex-direction: column; }
   .assistant-controls .button { align-self: stretch; }
 }
+
+.wordmark { border: 0; background: transparent; text-align: left; cursor: pointer; }
+.topbar-avatar { border: 0; padding: 0; cursor: pointer; }
