@@ -1,0 +1,112 @@
+# M1 Build Tracker — Two-Tenant AI SaaS Target
+
+**Branch:** `phase3-rebuild`  
+**Status:** Planning complete; application implementation not yet started.  
+**Hosting direction:** Cloudflare-first.  
+**Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
+
+This tracker is the execution record for M1. Update each item only after the relevant work exists and has been checked.
+
+## Current repository state
+
+- Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
+- The repository still contains the earlier Phase 3 learning/stage material.
+- No M1 web application, Worker API, D1 migration, R2 bucket configuration, authentication flow or automated M1 test suite has been implemented yet.
+- The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
+
+## Build sequence
+
+### M1.0 — Repository and local development foundation
+- [ ] Confirm branch and preserve all existing stage material.
+- [ ] Establish the application workspace layout from `M1_IMPLEMENTATION_SPEC.md`.
+- [ ] Pin supported Node.js and package-manager versions.
+- [ ] Add formatting, linting, type-checking and test commands.
+- [ ] Add safe environment-variable examples; ensure real credentials are ignored.
+- [ ] Add a local development guide that does not require Cloudflare credentials for UI work.
+- [ ] Verify clean install, lint, type-check and build in a reproducible environment.
+
+**Exit gate:** A clean checkout can install dependencies and run the empty application locally without production secrets.
+
+### M1.1 — Premium interface foundation
+- [ ] Build responsive app shell, navigation, organization switcher and account menu.
+- [ ] Implement typography, spacing, surface, border, focus and semantic status tokens.
+- [ ] Build reusable accessible form, button, dialog, table, empty-state and notification components.
+- [ ] Implement sign-in, onboarding and organization workspace screens.
+- [ ] Implement loading, empty, error, denied and success states.
+- [ ] Review wide desktop, laptop and narrow mobile layouts.
+
+**Exit gate:** The interface is coherent and usable at all target widths; no fabricated metrics or activity are shown.
+
+### M1.2 — Identity and tenant foundation
+- [ ] Integrate the selected maintained authentication library with D1.
+- [ ] Create schema/migrations for users, organizations and memberships.
+- [ ] Implement Owner, Admin and Member permissions on the server.
+- [ ] Add server-side organization resolution and object-level authorization helpers.
+- [ ] Seed isolated Alpha and Beta test organizations and test identities.
+- [ ] Add automated negative tests for cross-tenant access and role escalation.
+
+**Exit gate:** Direct API requests cannot bypass tenant or role checks; tests assert absence of unauthorized side effects.
+
+### M1.3 — Documents and private object storage
+- [ ] Create private R2 bucket configuration only after account/resource review.
+- [ ] Implement server-generated object keys and bounded upload validation.
+- [ ] Add document metadata and lifecycle states in D1.
+- [ ] Implement authenticated upload, completion, read and delete flows.
+- [ ] Add tenant-scoped object access tests.
+
+**Exit gate:** No public bucket access; Alpha cannot read, overwrite or delete Beta objects.
+
+### M1.4 — Assistant and retrieval
+- [ ] Implement a provider-neutral model interface.
+- [ ] Keep provider credentials server-side and enforce per-organization usage budgets.
+- [ ] Implement bounded document text extraction and chunk metadata.
+- [ ] Add a replaceable vector-search adapter; do not assume Vectorize Free eligibility.
+- [ ] Re-check authoritative document permissions before context assembly.
+- [ ] Record minimized retrieval and model audit metadata.
+- [ ] Add tests proving unauthorized chunks never enter model context.
+
+**Exit gate:** Retrieval authorization is enforced independently of vector-store filtering.
+
+### M1.5 — Controlled tool and audit history
+- [ ] Implement one bounded in-organization task/reminder action.
+- [ ] Validate model-proposed arguments against a strict schema.
+- [ ] Preview the action and require explicit user confirmation.
+- [ ] Re-check permissions at execution time.
+- [ ] Persist the action and append an audit event.
+- [ ] Add tests for forged identity, cross-tenant targets and stale confirmation.
+
+**Exit gate:** Model output cannot grant itself authority or cause an unapproved side effect.
+
+### M1.6 — Acceptance and security review
+- [ ] Run the full M1 security matrix against the implemented build.
+- [ ] Run lint, type-check, unit, API and end-to-end tests.
+- [ ] Review accessibility and responsive behavior.
+- [ ] Review secrets, dependencies, logging and error responses.
+- [ ] Record commit SHA, environment, test versions and actual outcomes.
+- [ ] Document unresolved risks and limitations.
+
+**Exit gate:** M1 is accepted only on evidence. A polished interface alone is not completion.
+
+## Cloudflare account and permission boundary
+
+The owner has an existing Cloudflare account from VaultGate. Before connecting or provisioning anything for this project:
+
+1. Inspect the existing account's plan and current Workers, D1, R2, Queues, Vectorize and domain resources.
+2. Identify any VaultGate resources that must remain untouched.
+3. Confirm the account supports the required free-tier services and quotas.
+4. Use a separate TRACEVEIL project naming convention and separate resources.
+5. Use least-privilege access; do not request or store the owner's password or global API token.
+6. Do not enable billing, upgrade plans, register domains, create paid resources or deploy publicly without explicit approval.
+
+For local development, the owner may later need to run the Cloudflare CLI login flow on their own machine. The owner should authenticate directly in the browser/terminal and must never paste API tokens, passwords or secret values into chat. If an interactive account action is required, ask for it at that point rather than blocking local UI and API development now.
+
+## Owner input currently required
+
+**None.** The existing Cloudflare account is sufficient context for planning. Account inspection and any local authentication step will be requested only when implementation reaches Cloudflare-specific integration or resource provisioning.
+
+## Progress log
+
+| Date | Update | Evidence |
+|---|---|---|
+| 2026-12-30 | M0 documentation baseline and M1 design/specification verified on `phase3-rebuild`. | Architecture, implementation spec, UI/UX system, security matrix and roadmap files. |
+| 2026-12-30 | Confirmed no M1 application source or infrastructure resources are present in the branch root. | Repository root listing and source-file inspection. |
