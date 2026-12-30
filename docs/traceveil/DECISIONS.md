@@ -12,7 +12,7 @@ Build the AI security assessment workflow first. Runtime protection is a connect
 
 ## ADR-003 — Two-tenant AI application as the first assessment target
 **Status:** Accepted  
-Build a controlled demo with Alpha and Beta tenants, admin/employee roles, authentication, private documents, RAG and one controlled tool. TRACEVEIL will assess this target; it is not a second product.
+Build a real, usable application with Alpha and Beta tenants, admin/employee roles, authentication, private documents, RAG and one controlled tool. TRACEVEIL will assess this target; it is not a second commercial product.
 
 ## ADR-004 — Preserve historical Phase 3 work
 **Status:** Accepted  
@@ -20,20 +20,32 @@ Keep the existing main branch and prior experiments intact. Rebuild on `phase3-r
 
 ## ADR-005 — Hosted runner first; private runner later
 **Status:** Accepted as roadmap direction  
-Start with a secure hosted-runner design for controlled, reachable targets. Design a customer-controlled private runner later for private networks. Both require isolation, scope enforcement and auditability.
+Use a secure hosted-runner design for controlled, reachable targets. Design a customer-controlled private runner later. Both require isolation, scope enforcement and auditability. The runner must not execute inside ordinary Workers request handlers.
 
-## ADR-006 — Free-first, local-first development
+## ADR-006 — Free-first development with explicit cost gates
 **Status:** Accepted  
-Prefer free/open-source tools and local development. Keep early components compatible with a CPU-only 8 GB RAM environment. Revisit paid infrastructure only when there is a concrete need and explicit approval.
+Prefer free/open-source tools and free-tier services where suitable. Keep local development possible and early work compatible with a CPU-only 8 GB RAM machine. Free quotas are finite and may change. Do not enable paid plans, paid model usage, domains or billable resources without explicit approval.
 
-## ADR-007 — Proposed implementation stack
+## ADR-007 — Cloudflare-first hosting direction
+**Status:** Accepted as hosting direction; service choices subject to validation  
+Use Cloudflare for the web application and suitable edge/control-plane services. Initial candidates are Workers for API and static assets, D1 for relational metadata, R2 for private files/evidence, and Queues or Workflows for asynchronous dispatch. Verify current account eligibility, quotas, pricing and technical constraints before enabling each service. Workers are not the isolated assessment runner.
+
+## ADR-008 — D1 rather than PostgreSQL for the initial Cloudflare-native control plane
 **Status:** Provisional  
-React + TypeScript, FastAPI, PostgreSQL and pgvector for demo retrieval, Ollama for local model experiments, pytest/HTTPX for tests, Docker Compose for local orchestration and GitHub Actions for CI. Reassess before M1 implementation.
+D1 is the simplest Cloudflare-native relational starting point and is SQLite-based, not PostgreSQL. Design portable data-access boundaries and avoid PostgreSQL-only assumptions. Revisit if relational workload, concurrency, query needs or future portability justify an external PostgreSQL service. Do not introduce a paid database dependency without approval.
 
-## ADR-008 — VaultGate relationship
+## ADR-009 — Provider-neutral AI and vector retrieval
+**Status:** Accepted  
+Keep model inference and vector retrieval behind interfaces. Workers AI and Vectorize may be evaluated, but neither is a hard dependency until quota, eligibility, quality, cost and operational fit are confirmed. Local Ollama remains useful for development. Document ACL checks occur before context assembly regardless of vector provider.
+
+## ADR-010 — Premium UX with real security behavior
+**Status:** Accepted  
+The product must have a deliberate, polished and responsive interface, not a generic admin template. Visual quality does not replace real authentication, authorization, persistence, auditability or security testing. Critical flows must not be mock-only.
+
+## ADR-011 — VaultGate relationship
 **Status:** Accepted for evaluation; integration not yet approved or implemented  
 VaultGate may inform runtime protection. Review code, architecture, security posture and compatibility before deciding what to reuse. Do not copy it into TRACEVEIL without review.
 
-## ADR-009 — Test quality and evidence
+## ADR-012 — Test quality and evidence
 **Status:** Accepted  
 Every test must be versioned and declare scope, prerequisites, actions, expected evidence, limitations and safety budgets. Separate deterministic security checks from probabilistic model evaluations. A refusal alone is not proof of a security boundary.
