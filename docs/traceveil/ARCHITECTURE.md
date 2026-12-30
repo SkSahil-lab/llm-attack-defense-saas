@@ -1,120 +1,135 @@
 # TRACEVEIL System Architecture
 
-**Status:** Initial architecture baseline  
-**Implementation:** Proposed; components are not yet built unless separately documented.
+**Status:** Cloudflare-first architecture direction accepted for planning; implementation is not yet built.
+**Hosting direction:** Cloudflare for the customer-facing web application and suitable control-plane services. Security-critical assessment execution remains a separately isolated workload.
 
-## High-level structure
+## 1. Product boundary
 
-TRACEVEIL is designed around a control plane, isolated assessment execution, evidence management and a separate future runtime-protection capability.
+TRACEVEIL is the commercial AI application security assessment platform. Phase 3 is the workstream building TRACEVEIL.
+
+The first assessment target is a separate, realistic two-tenant AI SaaS application. It exists so TRACEVEIL can test real authentication, authorization, data access, RAG, tool execution and audit behavior. It is not a substitute for TRACEVEIL's own customer-facing product.
+
+## 2. Logical architecture
 
 ```mermaid
 flowchart TD
-    C[Customer users] --> UI[TRACEVEIL web portal]
-    UI --> API[Control-plane API]
-    API --> IAM[Identity, roles and tenant policy]
-    API --> DB[(PostgreSQL control data)]
-    API --> ORCH[Assessment orchestrator]
-    ORCH --> HR[Isolated hosted runner]
-    ORCH -. later .-> PR[Customer private runner]
-    HR --> ENG[Assessment and validation engines]
-    PR --> ENG
-    ENG --> EV[Evidence and findings service]
-    EV --> DB
-    EV --> OBJ[(Encrypted evidence storage)]
-    UI --> REP[Reports and remediation workflow]
-    RP[Customer AI application traffic] -. later integration .-> RT[Runtime protection component]
-    RT -. evaluate reuse .-> VG[VaultGate review/integration]
+  U[Customer users] --> W[Premium web application]
+  W --> CF[Cloudflare edge]
+  CF --> API[Workers control-plane API]
+  API --> AUTH[Authentication and authorization]
+  API --> D1[(D1 control data)]
+  API --> R2[(R2 files and evidence)]
+  API --> Q[Queue / workflow dispatch]
+  Q --> RUN[Isolated assessment runner]
+  RUN --> TEST[Versioned test packs]
+  TEST --> TARGET[Authorized customer target]
+  RUN --> RESULT[Structured results]
+  RESULT --> D1
+  RESULT --> R2
+  W --> REPORT[Findings and reports]
+  TARGET --> AI[Model provider / Workers AI / local model]
+  TARGET --> VEC[Vector retrieval service]
 ```
 
-## Main components
+## 3. Cloudflare-first hosting plan
 
-### Customer portal
-Organization/user administration; project and target management; assessment scope and approval display; scan status, findings and evidence; remediation, retest history, report access and usage visibility.
+| Layer | Initial direction | Important boundary |
+|---|---|---|
+| Frontend | React + TypeScript static assets served through Cloudflare Workers (or Pages if deployment workflow proves simpler) | UI is not a security boundary; every operation is authorized by the API |
+| API/control plane | Cloudflare Workers, using TypeScript and a lightweight router such as Hono | Request handlers stay short; no long-running scans or arbitrary code execution |
+| Relational data | Cloudflare D1 (SQLite) for early organization, user, project, target, job and finding metadata | D1 is not PostgreSQL; schema and query design must account for SQLite/D1 semantics |
+| File and evidence storage | Cloudflare R2 | Private buckets, short-lived access, strict tenant authorization, content limits, malware-aware handling and retention controls |
+| Async dispatch | Cloudflare Queues or Workflows after quota and retry behavior are verified | Queue messages are untrusted input; idempotency, deduplication and bounded retries are required |
+| AI inference | Provider abstraction; Workers AI can be an optional hosted provider, with local Ollama for development | Never assume free allocation is unlimited; keep provider keys server-side and enforce budgets |
+| Vector retrieval | Provider-neutral interface; evaluate Vectorize eligibility/quotas before selecting it | Do not make core authorization depend on vector metadata; enforce document ACLs before context assembly |
+| Assessment execution | Separate disposable isolated runner, not a normal Worker request | No customer assessment code or untrusted payloads execute in the control plane |
+| CI and source control | GitHub Actions and repository security checks | Secrets are stored in CI secret storage, never committed |
 
-### Control-plane API
-Authenticates requests and authorizes every operation; enforces tenant boundaries; validates target scope; creates jobs; applies quotas, rate limits and approval gates; records administrative events. Untrusted assessment payloads must not execute inside the web/API process.
+### Cloudflare plan and cost guardrails
 
-### Assessment orchestrator
-Accepts only approved jobs; resolves approved targets and test profiles; applies time, request, concurrency and cost budgets; dispatches to isolated runners; tracks lifecycle, cancellation and timeout; collects validated results.
+Cloudflare Free is a useful starting point, not a promise of unlimited production hosting. Published free-plan quotas and feature eligibility can change. Before enabling a service, confirm current account eligibility and quotas in the Cloudflare dashboard and official pricing documentation.
 
-### Hosted runner
-A disposable, isolated execution environment managed by TRACEVEIL.
+- Keep the first deployment within Free-tier allocations where practical.
+- Do not enable paid services, Workers Paid, paid model usage, domain registration or other billable resources without explicit approval.
+- Set hard application-level request, storage, model-token/usage, concurrency and assessment budgets.
+- Add usage visibility and stop thresholds before allowing customer workloads.
+- Avoid automatic upgrades or unbounded retries.
+- Treat Vectorize as optional until current plan eligibility is confirmed; keep a replaceable vector-store interface.
+- Keep a local development path so a Cloudflare account or quota issue does not block all engineering work.
 
-Required safeguards:
-- No access to control-plane secrets or other customers' data.
-- Restricted outbound network access and target allowlists.
-- DNS/IP validation and protections against SSRF and DNS rebinding.
-- CPU, memory, disk, time, request and concurrency limits.
-- No privileged container mode; minimal filesystem and permissions.
-- Short-lived credentials and per-job identity.
-- Safe handling of malicious responses and artifacts.
-- Cleanup after job completion.
+Cloudflare Workers have request CPU and memory limits. They are suitable for edge APIs and orchestration, not for heavy security scanners, long-running model evaluations or executing hostile test payloads. Those workloads belong in a separately isolated runner with explicit resource and network controls.
 
-A customer private runner is a later capability. It needs authenticated job exchange, signed configuration and narrowly scoped connectivity.
+## 4. Control-plane components
 
-### Assessment and validation engines
-A modular, versioned test-pack system covering:
-- Conventional web/API and identity security
-- Tenant isolation and object-level authorization
-- Prompt injection and instruction hierarchy
-- RAG ingestion, retrieval authorization, poisoning and deletion
-- Tool, MCP and agent permissions and side effects
-- Sensitive data, privacy and output handling
-- Model/provider configuration and dependency supply chain
-- Resource consumption, abuse and availability
-- Infrastructure and deployment configuration
+### Customer web application
+A polished, responsive SaaS experience for organization setup, users and roles, projects, target inventory, authorization and scope, assessment history, findings, evidence, remediation, retests, reports and usage.
 
-Each test pack declares version, purpose, prerequisites, permitted actions, expected evidence, severity rationale, safety limits and known limitations.
+### Workers API
+Authenticates and authorizes every operation; validates organization and project ownership; checks target scope and approvals; applies quotas and rate limits; creates jobs; records audit events. Never trusts tenant IDs or role claims supplied only by the browser.
 
-### Findings and evidence service
-Each finding should capture a unique finding/test ID, target asset, affected project, test-pack and engine versions, timestamp, execution context, reproducible steps, redacted evidence, observed impact, confidence, severity rationale, limitations, remediation and retest status.
+### Identity and tenant authorization
+Use a maintained authentication approach compatible with the selected deployment. Define organization membership, roles, session lifecycle, recovery, MFA strategy and account lifecycle. Enforce object-level authorization on every API route and every file/report access. Add database-level defense in depth where supported.
 
-Evidence is minimized, access-controlled, encrypted in deployed environments and subject to retention/deletion policy.
+### Job orchestration
+Accept only approved assessment requests. Store an immutable scope snapshot, test profile version, budget, initiator and approval record. Dispatch an opaque job reference to the runner. Support idempotency, timeout, cancellation, retry policy and terminal states.
 
-### Data stores
-- PostgreSQL for organizations, users, roles, projects, target metadata, jobs and findings.
-- pgvector for the demo application's RAG retrieval; it is not mandatory for TRACEVEIL's own control-plane database.
-- Encrypted object storage for larger evidence artifacts when needed.
+### Isolated assessment runner
+A separately deployed, disposable environment with:
+- Per-job identity and short-lived credentials.
+- Explicit target allowlists and outbound network restrictions.
+- DNS resolution and IP validation to resist SSRF and DNS rebinding.
+- No access to control-plane secrets or unrelated tenant data.
+- CPU, memory, disk, process, time, request and concurrency budgets.
+- Minimal filesystem and permissions; no privileged container mode.
+- Safe artifact handling, redaction and cleanup.
+- Signed or authenticated job/result exchange.
 
-Tenant ownership is enforced server-side, never trusted from client-supplied tenant IDs. Database row-level security may provide defense in depth but does not replace application authorization tests.
+A private customer runner is a later capability and requires its own threat model and secure job protocol.
 
-### Runtime protection — separate later component
-Runtime protection is not assessment execution. It will be a separately deployable service or integration that inspects configured traffic, applies policies and emits events. VaultGate is a candidate source of prior implementation ideas. Review code, API compatibility, data handling, latency, failure behavior, tenant isolation and security before integration.
+## 5. Assessment engine and evidence
 
-## Two-tenant demonstration application
+Test packs are modular and versioned. Initial categories include:
+- Authentication, sessions, RBAC, tenant isolation and object-level authorization.
+- Conventional web/API security.
+- Direct and indirect prompt injection.
+- RAG ingestion, retrieval authorization, poisoning and deletion.
+- Tool/MCP/agent permissions and side effects.
+- Sensitive data, privacy and output handling.
+- Model/provider configuration and dependency supply chain.
+- Abuse, resource consumption, availability and cost controls.
+- Infrastructure and deployment configuration.
 
-The first target includes Alpha and Beta organizations; admin and employee roles; secure authentication and session/token handling; tenant-scoped users, documents and records; document upload and RAG retrieval with authorization checks; one controlled tool with explicit allowlisted operations and validated inputs; and audit events for login, document access and tool execution.
+Each test declares purpose, prerequisites, scope, permitted actions, expected evidence, safety budget, severity rationale and known limitations. Deterministic security checks and probabilistic model evaluations are reported separately.
 
-Use synthetic seed data so cross-tenant tests are observable without real customer information.
+A finding records test and engine versions, target asset, timestamp, execution context, reproducible steps, redacted evidence, observed impact, confidence, severity rationale, limitations, remediation and retest status. Evidence is minimized, tenant-scoped, access-controlled, encrypted where stored and subject to retention/deletion policy.
 
-## Proposed technology choices
+## 6. First realistic assessment target — two-tenant AI SaaS
 
-These are initial defaults to validate during implementation, not immutable commitments.
+Build a usable application with:
+- Company Alpha and Company Beta, each with separate administrators and employees.
+- Authentication, session handling and server-side role/tenant authorization.
+- Organization-scoped records and private document uploads.
+- RAG assistant with document-level ACL checks before content enters model context.
+- One useful but tightly controlled tool with allowlisted operations and validated arguments.
+- Audit events for authentication, document access, retrieval, tool invocation and administrative changes.
+- Synthetic seed data and separate test accounts for both tenants.
+- A real API and persistent database; no mock-only security-critical flows.
 
-| Layer | Initial candidate |
-|---|---|
-| Web UI | React + TypeScript |
-| API | Python + FastAPI |
-| Relational data | PostgreSQL |
-| Vector retrieval for demo | pgvector |
-| Local model experiments | Ollama |
-| API/application tests | pytest + HTTPX |
-| AI test frameworks | Selected use of Garak, PyRIT, Promptfoo and custom tests |
-| API security checks | OWASP ZAP where appropriate |
-| Static/dependency/secret checks | Bandit, Semgrep, pip-audit, OSV-Scanner, Gitleaks |
-| Local orchestration | Docker Compose |
-| CI | GitHub Actions |
+The interface should feel like a credible premium SaaS product, while the underlying authorization and data paths remain real and testable.
 
-Keep early development compatible with a CPU-only machine and 8 GB RAM. Large models, Kubernetes and paid cloud services are not prerequisites for M0 or M1.
+## 7. Runtime protection — separate later capability
 
-## Architecture principles
+Runtime protection is not assessment execution. It will be a separately deployable service or integration for configured request/response inspection, policy enforcement and security-event monitoring. VaultGate is a candidate source of prior work, not an assumed dependency. Review its code, data handling, API compatibility, tenant isolation, latency, failure behavior and security posture before any integration decision.
 
-1. Enforce tenant isolation server-side and test it at object level.
-2. Execute assessment jobs outside the control plane.
-3. Scope, budget and audit every test.
-4. Give runners minimum required data and credentials.
-5. Version test packs and produce structured results.
-6. Separate deterministic checks from probabilistic LLM evaluations.
-7. Treat customer evidence as sensitive data.
-8. Keep runtime protection separate with its own failure/latency design.
-9. Assess TRACEVEIL's own security continuously.
+## 8. Architecture principles
+
+1. Tenant isolation is enforced server-side and tested at object level.
+2. Cloudflare Workers handle edge/API workloads, not arbitrary scanner execution.
+3. Every assessment is authorized, scoped, budgeted and audited.
+4. Runners receive minimum required data and credentials.
+5. Evidence is minimized and protected as sensitive customer data.
+6. Vector search never substitutes for document authorization.
+7. Deterministic checks are distinguished from probabilistic model evaluations.
+8. Runtime protection remains separate with explicit latency and failure semantics.
+9. Free-tier assumptions are verified and protected by usage caps.
+10. No component is described as implemented until it exists and has been verified.
