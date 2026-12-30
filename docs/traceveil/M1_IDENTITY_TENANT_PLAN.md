@@ -1,6 +1,6 @@
 # M1.2 Identity and Tenant Foundation — Implementation Plan
 
-**Status:** Design reviewed; implementation not yet started.  
+**Status:** Design reviewed; Better Auth runtime scaffold committed; D1 schema, session lifecycle and tenant authorization remain unimplemented.  
 **Target branch:** `phase3-rebuild`  
 **Database direction:** Cloudflare D1, local-first until owner approves remote resources.  
 **Authentication:** Better Auth 1.7.32, native D1 adapter, Organization plugin.
@@ -54,8 +54,8 @@ The Better Auth Organization plugin's default role semantics are not assumed to 
 
 ## 4. Schema and migration sequence
 
-1. Add the exact Better Auth version and Organization plugin dependency.
-2. Create a server-only auth configuration that receives D1 and the secret from Worker environment bindings; never bundle secrets into the client.
+1. Add the exact Better Auth version and Organization plugin dependency. (Completed: `better-auth@1.7.32` is pinned.)
+2. Create a server-only auth configuration that receives D1 and the secret from Worker environment bindings; never bundle secrets into the client. (Scaffold completed; it fails closed until all required bindings are present.)
 3. Generate the Better Auth core and Organization plugin schema using the pinned package configuration.
 4. Review generated table/column names, constraints, indexes and timestamp representation against the package version.
 5. Commit the generated auth schema as the first D1 migration; do not hand-guess Better Auth's schema.
@@ -63,7 +63,7 @@ The Better Auth Organization plugin's default role semantics are not assumed to 
 7. Keep all migrations checked into source control. Local migration execution must be reproducible.
 8. Do not create remote D1 resources or apply remote migrations without explicit owner approval.
 
-The Better Auth documentation supports schema generation for the built-in Kysely adapter and programmatic migration for serverless environments. Do not expose the latter through an unauthenticated route. Better Auth 1.7.2 fixed a D1-specific migration introspection issue; the pinned 1.7.32 version is later, but an actual Worker-bound D1 test remains required.
+The Better Auth documentation supports SQL schema generation for the built-in Kysely adapter and programmatic migration for serverless environments. Do not expose programmatic migration through an unauthenticated route. Issue #10551 reported a D1-specific migration introspection failure and was marked resolved through PR #10875 in August 2026. The pinned 1.7.32 version is later, but an actual Worker-bound D1 test remains required.
 
 ## 5. Test fixtures
 

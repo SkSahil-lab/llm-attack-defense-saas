@@ -51,7 +51,7 @@ VaultGate may inform runtime protection. Review code, architecture, security pos
 Every test must be versioned and declare scope, prerequisites, actions, expected evidence, limitations and safety budgets. Separate deterministic security checks from probabilistic model evaluations. A refusal alone is not proof of a security boundary.
 
 ## ADR-013 — Better Auth for identity; application-owned authorization for tenant resources
-**Status:** Accepted for M1 implementation; dependency not yet installed  
+**Status:** Accepted and dependency pinned; runtime scaffold committed  
 Use Better Auth `1.7.32` with its native Cloudflare D1 adapter and Organization plugin as the maintained identity/session and membership foundation. Pin the exact version rather than using `latest`. The plugin supplies organization, membership and invitation primitives plus Owner/Admin/Member roles; it is not the authorization boundary for application data.
 
 Every protected Worker route must independently derive the authenticated user from the validated server session, verify current membership in the requested organization, evaluate the required action, and scope every resource query by that organization. Never trust a browser-selected active organization, role claim, model output or URL organization ID as proof of access. Re-check authorization immediately before mutations and side effects. Alpha/Beta isolation and negative tests are mandatory.

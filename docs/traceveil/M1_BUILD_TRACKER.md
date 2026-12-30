@@ -1,7 +1,7 @@
 # M1 Build Tracker — Two-Tenant AI SaaS Target
 
 **Branch:** `phase3-rebuild`  
-**Status:** M0 documentation complete; M1.0 scaffold committed; M1.1 interface implementation in progress; M1.2 design reviewed, implementation not yet started.  
+**Status:** M0 documentation complete; M1.0 scaffold committed; M1.1 interface implementation in progress; M1.2 auth runtime scaffold committed, D1 schema and authorization implementation pending.  
 **Hosting direction:** Cloudflare-first.  
 **Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
 
@@ -11,9 +11,9 @@ This tracker is the execution record for M1. Update each item only after the rel
 
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
-- M1 web application shell and Worker health endpoint are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Three deterministic Worker health/unknown-route tests and the CI workflow are committed; the current GitHub Actions run remains queued, so no test/build success is claimed.
-- No D1 migration, R2 bucket configuration, real authentication, tenant authorization, document ingestion, model integration or automated M1 security test suite has been implemented yet.
+- M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
+- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration; the latest CI status still needs rechecking, and no successful test/build is claimed.
+- No D1 migration, working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration or automated M1 security test suite has been implemented yet.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
 ## M0 — Documentation baseline
@@ -59,7 +59,7 @@ Each listed document was fetched successfully from the `phase3-rebuild` branch o
 ### M1.2 — Identity and tenant foundation
 - [x] Select Better Auth 1.7.32 with native D1 adapter and Organization plugin; record schema and migration strategy.
 - [x] Define server-side identity, membership, role and resource-scope invariants and the initial role/action matrix.
-- [ ] Install and pin Better Auth dependencies in the application.
+- [x] Install and pin Better Auth 1.7.32 in the application.
 - [ ] Generate and review the Better Auth core and Organization plugin D1 schema.
 - [ ] Create application-owned schema/migrations for tenant resources.
 - [ ] Implement server-side session resolution, organization membership and permission helpers.
@@ -136,4 +136,4 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
 | 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
 | 2026-12-30 | Added a Vitest test runner and three deterministic Worker endpoint tests; CI now runs unit tests before the production build. | `apps/web/vitest.config.ts`, `apps/web/worker/index.test.ts`, root and app package scripts; tests are committed but not yet confirmed passing in CI. |
-| 2026-12-30 | Selected Better Auth 1.7.32 and documented D1 schema generation, server-side tenant authorization, role policy, local-only test fixtures and negative-test exit criteria. No auth package, D1 migration or Cloudflare resource has been created yet. | `docs/traceveil/DECISIONS.md` ADR-013 and `docs/traceveil/M1_IDENTITY_TENANT_PLAN.md`; official Better Auth database, organization and release documentation reviewed. |
+| 2026-12-31 | Pinned Better Auth 1.7.32; added a guarded Worker auth handler, React auth client scaffold, disabled public sign-up, configured Cloudflare client-IP extraction and added a fail-closed missing-configuration test. No D1 schema or working sign-in lifecycle yet. | `apps/web/worker/auth.ts`, `apps/web/worker/index.ts`, `apps/web/src/lib/auth-client.ts`, `apps/web/worker/index.test.ts`, `docs/traceveil/M1_AUTH_RUNTIME.md`. |
