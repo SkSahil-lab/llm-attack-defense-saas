@@ -12,7 +12,7 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration; the latest CI status still needs rechecking, and no successful test/build is claimed.
+- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration; the previous CI run was cancelled before validation and no workflow run is associated with the current head, so no successful test/build is claimed.
 - No D1 migration, working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration or automated M1 security test suite has been implemented yet.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
