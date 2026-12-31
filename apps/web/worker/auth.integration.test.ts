@@ -34,7 +34,7 @@ async function seedCredentialUser() {
   )
     .bind(
       crypto.randomUUID(),
-      testEmail,
+      userId,
       "credential",
       userId,
       passwordHash,
