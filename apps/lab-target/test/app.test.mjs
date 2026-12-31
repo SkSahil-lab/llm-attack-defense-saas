@@ -195,7 +195,7 @@ test("rejects oversized and non-JSON request bodies", async () => {
   assert.equal(wrongType.status, 415);
 });
 
-test("vulnerable lab modes require explicit opt-in and the server binds to loopback", () => {
+test("vulnerable lab modes require explicit opt-in", () => {
   assert.equal(assertSafeLabMode("secure", {}), "secure");
   assert.throws(
     () => assertSafeLabMode("vulnerable-rag-leak", {}),
