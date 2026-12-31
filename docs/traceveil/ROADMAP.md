@@ -51,7 +51,7 @@ Acceptance: attack and defense test manifests can be validated and normalized wi
 
 ## M3 — Isolated assessment runner and evidence boundary
 
-**Status: Partial.** An Ed25519-signed, tenant-bound job-envelope validator checks canonical signatures, scope hashes, positive target/test allowlists, expiry, replay nonces and zero-spend defaults. An in-process synthetic job executor enforces signed paths, methods, request/time budgets and returns evidence digests. CI run 52976132555 passed 14 job-envelope and 9 job-executor tests within 52 assessment-core tests. The in-memory nonce store and executor are test-only; no isolated runner, durable replay store or production evidence boundary exists.
+**Status: Partial.** An Ed25519-signed, tenant-bound job-envelope validator checks canonical signatures, scope hashes, positive target/test allowlists, expiry, replay nonces and zero-spend defaults. The synthetic job executor enforces signed paths, methods, request/time budgets and returns evidence digests. A Docker sandbox prototype runs the executor as non-root with a read-only filesystem, dropped capabilities, resource limits and a loopback-only network namespace shared with the synthetic target. CI run 52977703847 passed secure and three vulnerable container modes, alongside 52 core tests. This is not a production customer runner: durable replay/evidence stores, credential brokering and controlled remote-target egress remain unimplemented.
 
 Build the security-critical execution boundary before running engines or enabling customer assessments.
 
