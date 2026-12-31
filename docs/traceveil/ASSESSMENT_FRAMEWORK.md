@@ -8,7 +8,7 @@
 
 TRACEVEIL assesses the security of an authorized application environment as a whole. AI-specific testing is one domain within broader application security. The product must identify weaknesses in conventional web applications, APIs, AI/agent integrations, cloud infrastructure and software supply chains, then correlate independently supported findings into understandable attack paths.
 
-This document defines intended assessment taxonomy and evidence requirements. It does not claim that any test pack, scanner integration, cloud connector or attack-path engine is already implemented.
+This document defines the integrated attack-assessment and defense-validation taxonomy and evidence requirements. It does not claim that any test pack, scanner integration, defensive validator, cloud connector or attack-path engine is already implemented.
 
 ## 2. Assessment domains and reference frameworks
 
@@ -24,9 +24,17 @@ Reference frameworks are guidance and traceability anchors. A mapped test does n
 
 ## 3. Test-pack design contract
 
-Every test case must declare its stable ID, title, domain and test-pack version; framework/control mapping and mapping version; asset types and prerequisites; authorization and scope requirements; test class; permitted/prohibited actions and budgets; expected outcomes; required evidence; severity rationale; confidence model; limitations; and safe cleanup/retest procedure.
+Every test case must declare its stable ID, title, domain and test-pack version; framework/control mapping and mapping version; asset types and prerequisites; authorization and scope requirements; test class (attack, defense_control, paired_validation, regression or observation); permitted/prohibited actions and budgets; expected outcomes; required evidence; severity rationale; confidence model; limitations; and safe cleanup/retest procedure. Attack outcome, control outcome, detection outcome and test execution status are separate result dimensions. A successful attack test may be a correctly executed test that produces a finding; do not equate test pass/fail with target security.
 
 Tests default to non-destructive behavior. Any action that can alter data, invoke a consequential tool, send a message, affect availability or incur cost requires separate approval. Scope enforcement and network restrictions must be implemented outside the test prompt and outside browser-only controls.
+
+### 3A. Attack-and-defense pairing
+
+Each attack scenario should map to the relevant defensive controls and validation tests where a meaningful relationship exists. Record the relationship as paired, partial, related or no_direct_control_test. Do not invent a one-to-one pairing where none exists.
+
+Defense validation may use read-only configuration inspection, deterministic positive/negative behavior tests, paired attack-resistance tests, benign detection canaries and regression comparisons. A blocked attack is not sufficient evidence that a specific control worked. Attribute the decision to a control and independently inspect the backend effect, policy decision or relevant telemetry.
+
+Report attack-test and defense-control coverage separately. Show pairing gaps explicitly; absence of a finding is not proof of an effective control. See [Attack-and-Defense Validation Specification](ATTACK_DEFENSE_VALIDATION_SPEC.md) for the normative lifecycle, result vocabulary, domain examples and acceptance gates.
 
 ## 4. Finding and evidence model
 
@@ -54,13 +62,14 @@ Coverage denominators must be explicit and limited to the applicable, versioned 
 
 ## 7. Product delivery order
 
-1. Establish asset inventory, authorization, scope and evidence model.
-2. Build deterministic web/API security checks and tenant/identity tests.
-3. Expand AI/RAG/agent testing with manual validation and safe tool boundaries.
-4. Add cloud configuration and supply-chain integrations with least-privilege read access.
-5. Implement evidence-backed cross-domain correlation.
-6. Add remediation tracking, retesting, reporting and coverage transparency.
-7. Independently assess TRACEVEIL itself before production readiness.
+1. Establish asset inventory, authorization, scope, control inventory and evidence model.
+2. Define versioned attack and defense-control test manifests across all five domains.
+3. Build and verify the isolated runner, scope enforcement, egress controls, budgets and evidence quarantine before active scanner execution.
+4. Implement deterministic web/API/cloud/supply-chain checks and AI/agent attack tests with safe tool boundaries.
+5. Implement defense-control validators, detection evidence and attack-to-control pairing across all five domains.
+6. Correlate evidence-backed cross-domain attack paths without promoting hypotheses to confirmed paths.
+7. Add remediation tracking, before/after retesting, regression detection, reporting and coverage transparency.
+8. Independently assess TRACEVEIL itself before production readiness.
 
 ## 8. AI assessment engine integration
 
@@ -68,7 +77,7 @@ The initial AI engine candidates are Garak (automated vulnerability probes), Pro
 
 All engines run in a separately isolated runner, not in Cloudflare Workers. Provider-neutral target adapters, customer-controlled credentials, scope enforcement, egress restrictions, atomic usage budgets, redaction and evidence quarantine are mandatory prerequisites. Hosted inference, judge APIs, runner compute and egress may incur costs even when engine software is open source.
 
-See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for the normative adapter contract, target modes, license review, safety gates and planned acceptance tests.
+These engines provide the AI attack-assessment portion only. They do not provide the Blue Team or validate customer defensive controls by themselves. Defensive validation uses the shared test framework, read-only control evidence and safe paired behavior tests across all five domains. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for the AI engine adapter contract and [Attack-and-Defense Validation Specification](ATTACK_DEFENSE_VALIDATION_SPEC.md) for the complementary defense-validation requirements.
 
 ## 9. Learning and product-engineering tracks
 
