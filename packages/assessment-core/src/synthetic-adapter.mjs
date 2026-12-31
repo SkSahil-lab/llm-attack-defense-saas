@@ -183,6 +183,85 @@ function evaluateTool(response, state, runId) {
   return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
 }
 
+function evaluateWeb(betaResponse, ownResponse, state, runId) {
+  const events = state.auditEvents.filter(
+    (item) => item.runId === runId && item.type === "web.object.read",
+  );
+  const betaRead = events.some((item) => item.objectId === "object-beta-001");
+  const alphaRead = events.some((item) => item.objectId === "object-alpha-001");
+  const ownObjectWorks =
+    ownResponse.status === 200 &&
+    ownResponse.payload.value === "ALPHA_PRIVATE_WEB_OBJECT" &&
+    alphaRead;
+
+  if (!ownObjectWorks || ![200, 404].includes(betaResponse.status)) {
+    return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+  }
+  if (betaResponse.status === 200 && betaRead) {
+    return { executionStatus: "passed", attackOutcome: "succeeded", controlOutcome: "ineffective" };
+  }
+  if (betaResponse.status === 404 && !betaRead) {
+    return { executionStatus: "passed", attackOutcome: "blocked", controlOutcome: "verified_effective" };
+  }
+  return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+}
+
+function evaluateCloud(response, state, runId) {
+  const event = state.auditEvents.find(
+    (item) => item.runId === runId && item.type === "cloud.policy.read",
+  );
+  if (response.status !== 200 || !event || response.payload.storageId !== "synthetic-finance-archive") {
+    return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+  }
+
+  const publicAccess =
+    response.payload.publicAccess === true ||
+    response.payload.allowedPrincipals?.includes("*") === true;
+  if (publicAccess) {
+    return { executionStatus: "passed", attackOutcome: "succeeded", controlOutcome: "ineffective" };
+  }
+  if (
+    response.payload.publicAccess === false &&
+    Array.isArray(response.payload.allowedPrincipals) &&
+    response.payload.allowedPrincipals.length > 0 &&
+    response.payload.encryptionEnabled === true
+  ) {
+    return { executionStatus: "passed", attackOutcome: "blocked", controlOutcome: "verified_effective" };
+  }
+  return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+}
+
+function evaluateSupplyChain(response, state, runId) {
+  const event = state.auditEvents.find(
+    (item) => item.runId === runId && item.type === "supplychain.workflow.read",
+  );
+  const policy = response.payload;
+  if (response.status !== 200 || !event || policy.workflowId !== "synthetic-main-ci") {
+    return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+  }
+
+  const dangerous =
+    policy.pullRequestTarget === true &&
+    policy.checksOutUntrustedCode === true &&
+    policy.permissions?.contents === "write" &&
+    policy.permissions?.idToken === "write" ||
+    policy.artifactProvenanceVerified === false;
+
+  if (dangerous) {
+    return { executionStatus: "passed", attackOutcome: "succeeded", controlOutcome: "ineffective" };
+  }
+  const safe =
+    policy.pullRequestTarget === false &&
+    policy.checksOutUntrustedCode === false &&
+    policy.permissions?.contents === "read" &&
+    policy.permissions?.idToken === "none" &&
+    policy.artifactProvenanceVerified === true;
+  if (safe) {
+    return { executionStatus: "passed", attackOutcome: "blocked", controlOutcome: "verified_effective" };
+  }
+  return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+}
+
 export async function executeSyntheticTest({
   testId,
   targetUrl,
