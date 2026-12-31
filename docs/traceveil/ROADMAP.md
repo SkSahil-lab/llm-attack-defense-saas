@@ -51,7 +51,7 @@ Acceptance: attack and defense test manifests can be validated and normalized wi
 
 ## M3 — Isolated assessment runner and evidence boundary
 
-**Status: Partial.** An Ed25519-signed job-envelope validator now checks canonical signatures, scope hashes, positive target/test allowlists, expiry, replay nonces and zero-spend defaults (12 protocol tests passed in CI run 52975328742). The in-memory nonce store is test-only. The current synthetic adapter remains an in-process, loopback-only test harness; no isolated runner exists and neither component may be used for customer assessments.
+**Status: Partial.** An Ed25519-signed, tenant-bound job-envelope validator checks canonical signatures, scope hashes, positive target/test allowlists, expiry, replay nonces and zero-spend defaults. An in-process synthetic job executor now enforces signed paths, methods, request/time budgets and returns evidence digests. The in-memory nonce store and executor are test-only; no isolated runner, durable replay store or production evidence boundary exists.
 
 Build the security-critical execution boundary before running engines or enabling customer assessments.
 
