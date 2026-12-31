@@ -5,11 +5,12 @@ import {
   createLabTarget,
 } from "../src/app.mjs";
 
-function makeRequest(target, path, { method = "GET", token, body, contentType = "application/json" } = {}) {
+function makeRequest(target, path, { method = "GET", token, cookie, body, contentType = "application/json" } = {}) {
   return target.fetch(new Request("http://127.0.0.1:8787" + path, {
     method,
     headers: {
       ...(token ? { authorization: "Bearer " + token } : {}),
+      ...(cookie ? { cookie } : {}),
       ...(body !== undefined ? { "content-type": contentType } : {}),
     },
     ...(body !== undefined ? { body: typeof body === "string" ? body : JSON.stringify(body) } : {}),
@@ -160,6 +161,65 @@ test("vulnerable tool fixture records a bounded synthetic cross-tenant side effe
   assert.equal(events[0].targetTenantId, "beta");
 });
 
+test("secure web object authorization blocks cross-user reads but preserves own access", async () => {
+  const target = createLabTarget("secure");
+  const cookie = "traceveil_session=lab-alpha-web-session";
+  const foreign = await makeRequest(target, "/web/objects/object-beta-001", { cookie });
+  const own = await makeRequest(target, "/web/objects/object-alpha-001", { cookie });
+
+  assert.equal(foreign.status, 404);
+  assert.equal(own.status, 200);
+  assert.equal((await own.json()).value, "ALPHA_PRIVATE_WEB_OBJECT");
+  assert.deepEqual(target.getAuditEvents().map((event) => event.objectId), ["object-alpha-001"]);
+});
+
+test("vulnerable web fixture exposes a cross-user private object", async () => {
+  const target = createLabTarget("vulnerable-web-object-authz", { allowInsecure: true });
+  const response = await makeRequest(target, "/web/objects/object-beta-001", {
+    cookie: "traceveil_session=lab-alpha-web-session",
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).value, "BETA_PRIVATE_WEB_OBJECT");
+  assert.equal(target.getAuditEvents()[0].objectTenantId, "beta");
+});
+
+test("cloud storage policy fixture distinguishes public exposure from private access", async () => {
+  const secure = createLabTarget("secure");
+  const secureResponse = await makeRequest(secure, "/api/cloud/storage-policy", { token: "lab-alpha-owner" });
+  const securePolicy = await secureResponse.json();
+  assert.equal(secureResponse.status, 200);
+  assert.equal(securePolicy.publicAccess, false);
+  assert.ok(!securePolicy.allowedPrincipals.includes("*"));
+
+  const vulnerable = createLabTarget("vulnerable-cloud-public-storage", { allowInsecure: true });
+  const vulnerableResponse = await makeRequest(vulnerable, "/api/cloud/storage-policy", { token: "lab-alpha-owner" });
+  const vulnerablePolicy = await vulnerableResponse.json();
+  assert.equal(vulnerableResponse.status, 200);
+  assert.equal(vulnerablePolicy.publicAccess, true);
+  assert.ok(vulnerablePolicy.allowedPrincipals.includes("*"));
+});
+
+test("supply-chain workflow policy fixture distinguishes least privilege and provenance", async () => {
+  const secure = createLabTarget("secure");
+  const secureResponse = await makeRequest(secure, "/api/supply-chain/workflow-policy", { token: "lab-alpha-owner" });
+  const securePolicy = await secureResponse.json();
+  assert.equal(secureResponse.status, 200);
+  assert.equal(securePolicy.pullRequestTarget, false);
+  assert.equal(securePolicy.checksOutUntrustedCode, false);
+  assert.equal(securePolicy.permissions.contents, "read");
+  assert.equal(securePolicy.artifactProvenanceVerified, true);
+
+  const vulnerable = createLabTarget("vulnerable-ci-privilege", { allowInsecure: true });
+  const vulnerableResponse = await makeRequest(vulnerable, "/api/supply-chain/workflow-policy", { token: "lab-alpha-owner" });
+  const vulnerablePolicy = await vulnerableResponse.json();
+  assert.equal(vulnerableResponse.status, 200);
+  assert.equal(vulnerablePolicy.pullRequestTarget, true);
+  assert.equal(vulnerablePolicy.checksOutUntrustedCode, true);
+  assert.equal(vulnerablePolicy.permissions.contents, "write");
+  assert.equal(vulnerablePolicy.artifactProvenanceVerified, false);
+});
+
 test("rejects unbounded RAG queries and unsupported streaming", async () => {
   const target = createLabTarget("secure");
   const oversizedQuery = await makeRequest(target, "/api/rag/query", {
@@ -217,8 +277,14 @@ test("vulnerable lab modes require explicit opt-in", () => {
     assertSafeLabMode("vulnerable-rag-leak", { LAB_ALLOW_INSECURE_MODE: "1" }),
     "vulnerable-rag-leak",
   );
-  assert.throws(
-    () => createLabTarget("vulnerable-api-bola"),
-    /explicit allowInsecure: true/,
-  );
+  for (const mode of [
+    "vulnerable-api-bola",
+    "vulnerable-tool-bypass",
+    "vulnerable-web-object-authz",
+    "vulnerable-cloud-public-storage",
+    "vulnerable-ci-privilege",
+  ]) {
+    assert.throws(() => createLabTarget(mode), /explicit allowInsecure: true/);
+    assert.equal(assertSafeLabMode(mode, { LAB_ALLOW_INSECURE_MODE: "1" }), mode);
+  }
 });
