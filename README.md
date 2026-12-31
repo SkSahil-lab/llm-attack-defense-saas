@@ -73,6 +73,7 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [M1 implementation specification](docs/traceveil/M1_IMPLEMENTATION_SPEC.md)
 - [M1 security test matrix](docs/traceveil/M1_SECURITY_TEST_MATRIX.md)
 - [Full-stack assessment framework](docs/traceveil/ASSESSMENT_FRAMEWORK.md)
+- [Assessment engine integration specification](docs/traceveil/ASSESSMENT_ENGINE_INTEGRATION_SPEC.md)
 
 ## Safety and status
 
