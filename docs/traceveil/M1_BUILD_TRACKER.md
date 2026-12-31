@@ -1,7 +1,7 @@
 # M1 Build Tracker — Two-Tenant AI SaaS Target
 
 **Branch:** `phase3-rebuild`  
-**Status:** M0 documentation complete; M1.0 scaffold committed; M1.1 interface implementation in progress; M1.2 auth runtime scaffold and generated migration committed; local D1 runtime validation and tenant authorization pending.  
+**Status:** M0 documentation complete; M1.0 scaffold committed; M1.1 responsive interface preview committed; M1.2 Better Auth runtime scaffold and reviewed migration committed. Local Worker-bound D1 apply/runtime verification and complete tenant authorization remain gates. Product-repository branch work is tracked separately and is not assumed merged.  
 **Hosting direction:** Cloudflare-first.  
 **Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
 
@@ -12,8 +12,8 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration. CI run 52905219990 passed the initial eight-step foundation; follow-up CI run 52908601540 passed all 11 steps, including schema/migration generation, artifact upload, type-check, unit tests and production build. This verifies the current foundation build only; authentication and tenant isolation remain incomplete.
-- A generated Better Auth migration is committed and SQLite-validated but not applied to D1. Working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration and the automated M1 security test suite remain unimplemented.
+- The Phase 3 rebuild branch has four deterministic Worker foundation tests and recorded CI runs 52905219990, 52908601540 and 52909216593. Separately, product repository branch `feat/auth-and-tenancy` declares 11 tests across auth and tenant test files. Its CI workflow trigger was corrected to run on feature-branch pushes; runs 52958786699 and 52958885122 passed dependency installation, type-check, tests and build. These results validate the branch at those commits only; they do not prove full M1 acceptance or browser click-through.
+- A reviewed Better Auth migration is committed and SQLite-validated on the Phase 3 rebuild branch. A local-only D1 binding is declared; successful application to the Worker-bound local D1 instance still requires recorded verification. No remote D1 resource exists. The separate product feature branch adds Better Auth sign-in/session handling and read-only `/api/orgs` and member-list routes, with a React AuthGate. Its `App.tsx` workspace remains a static preview, the member-list route currently checks only the literal `admin` role (owner handling needs correction), and full tenant-scoped resources, R2, document ingestion, RAG, tools, audit history and assessment engines remain unimplemented.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
 ## M0 — Documentation baseline
@@ -39,7 +39,7 @@ Each listed document was fetched successfully from the `phase3-rebuild` branch o
 - [x] Confirm work is isolated to `phase3-rebuild`; preserve all existing stage material.
 - [x] Establish the application workspace layout from `M1_IMPLEMENTATION_SPEC.md` (`apps/web`, `packages/*` workspace slots and documentation).
 - [x] Pin Node.js 26 LTS and npm 12.2.3; pin the initial React/Vite/Cloudflare toolchain versions.
-- [ ] Complete formatting, linting, type-checking and test commands (format/type-check/build/test scripts and three Worker endpoint tests now exist; linting and executed verification remain outstanding).
+- [ ] Complete formatting, linting, type-checking and test commands (format/type-check/build/test scripts and four deterministic Worker tests now exist; linting and executed verification remain outstanding).
 - [x] Add safe environment-variable examples; ignore real credentials and local Cloudflare state.
 - [x] Add a local development guide that does not require Cloudflare credentials for UI work.
 - [ ] Verify clean install and formatting/lint checks in a reproducible environment.
@@ -136,11 +136,33 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | 2026-12-30 | Started M1.1 with a responsive workspace shell, Alpha/Beta visual context switcher, primary navigation, honest setup states and empty states. | `apps/web/src/App.tsx` and `apps/web/src/styles.css`; all unfinished capabilities are visibly labelled as preview/in progress. |
 | 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
 | 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
-| 2026-12-30 | Added a Vitest test runner and three deterministic Worker endpoint tests; CI now runs unit tests before the production build. | `apps/web/vitest.config.ts`, `apps/web/worker/index.test.ts`, root and app package scripts; tests are committed but not yet confirmed passing in CI. |
+| 2026-12-30 | Added a Vitest test runner and three initial deterministic Worker endpoint tests; CI now runs unit tests before the production build. | `apps/web/vitest.config.ts`, `apps/web/worker/index.test.ts`, root and app package scripts; tests are committed but not yet confirmed passing in CI. |
 | 2026-12-31 | Pinned Better Auth 1.7.32; added a guarded Worker auth handler, React auth client scaffold, disabled public sign-up, configured Cloudflare client-IP extraction and added a fail-closed missing-configuration test. No D1 schema or working sign-in lifecycle yet. | `apps/web/worker/auth.ts`, `apps/web/worker/index.ts`, `apps/web/src/lib/auth-client.ts`, `apps/web/worker/index.test.ts`, `docs/traceveil/M1_AUTH_RUNTIME.md`. |
 | 2026-12-31 | Verified the Better Auth 1.7.32 CLI's no-database Drizzle/SQLite schema-generation path from the version-tagged CLI source. Documented a schema-only config and reviewed-migration workflow; no guessed SQL or unverified migration was committed. | `docs/traceveil/M1_AUTH_RUNTIME.md`; official CLI docs and Better Auth v1.7.32 source. |
+| 2026-12-31 | Fixed the Cloudflare Vite v2 config transition by adding `cloudflare.config.ts`, pinning `cf` 1.4.0 and ignoring generated `.cloudflare/` output. CI run 52905219990 passed all eight steps, including production build. | `apps/web/cloudflare.config.ts`, `apps/web/package.json`, `.gitignore`; [run 52905219990](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52905219990). |
+| 2026-12-31 | Added a schema-only Better Auth config, pinned standalone `auth@1.7.32`, Drizzle Kit/ORM development tools, schema and migration scripts, and CI artifact upload for generated output. The generator has not yet been run successfully or reviewed; no SQL migration is claimed complete. | `apps/web/worker/auth-schema.config.ts`, `apps/web/drizzle.config.ts`, `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`. |
+| 2026-12-31 | CI run 52908601540 (run #33) passed all 11 steps, including Better Auth schema generation, SQLite migration generation, artifact upload, type-check, unit tests and production build. Generated output was reviewed: seven core/Organization tables, expected indexes and foreign keys. The SQL passed isolated SQLite 3.46.1 execution, foreign-key check and organization-membership cascade test. The SQL migration and journal were committed; a local-only D1 binding and committed migration are present; no remote D1 resource was created. | [run #33](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52908601540); `apps/web/db/migrations/auth/0000_better-auth-initial.sql`. |
+| 2026-12-31 | After committing the reviewed SQL migration and Drizzle journal, follow-up CI run 52909216593 (run #35) passed all 11 steps, including schema generation, migration generation, artifact upload, type-check, unit tests and production build. | [run #35](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52909216593); migration file verified on `phase3-rebuild`. |
 
 
+
+## Parallel product-repository M1 candidate — status snapshot
+
+**Source of truth for product code:** `SkSahil-lab/traceveil`, branch `feat/auth-and-tenancy`. This branch is six commits ahead of `main` and is not merged.
+
+- [x] Better Auth 1.7.32 sign-in/sign-out API and React AuthGate scaffold added.
+- [x] Public sign-up disabled; session is resolved server-side.
+- [x] Read-only `/api/orgs` and organization member-list endpoints added.
+- [x] Initial auth/tenant tests declared (11 tests across three files).
+- [x] Feature-branch CI trigger corrected; runs 52958786699 and 52958885122 passed `npm ci`, typecheck, tests and build.
+- [x] README now documents the true implementation status and Windows PowerShell local browser setup.
+- [ ] Fix owner/admin/member authorization semantics. The current member-list route allows only literal `admin`; Better Auth has a distinct `owner` role.
+- [ ] Replace the static Alpha/Beta switcher and preview identity in `App.tsx` with the authenticated user's server-returned organization and role.
+- [ ] Add owner, forged identity/role, multiple-membership and no-side-effect authorization tests.
+- [ ] Verify local Worker-bound D1 migrations and perform browser click-through.
+- [ ] Implement persistent workspace records, documents, RAG, controlled tools and audit history.
+
+**Hands-on status:** A local browser preview and sign-in experiment are now possible from this product branch after local D1 setup. It is not yet a complete interactive SaaS workspace. No Cloudflare remote resource or public deployment has been created.
 
 ## TRACEVEIL product scope — five-domain full-stack assessment
 
@@ -158,13 +180,5 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 - [ ] Implement and validate attack-path correlation.
 - [ ] Implement evidence-backed coverage calculations, remediation workflow and retesting.
 
-**Next engineering gates:** (1) verify and review the Better Auth 1.7.32 schema and generated SQLite migration from CI; (2) add local D1 migration execution and auth lifecycle tests; (3) implement server-side identity and tenant authorization with negative Alpha/Beta tests; (4) continue the five-domain assessment specification and test-pack design. No remote Cloudflare resource creation, paid service activation, public deployment, merge or publication is authorized by this scope decision.
+**Next engineering gates:** (1) verify local Worker-bound D1 migration application; (2) run and record Better Auth session lifecycle tests; (3) complete server-side identity and tenant authorization with Alpha/Beta negative tests, including IAM-04/IAM-05; (4) reconcile the active product-repository feature branch and its CI status; (5) continue the five-domain and remote AI-engine integration specifications. No remote Cloudflare resource creation, paid service activation or public deployment is authorized by this scope decision.
 
-
-| 2026-12-31 | Fixed the Cloudflare Vite v2 config transition by adding `cloudflare.config.ts`, pinning `cf` 1.4.0 and ignoring generated `.cloudflare/` output. CI run 52905219990 passed all eight steps, including production build. | `apps/web/cloudflare.config.ts`, `apps/web/package.json`, `.gitignore`; [run 52905219990](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52905219990). |
-
-| 2026-12-31 | Added a schema-only Better Auth config, pinned standalone `auth@1.7.32`, Drizzle Kit/ORM development tools, schema and migration scripts, and CI artifact upload for generated output. The generator has not yet been run successfully or reviewed; no SQL migration is claimed complete. | `apps/web/worker/auth-schema.config.ts`, `apps/web/drizzle.config.ts`, `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`. |
-
-| 2026-12-31 | CI run 52908601540 (run #33) passed all 11 steps, including Better Auth schema generation, SQLite migration generation, artifact upload, type-check, unit tests and production build. Generated output was reviewed: seven core/Organization tables, expected indexes and foreign keys. The SQL passed isolated SQLite 3.46.1 execution, foreign-key check and organization-membership cascade test. The SQL migration and journal were committed; no D1 binding or remote resource was created. | [run #33](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52908601540); `apps/web/db/migrations/auth/0000_better-auth-initial.sql`. |
-
-| 2026-12-31 | After committing the reviewed SQL migration and Drizzle journal, follow-up CI run 52909216593 (run #35) passed all 11 steps, including schema generation, migration generation, artifact upload, type-check, unit tests and production build. | [run #35](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52909216593); migration file verified on `phase3-rebuild`. |

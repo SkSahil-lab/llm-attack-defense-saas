@@ -24,7 +24,7 @@ Use a secure hosted-runner design for controlled, reachable targets. Design a cu
 
 ## ADR-006 — Free-first development with explicit cost gates
 **Status:** Accepted  
-Prefer free/open-source tools and free-tier services where suitable. Keep local development possible and early work compatible with a CPU-only 8 GB RAM machine. Free quotas are finite and may change. Do not enable paid plans, paid model usage, domains or billable resources without explicit approval.
+Prefer free/open-source tools and free-tier services where suitable. Keep the application development workflow lightweight, but do not make a developer laptop or local model inference a product dependency. Free quotas are finite and may change. Do not enable paid plans, paid model usage, domains or billable resources without explicit approval.
 
 ## ADR-007 — Cloudflare-first hosting direction
 **Status:** Accepted as hosting direction; service choices subject to validation  
@@ -36,7 +36,7 @@ D1 is the simplest Cloudflare-native relational starting point and is SQLite-bas
 
 ## ADR-009 — Provider-neutral AI and vector retrieval
 **Status:** Accepted  
-Keep model inference and vector retrieval behind interfaces. Workers AI and Vectorize may be evaluated, but neither is a hard dependency until quota, eligibility, quality, cost and operational fit are confirmed. Local Ollama remains useful for development. Document ACL checks occur before context assembly regardless of vector provider.
+Keep model/target connectivity and vector retrieval behind interfaces. Customer-owned remote AI application endpoints are the primary assessment target; customer-owned remote model/API endpoints may be assessed when explicitly authorized. Workers AI may be evaluated as an optional provider, but is not a hard dependency until quota, eligibility, quality, cost and operational fit are confirmed. Local model inference is not required and is excluded from product acceptance. Document ACL checks occur before context assembly regardless of vector provider.
 
 ## ADR-010 — Premium UX with real security behavior
 **Status:** Accepted  
@@ -68,3 +68,13 @@ TRACEVEIL is a full-stack application and AI security assessment platform, not a
 Use versioned mappings to OWASP Top 10:2025, OWASP API Security Top 10, OWASP ASVS, OWASP WSTG, the OWASP GenAI Security Project and relevant MITRE ATT&CK/ATLAS techniques. Map individual tests and preserve framework versions. A framework mapping or checklist is not certification, complete coverage or a guarantee of security.
 
 Build cross-domain attack-path correlation on independently evidenced findings. Preserve provenance, prerequisites, confidence and limitations; distinguish hypotheses from validated paths and do not inflate severity solely through correlation. Assessment remains subject to existing authorization, scope, safety, isolation, budget and audit requirements. AI runtime protection remains a separate later workstream.
+
+## ADR-015 — Remote customer-owned AI targets; no local model dependency
+**Status:** Accepted (owner approval: 2026-12-31)
+
+TRACEVEIL's AI assessment capability targets customer-owned remote AI applications and explicitly authorized remote endpoints. A developer laptop is a workstation, not the product's assessment runner or inference host. Local Ollama/model inference is not a required dependency, product mode or acceptance criterion. Remote hosted inference and runner compute may incur costs; every call must be authorized, disclosed and budgeted. Customer private-network targets are supported later through a customer-controlled runner.
+
+## ADR-016 — Initial AI assessment engine candidates
+**Status:** Accepted for integration planning (owner approval: 2026-12-31)
+
+The initial AI engine candidates are Garak for automated vulnerability probes, Promptfoo for adversarial evaluation/regression and PyRIT for multi-turn red-team orchestration. DeepTeam and Giskard are specialist candidates for later evaluation; Inspect AI and AgentDojo are benchmark/research resources; LLM Guard and NeMo Guardrails belong to a later blue-team/runtime-protection evaluation track. Approval selects candidates for validation and integration planning only; it does not claim packages are installed, adapters implemented, tests executed or production readiness achieved. All engines run in an isolated runner and are governed by the Assessment Engine Integration Specification.

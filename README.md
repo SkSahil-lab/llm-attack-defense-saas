@@ -66,6 +66,8 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [Product charter](docs/traceveil/PRODUCT_CHARTER.md)
 - [System architecture](docs/traceveil/ARCHITECTURE.md)
 - [Security requirements](docs/traceveil/SECURITY_REQUIREMENTS.md)
+- [Requirement traceability](docs/traceveil/REQUIREMENT_TRACEABILITY.md)
+- [Severity, confidence and evidence rubric](docs/traceveil/FINDING_RUBRIC.md)
 - [Rules of engagement and governance](docs/traceveil/GOVERNANCE_AND_ROE.md)
 - [Roadmap and acceptance criteria](docs/traceveil/ROADMAP.md)
 - [Architecture decisions](docs/traceveil/DECISIONS.md)
@@ -73,6 +75,8 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [M1 implementation specification](docs/traceveil/M1_IMPLEMENTATION_SPEC.md)
 - [M1 security test matrix](docs/traceveil/M1_SECURITY_TEST_MATRIX.md)
 - [Full-stack assessment framework](docs/traceveil/ASSESSMENT_FRAMEWORK.md)
+- [Assessment engine integration specification](docs/traceveil/ASSESSMENT_ENGINE_INTEGRATION_SPEC.md)
+- [Documentation reconciliation register](docs/traceveil/RECONCILIATION_REGISTER.md)
 
 ## Safety and status
 

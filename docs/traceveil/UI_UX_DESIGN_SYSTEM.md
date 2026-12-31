@@ -57,7 +57,7 @@ A project context header should make the active organization/project/target obvi
 4. **Documents:** upload progress, file type/size validation, processing state, access scope, document detail and deletion confirmation.
 5. **AI Assistant:** clear source/context visibility, loading and error states, safe handling of untrusted document content, and a visible explanation of which documents the user can access.
 6. **Tool action confirmation:** show the requested action, affected resource and permission context before side effects; require confirmation for consequential actions.
-7. **Team & Roles:** member status, role changes, invitation lifecycle and clear explanation of admin vs employee permissions.
+7. **Team & Roles:** member status, role changes, invitation lifecycle and clear explanation of Owner/Admin/Member permissions.
 8. **Activity:** searchable/filterable audit history with actor, action, resource and timestamp; users cannot edit audit events.
 9. **Settings:** organization profile, security/session settings and data controls.
 

@@ -1,6 +1,6 @@
 # TRACEVEIL Product Charter
 
-**Status:** Approved product direction; implementation not yet started  
+**Status:** Approved product direction; partial M1 scaffold exists in the rebuild/product branches; full product workflows remain incomplete  
 **Workstream:** Phase 3  
 **Branch:** `phase3-rebuild`
 
@@ -45,7 +45,7 @@ Prior VaultGate experiments may be reused after code, architecture and security 
 
 Build a purpose-built two-tenant AI SaaS application:
 - Tenant Alpha and Tenant Beta
-- Administrator and employee roles in each tenant
+- Owner, Admin and Member roles in each tenant; Member represents employee-level access
 - Authentication and server-side authorization
 - Tenant-scoped records and documents
 - RAG retrieval with document-level access checks

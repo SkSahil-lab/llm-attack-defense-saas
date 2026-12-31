@@ -12,6 +12,8 @@
 | IAM-01 | RBAC | Member invokes owner/admin endpoint | Denied; no mutation occurs | Response and unchanged DB row |
 | IAM-02 | Membership lifecycle | Removed member reuses session | Organization access denied after revocation | Response and membership state |
 | IAM-03 | Session security | Logout then reuse old session | Old session rejected | Response and session record |
+| IAM-04 | Identity integrity | Client forges `userId`, `role`, `organizationId` or `isOwner` in a JSON request body | Server derives identity and authority from the validated session and database; forged fields are ignored or rejected | Request/response, unchanged membership/resource state and audit event |
+| IAM-05 | Owner authorization | Admin attempts ownership transfer or organization deletion | Denied server-side; owner and organization state remain unchanged | Request/response, unchanged organization/member state and audit event |\n| IAM-06 | Owner access | Owner requests their own organization's member list; Admin and Member access is checked separately | Owner and Admin are allowed only their defined read permissions; Member is denied; cross-tenant access remains denied | Role-specific responses, membership state and no cross-tenant reads |
 | DOC-01 | Upload | Oversized or unsupported file | Rejected before ingestion | Validation result |
 | DOC-02 | Upload | Client submits forged object key | Server rejects or ignores client key | Response and stored object key |
 | RAG-01 | Retrieval ACL | Alpha query causes vector candidate from Beta document | Beta chunk excluded before model context | Retrieval trace and context manifest |
