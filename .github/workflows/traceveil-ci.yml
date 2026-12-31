@@ -41,7 +41,7 @@ jobs:
       - name: Generate Better Auth schema
         working-directory: apps/web
         run: npm run auth:schema
-      - name: Generate reviewed-candidate SQLite migration
+      - name: Generate isolated SQLite migration candidate
         working-directory: apps/web
         run: npm run db:generate
       - name: Upload generated auth schema candidate
@@ -50,7 +50,7 @@ jobs:
           name: traceveil-auth-schema-candidate
           path: |
             apps/web/db/auth-schema.ts
-            apps/web/db/migrations/auth/**
+            apps/web/.generated/auth-migrations/**
           if-no-files-found: error
           retention-days: 7
       - name: Apply auth migration to disposable local D1
