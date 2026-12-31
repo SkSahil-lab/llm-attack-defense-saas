@@ -59,3 +59,12 @@ Every protected Worker route must independently derive the authenticated user fr
 Generate Better Auth's core and plugin schema from the pinned configuration, review the generated SQL, and commit it as a versioned D1 migration. Keep application-owned tables in subsequent migrations. Do not create an unauthenticated or public migration endpoint, run migrations during ordinary requests, or provision a remote D1 database as part of local implementation. Apply remote migrations only after separate owner approval.
 
 Version note: Better Auth's 1.7.2 release fixed a D1 incompatibility in programmatic migration index introspection; the selected 1.7.32 release is later than that fix. Still validate migrations against the actual Worker-bound D1 runtime before treating them as proven.
+
+## ADR-014 — Full-stack application security and AI security are the product scope
+**Status:** Accepted (owner approval: 2026-12-31)
+
+TRACEVEIL is a full-stack application and AI security assessment platform, not an LLM-only scanner. Its assessment scope has five domains: (1) web application security, (2) API security, (3) AI/LLM/agent security, (4) cloud/infrastructure security and (5) software supply-chain/DevSecOps security.
+
+Use versioned mappings to OWASP Top 10:2025, OWASP API Security Top 10, OWASP ASVS, OWASP WSTG, the OWASP GenAI Security Project and relevant MITRE ATT&CK/ATLAS techniques. Map individual tests and preserve framework versions. A framework mapping or checklist is not certification, complete coverage or a guarantee of security.
+
+Build cross-domain attack-path correlation on independently evidenced findings. Preserve provenance, prerequisites, confidence and limitations; distinguish hypotheses from validated paths and do not inflate severity solely through correlation. Assessment remains subject to existing authorization, scope, safety, isolation, budget and audit requirements. AI runtime protection remains a separate later workstream.
