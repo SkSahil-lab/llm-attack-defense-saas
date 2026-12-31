@@ -1,6 +1,8 @@
 # TRACEVEIL Roadmap and Acceptance Criteria
 
 **Status:** Approved delivery direction. Dates are intentionally not committed.
+
+**Implementation snapshot (2026-12-31):** M0 documentation baseline complete; M1 and M2 partially implemented; M3 isolated runner not implemented; M4/M5 have only deterministic synthetic attack/defense execution for three AI/API scenarios; M6 correlation/remediation and M7 SaaS productization are not implemented.
 **Hosting direction:** Cloudflare-first for the web application and suitable control-plane services; isolated assessment execution is a separate workload.
 
 ## M0 — Product definition, architecture and governance
@@ -30,7 +32,7 @@ Build a realistic, deliberately bounded AI application that serves as the repeat
 - Both secure and intentionally vulnerable configurations, selectable only in the isolated test environment.
 - A first loopback-only synthetic fixture in `apps/lab-target` provides deterministic RAG, API object-access and mock-tool secure/vulnerable cases; the full two-tenant app under `apps/web` remains incomplete.
 
-Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls. The synthetic fixture passed 13 deterministic tests in CI run 52973795927; the full two-tenant target app remains incomplete.
+Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls. The synthetic fixture passed 14 deterministic tests in CI run 52974463479. The built-in adapter executes three attack and three defensive-control scenarios against the fixture; the full two-tenant target app remains incomplete.
 
 ## M2 — Unified attack-and-defense test model
 
@@ -43,9 +45,13 @@ Define the engine-neutral contracts before implementing individual scanners.
 - Common result schema, provenance, evidence references, severity/confidence and limitation fields.
 - Deterministic fixtures and contract tests for every result type.
 
+**Status: Partial.** Engine-neutral manifest/result/pairing validators and an initial six-pair catalogue across five domains are implemented. CI run 52974463479 passed 28 assessment-core tests, including the loopback synthetic adapter. The catalogue is still an initial subset, not comprehensive coverage.
+
 Acceptance: attack and defense test manifests can be validated and normalized without any engine dependency; coverage denominators remain separate; unpaired defensive gaps are visible.
 
 ## M3 — Isolated assessment runner and evidence boundary
+
+**Status: Not implemented.** The current synthetic adapter is an in-process, loopback-only test harness; it is not an isolated runner and must not be used for customer assessments.
 
 Build the security-critical execution boundary before running engines or enabling customer assessments.
 
@@ -60,6 +66,8 @@ Acceptance: out-of-scope destinations and expired/replayed jobs are blocked; can
 
 ## M4 — Red Team attack assessment
 
+**Status: Partial synthetic proof only.** RAG leakage, API BOLA and agent tool-bypass attacks execute deterministically against the local lab target. No third-party engine adapter or five-domain attack coverage is implemented.
+
 Implement authorized, bounded attack tests across all five domains.
 
 - Web and API authorization, session, injection, input-handling and business-logic tests.
@@ -71,6 +79,8 @@ Implement authorized, bounded attack tests across all five domains.
 Acceptance: every result is scoped, versioned, budgeted and reproducible; probabilistic tests preserve model/evaluator/trial provenance; backend effects are independently checked; no destructive or out-of-scope actions occur.
 
 ## M5 — Blue Team defense validation
+
+**Status: Partial synthetic proof only.** RAG ACL, API object authorization and agent tool tenant-binding checks run against the secure synthetic target. Production validators across all five domains are not implemented.
 
 Implement defensive-control assessment as a first-class capability across all five domains.
 
@@ -85,6 +95,8 @@ Acceptance: defense effectiveness is never inferred from model refusal or a miss
 
 ## M6 — Integrated validation, correlation and remediation
 
+**Status: Not implemented.** The synthetic adapter returns independent results but does not yet provide multi-test correlation, remediation workflows or persistent retest history.
+
 - Run linked attack and defense tests against the same authorized target version and scope.
 - Normalize attack findings and defensive control observations into a shared evidence model.
 - Correlate cross-domain paths while preserving source evidence, prerequisites, assumptions and confidence.
@@ -95,6 +107,8 @@ Acceptance: defense effectiveness is never inferred from model refusal or a miss
 Acceptance: no severity inflation through correlation; retests are reproducible; evidence provenance and limitations are visible; reports do not imply certification or complete coverage.
 
 ## M7 — TRACEVEIL SaaS productization
+
+**Status: Deferred until the Phase 3 assessment core passes its controlled-target acceptance gates.** The separate `SkSahil-lab/traceveil` auth/tenancy branch remains preserved and incomplete.
 
 After the assessment core has passed its controlled-target acceptance gates, productize it in the separate repository, [SkSahil-lab/traceveil](https://github.com/SkSahil-lab/traceveil).
 
