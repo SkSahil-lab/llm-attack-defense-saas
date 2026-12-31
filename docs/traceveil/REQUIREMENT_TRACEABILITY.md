@@ -26,6 +26,11 @@ Connect product requirements to implementation controls, tests and evidence. Thi
 | TV-AI-002 | Prevent model output from directly granting identity or permissions | Tool gateway and server-side authorization | TOOL-01–04; AI-04, AI-05 |
 | TV-AI-003 | Record model, prompt/test, evaluator and engine provenance for probabilistic tests | Versioned test manifests and result schema | ENG-ADP-02, ENG-ADP-10 |
 | TV-AI-004 | Distinguish model behavior from independently verified backend effects | Synthetic canaries, mock sinks and backend audit evidence | ENG-ADP-10; AI-01–06 |
+| TV-DEF-001 | Inventory and version defensive controls and their expected policies per in-scope asset | Versioned control catalogue and read-only configuration adapters | DEF-WEB-01–02; DEF-API-01–02; DEF-AI-01–02; DEF-CLOUD-01–02; DEF-SUP-01–02 |
+| TV-DEF-002 | Verify control effectiveness with attributable evidence, not absence of attack findings | Deterministic control validators and paired attack-resistance tests | DEF-WEB-01–02; DEF-API-01–02; DEF-AI-01–02; DEF-CLOUD-01–02; DEF-SUP-01–02 |
+| TV-DEF-003 | Verify security event attribution, audit integrity and detection behavior | Benign canary event, audit/event pipeline and alert evidence | DEF-DET-01; AUD-01 |
+| TV-DEF-004 | Link attack scenarios to relevant defense tests and expose unpaired coverage gaps | Attack-to-control pairing registry and separate coverage denominators | ATTACK_DEFENSE_VALIDATION_SPEC.md; paired-validation test records |
+| TV-DEF-005 | Preserve before/after evidence and verify remediation without regression | Version-linked retest and comparison workflow | DEF-REG-01; remediation and retest acceptance tests |
 | TV-API-001 | Validate schemas, identifiers, request size and state-changing request protections | API validation, CSRF/session protections | API-01, API-02 |
 | TV-API-002 | Enforce rate, concurrency and spend ceilings server-side | Atomic quota reservations and rate limiting | RATE-01; ENG-ADP-06 |
 | TV-AUD-001 | Record security-relevant actions with actor, tenant, resource and timestamp | Append-only audit event path | AUD-01; audit integrity tests pending |
