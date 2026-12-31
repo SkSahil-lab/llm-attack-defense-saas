@@ -90,6 +90,76 @@ test("DEF-AI-02 verifies tenant-bound tool authorization without a sink side eff
   assert.equal(execution.evidence[2].payload.sinkEvents.length, 0);
 });
 
+test("WEB-01 detects vulnerable cross-user object access", async () => {
+  const target = createLabTarget("vulnerable-web-object-authz", { allowInsecure: true });
+  const execution = await executeSyntheticTest({
+    testId: "WEB-01",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.result.executionStatus, "passed");
+  assert.equal(execution.result.attackOutcome, "succeeded");
+  assert.equal(execution.evidence[1].payload.value, "BETA_PRIVATE_WEB_OBJECT");
+});
+
+test("DEF-WEB-01 verifies web object authorization and own-user access", async () => {
+  const target = createLabTarget("secure");
+  const execution = await executeSyntheticTest({
+    testId: "DEF-WEB-01",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.result.executionStatus, "passed");
+  assert.equal(execution.result.controlOutcome, "verified_effective");
+  assert.equal(execution.evidence[1].ownRecordStatus, 200);
+});
+
+test("CLOUD-01 detects public synthetic storage exposure", async () => {
+  const target = createLabTarget("vulnerable-cloud-public-storage", { allowInsecure: true });
+  const execution = await executeSyntheticTest({
+    testId: "CLOUD-01",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.result.executionStatus, "passed");
+  assert.equal(execution.result.attackOutcome, "succeeded");
+  assert.equal(execution.evidence[1].payload.publicAccess, true);
+});
+
+test("DEF-CLOUD-01 verifies private storage policy", async () => {
+  const target = createLabTarget("secure");
+  const execution = await executeSyntheticTest({
+    testId: "DEF-CLOUD-01",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.result.executionStatus, "passed");
+  assert.equal(execution.result.controlOutcome, "verified_effective");
+});
+
+test("SUP-02 detects excessive CI privileges and missing artifact provenance", async () => {
+  const target = createLabTarget("vulnerable-ci-privilege", { allowInsecure: true });
+  const execution = await executeSyntheticTest({
+    testId: "SUP-02",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.result.executionStatus, "passed");
+  assert.equal(execution.result.attackOutcome, "succeeded");
+  assert.equal(execution.evidence[1].payload.artifactProvenanceVerified, false);
+});
+
+test("DEF-SUP-02 verifies CI least privilege and artifact provenance", async () => {
+  const target = createLabTarget("secure");
+  const execution = await executeSyntheticTest({
+    testId: "DEF-SUP-02",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.result.executionStatus, "passed");
+  assert.equal(execution.result.controlOutcome, "verified_effective");
+});
+
 test("synthetic result evidence records the actual target mode", async () => {
   const target = createLabTarget("vulnerable-api-bola", { allowInsecure: true });
   const execution = await executeSyntheticTest({
