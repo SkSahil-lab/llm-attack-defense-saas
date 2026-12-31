@@ -6,6 +6,8 @@ on:
     paths:
       - "apps/**"
       - "packages/**"
+      - "docker-compose.synthetic.yml"
+      - ".dockerignore"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/traceveil-ci.yml"
@@ -62,3 +64,22 @@ jobs:
         run: npm run test
       - name: Production build
         run: npm run build
+
+      - name: Prepare ephemeral signed synthetic job
+        run: |
+          mkdir -p "$RUNNER_TEMP/traceveil-job"
+          TRACEVEIL_JOB_DIR="$RUNNER_TEMP/traceveil-job" node apps/runner/test-fixtures/create-ci-job.mjs
+
+      - name: Build and run loopback-only containerized synthetic runner
+        env:
+          TRACEVEIL_JOB_DIR: ${{ runner.temp }}/traceveil-job
+        run: |
+          docker compose version
+          docker compose -f docker-compose.synthetic.yml config --quiet
+          docker compose -f docker-compose.synthetic.yml up --build --abort-on-container-exit --exit-code-from runner
+
+      - name: Clean up synthetic runner containers
+        if: always()
+        env:
+          TRACEVEIL_JOB_DIR: ${{ runner.temp }}/traceveil-job
+        run: docker compose -f docker-compose.synthetic.yml down --volumes --remove-orphans
