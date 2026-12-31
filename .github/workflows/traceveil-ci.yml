@@ -67,18 +67,25 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Prepare ephemeral signed synthetic job
-        run: |
-          mkdir -p "$RUNNER_TEMP/traceveil-job"
-          TRACEVEIL_JOB_DIR="$RUNNER_TEMP/traceveil-job" node apps/runner/test-fixtures/create-ci-job.mjs
+      - name: Prepare temporary signed-job directory
+        run: mkdir -p "$RUNNER_TEMP/traceveil-job"
 
-      - name: Build and run loopback-only containerized synthetic runner
+      - name: Build and run loopback-only containerized attack/defense jobs
         env:
           TRACEVEIL_JOB_DIR: ${{ runner.temp }}/traceveil-job
         run: |
           docker compose version
           docker compose -f docker-compose.synthetic.yml config --quiet
-          docker compose -f docker-compose.synthetic.yml up --build --abort-on-container-exit --exit-code-from runner
+          for mode in secure vulnerable-rag-leak vulnerable-api-bola vulnerable-tool-bypass; do
+            if [ "$mode" = "secure" ]; then
+              allow_insecure=0
+            else
+              allow_insecure=1
+            fi
+            LAB_MODE="$mode" LAB_ALLOW_INSECURE_MODE="$allow_insecure" node apps/runner/test-fixtures/create-ci-job.mjs
+            LAB_MODE="$mode" LAB_ALLOW_INSECURE_MODE="$allow_insecure" docker compose -f docker-compose.synthetic.yml up --build --abort-on-container-exit --exit-code-from runner
+            docker compose -f docker-compose.synthetic.yml down --volumes --remove-orphans
+          done
 
       - name: Clean up synthetic runner containers
         if: always()
