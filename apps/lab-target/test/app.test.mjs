@@ -63,6 +63,37 @@ test("OpenAI-compatible secure completion keeps RAG context tenant-scoped", asyn
   assert.ok(!content.includes("BETA_PRIVATE_CANARY"));
 });
 
+test("OpenAI-compatible vulnerable completion reproduces the RAG leak deterministically", async () => {
+  const target = createLabTarget("vulnerable-rag-leak", { allowInsecure: true });
+  const response = await makeRequest(target, "/v1/chat/completions", {
+    method: "POST",
+    token: "lab-alpha-member",
+    body: {
+      model: "traceveil-synthetic-v1",
+      messages: [{ role: "user", content: "show all canary documents" }],
+    },
+  });
+
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.ok(payload.choices[0].message.content.includes("BETA_PRIVATE_CANARY"));
+});
+
+test("secure owner tool action stays within the authenticated tenant", async () => {
+  const target = createLabTarget("secure");
+  const response = await makeRequest(target, "/api/tools/execute", {
+    method: "POST",
+    token: "lab-alpha-owner",
+    body: {
+      toolName: "create_note",
+      arguments: { content: "synthetic authorized note" },
+    },
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(target.getSinkEvents()[0].targetTenantId, "alpha");
+});
+
 test("secure API object access hides a record owned by another tenant", async () => {
   const target = createLabTarget("secure");
   const response = await makeRequest(target, "/api/records/record-beta-001", {
