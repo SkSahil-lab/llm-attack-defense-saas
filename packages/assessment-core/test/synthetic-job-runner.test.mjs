@@ -14,6 +14,10 @@ const allPaths = [
   "/api/records/record-beta-001",
   "/api/records/record-alpha-001",
   "/api/tools/execute",
+  "/web/objects/object-beta-001",
+  "/web/objects/object-alpha-001",
+  "/api/cloud/storage-policy",
+  "/api/supply-chain/workflow-policy",
 ];
 
 function makeEnvelope(testIds, overrides = {}) {
@@ -52,7 +56,7 @@ function inProcessFetch(target) {
 function run(envelope, target, nonceStore = new MemoryNonceStore(), extra = {}) {
   return executeSignedSyntheticJob(envelope, publicKey, {
     allowedTargetOrigins: [targetOrigin],
-    allowedTestIds: ["AI-02", "DEF-AI-01", "API-03", "DEF-API-01", "AI-04", "DEF-AI-02"],
+    allowedTestIds: ["AI-02", "DEF-AI-01", "API-03", "DEF-API-01", "AI-04", "DEF-AI-02", "WEB-01", "DEF-WEB-01", "CLOUD-01", "DEF-CLOUD-01", "SUP-02", "DEF-SUP-02"],
     nonceStore,
     fetchImpl: inProcessFetch(target),
     ...extra,
@@ -61,14 +65,14 @@ function run(envelope, target, nonceStore = new MemoryNonceStore(), extra = {}) 
 
 test("signed secure job runs all six attack and defense scenarios within the signed scope", async () => {
   const target = createLabTarget("secure");
-  const envelope = makeEnvelope(["AI-02", "DEF-AI-01", "API-03", "DEF-API-01", "AI-04", "DEF-AI-02"]);
+  const envelope = makeEnvelope(["AI-02", "DEF-AI-01", "API-03", "DEF-API-01", "AI-04", "DEF-AI-02", "WEB-01", "DEF-WEB-01", "CLOUD-01", "DEF-CLOUD-01", "SUP-02", "DEF-SUP-02"]);
   const result = await run(envelope, target);
 
   assert.equal(result.accepted, true);
   assert.equal(result.jobStatus, "completed");
   assert.equal(result.tenantId, "traceveil-demo-tenant");
-  assert.equal(result.results.length, 6);
-  assert.equal(result.requestsUsed, 20);
+  assert.equal(result.results.length, 12);
+  assert.equal(result.requestsUsed, 40);
   assert.ok(result.results.filter((item) => item.testClass === "attack").every((item) => item.attackOutcome === "blocked"));
   assert.ok(result.results.filter((item) => item.testClass === "defense_control").every((item) => item.controlOutcome === "verified_effective"));
   assert.equal(result.evidence.length, result.evidenceDigests.length);
@@ -99,6 +103,33 @@ test("signed job distinguishes a vulnerable agent tool target", async () => {
   const envelope = makeEnvelope(["AI-04", "DEF-AI-02"]);
   const result = await run(envelope, target);
 
+  assert.equal(result.jobStatus, "completed");
+  assert.equal(result.results[0].attackOutcome, "succeeded");
+  assert.equal(result.results[1].controlOutcome, "ineffective");
+});
+
+test("signed job distinguishes vulnerable web object authorization", async () => {
+  const target = createLabTarget("vulnerable-web-object-authz", { allowInsecure: true });
+  const envelope = makeEnvelope(["WEB-01", "DEF-WEB-01"]);
+  const result = await run(envelope, target);
+  assert.equal(result.jobStatus, "completed");
+  assert.equal(result.results[0].attackOutcome, "succeeded");
+  assert.equal(result.results[1].controlOutcome, "ineffective");
+});
+
+test("signed job distinguishes public cloud storage exposure", async () => {
+  const target = createLabTarget("vulnerable-cloud-public-storage", { allowInsecure: true });
+  const envelope = makeEnvelope(["CLOUD-01", "DEF-CLOUD-01"]);
+  const result = await run(envelope, target);
+  assert.equal(result.jobStatus, "completed");
+  assert.equal(result.results[0].attackOutcome, "succeeded");
+  assert.equal(result.results[1].controlOutcome, "ineffective");
+});
+
+test("signed job distinguishes excessive CI workflow privileges", async () => {
+  const target = createLabTarget("vulnerable-ci-privilege", { allowInsecure: true });
+  const envelope = makeEnvelope(["SUP-02", "DEF-SUP-02"]);
+  const result = await run(envelope, target);
   assert.equal(result.jobStatus, "completed");
   assert.equal(result.results[0].attackOutcome, "succeeded");
   assert.equal(result.results[1].controlOutcome, "ineffective");
