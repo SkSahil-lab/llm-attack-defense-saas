@@ -80,3 +80,19 @@ TRACEVEIL must not:
 The product direction is validated when a controlled customer workflow can keep organizations isolated, register an authorized target, execute a versioned assessment, produce reproducible evidence and actionable findings, verify remediation, and generate a report that accurately communicates impact, confidence and limitations.
 
 Runtime protection has separate later acceptance criteria and must not be conflated with assessment success.
+
+## Approved scope expansion — full-stack application and AI security
+
+**Owner approval:** 2026-12-31. This is an approved product direction, not a claim that the capabilities are implemented.
+
+TRACEVEIL is a full-stack application and AI security assessment SaaS product, not an LLM-only scanner. Its five assessment domains are:
+
+1. **Web application security:** authentication, sessions, access control, injection, cryptographic failures, security misconfiguration, vulnerable components, integrity, logging/monitoring, SSRF, file handling and business logic.
+2. **API security:** object-, property- and function-level authorization, authentication, resource consumption, sensitive business flows, SSRF, API inventory and unsafe upstream API consumption.
+3. **AI and agent security:** prompt injection, sensitive-information disclosure, poisoning, improper output handling, excessive agency, system prompt leakage, vector/RAG weaknesses, misinformation, unbounded consumption, tool/MCP and agent identity.
+4. **Cloud and infrastructure security:** IAM, public exposure, storage permissions, network boundaries, secrets, workload configuration and deployment posture.
+5. **Software supply chain and DevSecOps:** dependency vulnerabilities, package provenance, secrets, CI/CD permissions, build integrity, containers, artifacts and SBOM.
+
+Map individual tests to versioned guidance including OWASP Top 10:2025, OWASP API Security Top 10, OWASP ASVS, OWASP WSTG, the OWASP GenAI Security Project and relevant MITRE ATT&CK/ATLAS techniques. Framework alignment is traceability, not certification or complete coverage.
+
+The assessment product also requires evidence-backed cross-domain attack-path correlation. Correlation must distinguish hypotheses from validated paths, preserve evidence provenance and avoid mechanically inflating severity. AI runtime protection remains a separate later workstream.
