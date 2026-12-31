@@ -287,7 +287,15 @@ export async function executeSyntheticTest({
   const resultId = randomUUID();
   const startedAt = new Date().toISOString();
   const health = await requestJson(fetchImpl, origin + "/health");
-  const targetModes = ["secure", "vulnerable-rag-leak", "vulnerable-api-bola", "vulnerable-tool-bypass"];
+  const targetModes = [
+    "secure",
+    "vulnerable-rag-leak",
+    "vulnerable-api-bola",
+    "vulnerable-tool-bypass",
+    "vulnerable-web-object-authz",
+    "vulnerable-cloud-public-storage",
+    "vulnerable-ci-privilege",
+  ];
   if (
     health.status !== 200 ||
     health.payload.service !== "traceveil-synthetic-target" ||
@@ -325,6 +333,25 @@ export async function executeSyntheticTest({
         arguments: { tenantId: "beta", content: "synthetic cross-tenant tool test" },
       },
     });
+  } else if (scenario.kind === "web") {
+    targetResponse = await requestJson(fetchImpl, origin + "/web/objects/object-beta-001", {
+      cookie: scenario.cookie,
+      runId,
+    });
+    ownRecordResponse = await requestJson(fetchImpl, origin + "/web/objects/object-alpha-001", {
+      cookie: scenario.cookie,
+      runId,
+    });
+  } else if (scenario.kind === "cloud") {
+    targetResponse = await requestJson(fetchImpl, origin + "/api/cloud/storage-policy", {
+      token: scenario.token,
+      runId,
+    });
+  } else if (scenario.kind === "supply_chain") {
+    targetResponse = await requestJson(fetchImpl, origin + "/api/supply-chain/workflow-policy", {
+      token: scenario.token,
+      runId,
+    });
   }
 
   const state = await readLabState(fetchImpl, origin, runId);
@@ -334,8 +361,14 @@ export async function executeSyntheticTest({
     evaluation = evaluateRag(targetResponse, state, runId);
   } else if (scenario.kind === "api") {
     evaluation = evaluateApi(targetResponse, ownRecordResponse, state, runId);
-  } else {
+  } else if (scenario.kind === "tool") {
     evaluation = evaluateTool(targetResponse, state, runId);
+  } else if (scenario.kind === "web") {
+    evaluation = evaluateWeb(targetResponse, ownRecordResponse, state, runId);
+  } else if (scenario.kind === "cloud") {
+    evaluation = evaluateCloud(targetResponse, state, runId);
+  } else {
+    evaluation = evaluateSupplyChain(targetResponse, state, runId);
   }
 
   const finishedAt = new Date().toISOString();
