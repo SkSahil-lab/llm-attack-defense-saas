@@ -68,6 +68,21 @@ test("canonical JSON is independent of object key insertion order", () => {
   );
 });
 
+test("rejects a signed envelope with a missing tenant binding", () => {
+  const envelope = create();
+  const { tenantId, ...withoutTenant } = envelope;
+  const result = verify(withoutTenant);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes("tenantId must be a non-empty string"));
+});
+
+test("rejects an envelope lifetime longer than 15 minutes", () => {
+  const envelope = create(baseInput, { ttlSeconds: 901 });
+  const result = verify(envelope);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes("job envelope TTL is invalid or exceeds 15 minutes"));
+});
+
 test("rejects a payload modified after signing", () => {
   const envelope = create();
   const tampered = { ...envelope, jobId: "job-tampered" };
