@@ -3,7 +3,7 @@
 **Package:** `better-auth@1.7.32` (exactly pinned)  
 **Worker route:** `/api/auth/*`  
 **Database binding name:** `DB` (D1)  
-**Status:** Runtime handler scaffolded; isolated schema-generation configuration and CI generation pipeline added. Generated schema/migration are awaiting CI execution and review; real authentication is not yet enabled.
+**Status:** Runtime handler scaffolded; schema generation and migration generation passed CI. The generated SQL migration is reviewed and committed; it has been validated with SQLite 3.46.1, but not yet applied to D1. Real authentication is not yet enabled.
 
 ## Implemented
 
@@ -20,7 +20,7 @@
 ## Deliberately not implemented
 
 - No D1 binding or database resource has been created.
-- No auth schema SQL has been generated or applied.
+- The generated Better Auth core + Organization SQL migration is committed under `db/migrations/auth/0000_better-auth-initial.sql`; it has not been applied to D1.
 - No public sign-up, user seeding, invitations or organization creation flow.
 - No auth UI calls are wired into the sign-in preview.
 - No protected application API or tenant authorization helper exists yet.
@@ -36,12 +36,13 @@ The safer proposed workflow is therefore:
 1. Added `worker/auth-schema.config.ts`, a schema-only Better Auth config with no D1 binding, runtime URL or secret; it mirrors the runtime email/password and Organization plugin schema settings.
 2. Added the standalone `auth@1.7.32` CLI and script `npm run auth:schema` using `generate --adapter drizzle --dialect sqlite`.
 3. Added `drizzle-kit@0.31.11`, `drizzle-orm@0.45.4` and `drizzle.config.ts`; `npm run db:generate` is configured to produce a SQLite migration candidate.
-4. CI now runs both generation commands and uploads the schema plus migration as a short-retention artifact for review. The generated output has not yet been inspected or committed as a migration.
-5. After review, apply the migration only to local D1 and verify through Worker-bound tests. Runtime continues using Better Auth's native D1 adapter; Drizzle is a development-only schema/migration tool.
+4. CI run 52908601540 passed schema generation, SQLite migration generation, artifact upload, type-check, unit tests and production build. The artifact was inspected: seven Better Auth core/Organization tables, their expected indexes and foreign keys were present.
+5. The generated SQL migration was executed against an isolated SQLite 3.46.1 database with foreign-key checks enabled. All seven tables and ten indexes were created; `PRAGMA foreign_key_check` returned no violations, and organization deletion cascaded to its memberships. This is a SQLite syntax/relational check, not a Cloudflare D1 or Better Auth runtime test.
+6. The reviewed SQL and Drizzle migration journal are committed. Next, validate the migration and full auth lifecycle against local Worker-bound D1. Runtime continues using Better Auth's native D1 adapter; Drizzle is a development-only schema/migration tool.
 
 This avoids asking the Kysely generator to introspect D1. The Kysely CLI path generates SQL directly but introspects the configured database; that is not the selected path for this project.
 
-**Not yet verified:** The schema-generation and migration-generation pipeline has been committed, but the CI execution, generated schema, SQL migration and local D1 tests still need to pass and be reviewed. No SQL has been guessed or committed.
+**Remaining verification:** CI generation and the generated SQL have been reviewed, and the SQL passes an isolated SQLite 3.46.1 check. Local Cloudflare D1 migration execution and real Better Auth session lifecycle tests remain outstanding. No remote D1 resource has been created.
 
 ## Migration safety note
 
