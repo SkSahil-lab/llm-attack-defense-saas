@@ -55,7 +55,8 @@ describe("TRACEVEIL Better Auth integration", () => {
   it("rejects public account creation", async () => {
     const response = await request("/api/auth/sign-up/email", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json",
+        origin: baseUrl },
       body: JSON.stringify({
         name: "Unapproved User",
         email: "signup.blocked@traceveil.test",
@@ -75,7 +76,8 @@ describe("TRACEVEIL Better Auth integration", () => {
   it("rejects invalid credentials without creating a session", async () => {
     const response = await request("/api/auth/sign-in/email", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json",
+        origin: baseUrl },
       body: JSON.stringify({
         email: "unknown@traceveil.test",
         password: "Incorrect-Password!2026",
@@ -93,7 +95,8 @@ describe("TRACEVEIL Better Auth integration", () => {
     const userId = await seedCredentialUser();
     const signIn = await request("/api/auth/sign-in/email", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json",
+        origin: baseUrl },
       body: JSON.stringify({ email: testEmail, password: testPassword }),
     });
 
@@ -116,7 +119,8 @@ describe("TRACEVEIL Better Auth integration", () => {
 
     const signOut = await request("/api/auth/sign-out", {
       method: "POST",
-      headers: { cookie, "content-type": "application/json" },
+      headers: { cookie, "content-type": "application/json",
+        origin: baseUrl },
       body: JSON.stringify({}),
     });
     expect(signOut.ok).toBe(true);
