@@ -38,6 +38,21 @@ jobs:
         run: npm install --global npm@12.2.3
       - name: Install dependencies
         run: npm install
+      - name: Generate Better Auth schema
+        working-directory: apps/web
+        run: npm run auth:schema
+      - name: Generate reviewed-candidate SQLite migration
+        working-directory: apps/web
+        run: npm run db:generate
+      - name: Upload generated auth schema candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: traceveil-auth-schema-candidate
+          path: |
+            apps/web/db/auth-schema.ts
+            apps/web/db/migrations/auth/**
+          if-no-files-found: error
+          retention-days: 7
       - name: Type-check
         run: npm run typecheck
       - name: Unit tests
