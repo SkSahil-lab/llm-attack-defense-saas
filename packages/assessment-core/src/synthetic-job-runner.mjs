@@ -47,7 +47,7 @@ export async function executeSignedSyntheticJob(envelope, publicKey, options = {
     allowedTargetOrigins: options.allowedTargetOrigins ?? [],
     allowedTestIds: options.allowedTestIds ?? SUPPORTED_SYNTHETIC_TEST_IDS,
     allowedMethods: options.allowedMethods ?? ["GET", "HEAD", "POST"],
-    limits: options.limits,
+    limits: { ...(options.limits ?? {}), maxTokens: 0, maxSpendUsd: 0 },
     now: options.now,
     nonceStore: options.nonceStore,
   });
