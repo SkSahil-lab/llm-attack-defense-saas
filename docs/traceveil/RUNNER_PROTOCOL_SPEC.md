@@ -42,13 +42,13 @@ The dependency-free `@traceveil/assessment-core/job-envelope` module provides:
 - Replay checks through a nonce-store interface.
 - An in-memory nonce store for tests and local development.
 
-CI run 52975328742 passed 12 job-envelope tests as part of 41 assessment-core tests, plus the existing Worker and lab-target suites.
+CI run 52976132555 passed 14 job-envelope tests and 9 synthetic job-executor tests as part of 52 assessment-core tests, plus 7 Worker tests, 14 lab-target tests, type-check, disposable local D1 migration and production build.
 
 ## Synthetic job executor prototype
 
 The `@traceveil/assessment-core/synthetic-job-runner` module verifies a signed envelope, checks that the signed path/method scope covers each selected synthetic test, executes the tests sequentially, enforces the signed request and duration budgets, requires zero tokens and zero spend, and returns normalized results with SHA-256 evidence digests.
 
-This is an in-process local prototype. It runs only the loopback synthetic target and does not provide a process/container security boundary. The signed tenant ID is carried into the job result, but durable tenant-owned evidence storage is not implemented.
+This is an in-process local prototype. It runs only the loopback synthetic target and does not provide a process/container security boundary. The signed tenant ID is carried into the job result, but durable tenant-owned evidence storage is not implemented. The verified CI run used the test-only in-memory nonce store.
 
 ## Production requirements not yet implemented
 
