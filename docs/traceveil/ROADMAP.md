@@ -65,9 +65,11 @@ Acceptance: every organization-owned resource has server-enforced tenant authori
 
 ## M3 — Assessment engine
 
-Build versioned test-pack interfaces, conventional API/application checks, AI-specific red-team tests, OWASP LLM application risk mapping, safe execution profiles and structured results.
+Build versioned test-pack interfaces and the five-domain assessment catalogue. For AI/agent assessment, integrate the approved initial candidates **Garak**, **Promptfoo** and **PyRIT** through TRACEVEIL-owned adapters. The primary target is a customer-owned remote AI application or explicitly authorized remote endpoint; local model inference on a developer laptop is not required and is excluded from product acceptance.
 
-Acceptance: tests declare prerequisites, actions, budgets and evidence; deterministic and probabilistic tests are reported separately; results record versions/configuration; coverage claims map to implemented tests and limitations.
+Run scanner engines only in a separately isolated runner. Cloudflare Workers remain the control plane. M3 must include provider-neutral endpoint adapters, customer credential brokering, version/ruleset provenance, native-output normalization, safe execution profiles, request/token/USD budgets and evidence quarantine. Specialist tools such as DeepTeam and Giskard remain optional candidates pending compatibility, privacy and license review.
+
+Acceptance: tests declare prerequisites, scope, actions, budgets and evidence; deterministic and probabilistic results are reported separately; AI trials record model/configuration and numerator/denominator; backend side effects are independently checked where applicable; engine/license/dependency versions are recorded; coverage claims map only to implemented tests and limitations. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md).
 
 ## M4 — Blue-team validation and regression
 
