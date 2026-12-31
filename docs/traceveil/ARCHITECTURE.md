@@ -133,3 +133,19 @@ Runtime protection is not assessment execution. It will be a separately deployab
 8. Runtime protection remains separate with explicit latency and failure semantics.
 9. Free-tier assumptions are verified and protected by usage caps.
 10. No component is described as implemented until it exists and has been verified.
+
+## 9. Approved full-stack assessment domain model
+
+**Owner approval:** 2026-12-31. The assessment product covers five domains, not only LLM/AI risks.
+
+1. **Web application security:** access control, authentication, sessions, injection, cryptographic failures, misconfiguration, vulnerable/outdated components, software/data integrity, logging/monitoring, SSRF and business logic.
+2. **API security:** object/property/function authorization, authentication, resource consumption, sensitive business flows, SSRF, inventory and unsafe consumption of upstream APIs.
+3. **AI and agent security:** prompt injection, sensitive-information disclosure, poisoning, improper output handling, excessive agency, system prompt leakage, vector/RAG weaknesses, misinformation, unbounded consumption, tool/MCP permissions and agent identity.
+4. **Cloud and infrastructure security:** IAM, network exposure, public storage, secrets, workload/deployment configuration, logging and security posture.
+5. **Software supply-chain and DevSecOps security:** vulnerable dependencies, secret exposure, CI/CD permissions, build/artifact integrity, provenance and container risks.
+
+Map individual checks to versioned guidance such as OWASP Top 10:2025, OWASP API Security Top 10, OWASP ASVS, OWASP WSTG, OWASP GenAI Security Project and relevant MITRE ATT&CK/ATLAS techniques. Mapping is traceability, not proof of complete coverage.
+
+### Cross-domain attack-path correlation
+
+A correlation layer relates findings across assets and domains into candidate attack paths. It preserves source finding IDs, evidence links, prerequisites and confidence; distinguishes demonstrated paths from inferred hypotheses; avoids mechanically increasing severity merely because findings are connected; and requires safe validation before marking an end-to-end path confirmed. The engine must never expand target scope or perform destructive chaining automatically.
