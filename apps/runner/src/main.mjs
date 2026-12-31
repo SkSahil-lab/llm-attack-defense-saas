@@ -62,6 +62,21 @@ function assertExpectedOutcomes(result) {
       attackTests: { "AI-04": "succeeded" },
       controlTests: { "DEF-AI-02": "ineffective" },
     },
+    "vulnerable-web-object-authz": {
+      testIds: ["WEB-01", "DEF-WEB-01"],
+      attackTests: { "WEB-01": "succeeded" },
+      controlTests: { "DEF-WEB-01": "ineffective" },
+    },
+    "vulnerable-cloud-public-storage": {
+      testIds: ["CLOUD-01", "DEF-CLOUD-01"],
+      attackTests: { "CLOUD-01": "succeeded" },
+      controlTests: { "DEF-CLOUD-01": "ineffective" },
+    },
+    "vulnerable-ci-privilege": {
+      testIds: ["SUP-02", "DEF-SUP-02"],
+      attackTests: { "SUP-02": "succeeded" },
+      controlTests: { "DEF-SUP-02": "ineffective" },
+    },
   }[mode];
   if (!expected) throw new Error("Unexpected synthetic target mode: " + String(mode));
   if (
