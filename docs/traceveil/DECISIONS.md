@@ -87,3 +87,10 @@ TRACEVEIL delivers one assessment product with two first-class capabilities: aut
 Attack outcome, defensive-control outcome, detection outcome and test execution status are independent result dimensions. A blocked attack or model refusal does not by itself prove a control is effective; defensive claims require attributable configuration, policy, backend-state or telemetry evidence. Attack-to-control pairings and unpaired coverage gaps must be explicit.
 
 Garak, Promptfoo and PyRIT remain AI attack-assessment candidates only. They do not constitute the Blue Team. Defensive validation uses versioned control checks and safe test adapters across all five domains. Runtime protection remains a separate later workstream and must not be conflated with defensive assessment.
+
+## ADR-018 — Phase 3 assessment-core-first, SaaS productization second
+**Status:** Accepted (owner direction confirmed: 2026-12-31)
+
+The Phase 3 rebuild first delivers and validates the combined Red Team and Blue Team assessment core across Web, API, AI/Agent, Cloud/Infrastructure and Supply Chain/DevSecOps. The core includes the controlled assessment target, versioned attack/defense test contracts, isolated runner, evidence pipeline, correlation and regression validation.
+
+Only after the core passes controlled-target acceptance gates will the customer-facing TRACEVEIL SaaS workflows be productized in the separate `SkSahil-lab/traceveil` repository. The existing SaaS scaffold is preserved as a foundation but does not replace or reorder the core rebuild. The two-tenant application in this repository is a controlled test target, not the commercial SaaS portal.
