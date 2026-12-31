@@ -46,11 +46,11 @@ mkdirSync(outputDirectory, { recursive: true });
 writeFileSync(
   outputDirectory + "/job-envelope.json",
   JSON.stringify(envelope, null, 2) + "\n",
-  { mode: 0o600 },
+  { mode: 0o644 },
 );
 writeFileSync(
   outputDirectory + "/job-public.pem",
   publicKey.export({ type: "spki", format: "pem" }),
-  { mode: 0o600 },
+  { mode: 0o644 },
 );
 process.stdout.write("Created ephemeral signed synthetic job and public key.\n");
