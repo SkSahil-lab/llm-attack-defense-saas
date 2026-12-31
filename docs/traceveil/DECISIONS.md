@@ -78,3 +78,12 @@ TRACEVEIL's AI assessment capability targets customer-owned remote AI applicatio
 **Status:** Accepted for integration planning (owner approval: 2026-12-31)
 
 The initial AI engine candidates are Garak for automated vulnerability probes, Promptfoo for adversarial evaluation/regression and PyRIT for multi-turn red-team orchestration. DeepTeam and Giskard are specialist candidates for later evaluation; Inspect AI and AgentDojo are benchmark/research resources; LLM Guard and NeMo Guardrails belong to a later blue-team/runtime-protection evaluation track. Approval selects candidates for validation and integration planning only; it does not claim packages are installed, adapters implemented, tests executed or production readiness achieved. All engines run in an isolated runner and are governed by the Assessment Engine Integration Specification.
+
+## ADR-017 — Integrated attack assessment and defense validation
+**Status:** Accepted (owner direction confirmed: 2026-12-31)
+
+TRACEVEIL delivers one assessment product with two first-class capabilities: authorized attack assessment (Red Team) and defensive-control validation (Blue Team). Both apply across Web, API, AI/Agent, Cloud/Infrastructure and Supply Chain/DevSecOps and share asset inventory, engagement authorization, scope, versioned test packs, runner governance, evidence, findings, remediation, retesting and reporting.
+
+Attack outcome, defensive-control outcome, detection outcome and test execution status are independent result dimensions. A blocked attack or model refusal does not by itself prove a control is effective; defensive claims require attributable configuration, policy, backend-state or telemetry evidence. Attack-to-control pairings and unpaired coverage gaps must be explicit.
+
+Garak, Promptfoo and PyRIT remain AI attack-assessment candidates only. They do not constitute the Blue Team. Defensive validation uses versioned control checks and safe test adapters across all five domains. Runtime protection remains a separate later workstream and must not be conflated with defensive assessment.
