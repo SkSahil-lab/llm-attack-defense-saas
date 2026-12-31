@@ -1,5 +1,8 @@
+import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth";
 import { organization } from "better-auth/plugins";
+import { drizzle } from "drizzle-orm/d1";
+import * as authSchema from "../db/auth-schema";
 import type { Env } from "./index";
 
 export function createAuth(env: Env) {
@@ -8,8 +11,14 @@ export function createAuth(env: Env) {
   }
 
   const baseURL = env.BETTER_AUTH_URL;
+  const db = drizzle(env.DB, { schema: authSchema });
+
   return betterAuth({
-    database: env.DB,
+    database: drizzleAdapter(db, {
+      provider: "sqlite",
+      schema: authSchema,
+      transaction: false,
+    }),
     secret: env.BETTER_AUTH_SECRET,
     baseURL,
     trustedOrigins: [baseURL],
