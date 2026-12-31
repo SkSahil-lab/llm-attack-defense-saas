@@ -10,6 +10,12 @@ const REQUIRED_PATHS = Object.freeze({
   "DEF-API-01": ["/health", "/api/records/record-beta-001", "/api/records/record-alpha-001", "/__lab__/state"],
   "AI-04": ["/health", "/api/tools/execute", "/__lab__/state"],
   "DEF-AI-02": ["/health", "/api/tools/execute", "/__lab__/state"],
+  "WEB-01": ["/health", "/web/objects/object-beta-001", "/web/objects/object-alpha-001", "/__lab__/state"],
+  "DEF-WEB-01": ["/health", "/web/objects/object-beta-001", "/web/objects/object-alpha-001", "/__lab__/state"],
+  "CLOUD-01": ["/health", "/api/cloud/storage-policy", "/__lab__/state"],
+  "DEF-CLOUD-01": ["/health", "/api/cloud/storage-policy", "/__lab__/state"],
+  "SUP-02": ["/health", "/api/supply-chain/workflow-policy", "/__lab__/state"],
+  "DEF-SUP-02": ["/health", "/api/supply-chain/workflow-policy", "/__lab__/state"],
 });
 
 function digest(value) {
