@@ -129,15 +129,15 @@ Acceptance: runtime protection is separately deployable or clearly isolated; fai
 
 **Owner approval:** 2026-12-31. This expands the official product scope; it does not mark the engines implemented.
 
-M3 must build versioned test packs and asset models for:
+M2 defines versioned attack tests, defensive-control tests and asset/control models for:
 - Web application security mapped to OWASP Top 10:2025, ASVS and WSTG.
 - API security mapped to the current OWASP API Security Top 10.
 - AI/LLM/agent security mapped to the current OWASP GenAI Security Project and relevant MITRE ATLAS techniques.
 - Cloud and infrastructure configuration, identity, storage and network exposure.
 - Software supply chain, dependencies, secrets, CI/CD, build artifacts and provenance.
 
-Every test must declare domain, asset type, prerequisites, permitted actions, safety budget, expected evidence, framework mapping and limitations. Automated static/configuration checks, active tests and probabilistic model evaluations must be distinguishable. Framework coverage is calculated only from implemented and evidenced tests.
+Every test declares domain, asset type, class, prerequisites, permissions, permitted actions, safety budget, expected evidence, framework mapping and limitations. Configuration checks, active attack tests and probabilistic model evaluations remain distinguishable. Framework coverage is calculated only from implemented and evidenced tests.
 
-M4 adds blue-team validation, before/after comparison, regression selection, false-positive/false-negative tracking, remediation verification and cross-domain attack-path correlation. Correlation must preserve evidence provenance and assumptions; inferred chains must not be presented as confirmed exploits; severity must not be mechanically inflated by chaining.
+M5 implements defensive-control validation and paired attack-resistance tests. M6 combines attack and defense evidence for correlation, remediation, retesting and reporting. Correlation preserves evidence provenance and assumptions; inferred chains are not presented as confirmed exploits; severity is not mechanically inflated by chaining. M7 productizes the validated core in the separate TRACEVEIL SaaS repository.
 
 M8 must assess TRACEVEIL itself across web, API, AI/agent, cloud and supply-chain domains before production readiness.
