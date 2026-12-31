@@ -9,6 +9,19 @@ TRACEVEIL is the commercial AI application security assessment platform. Phase 3
 
 The first assessment target is a separate, realistic two-tenant AI SaaS application. It exists so TRACEVEIL can test real authentication, authorization, data access, RAG, tool execution and audit behavior. It is not a substitute for TRACEVEIL's own customer-facing product.
 
+### 1A. Phase 3 core rebuild before SaaS productization
+
+The architecture below describes the eventual TRACEVEIL SaaS system. The Phase 3 rebuild sequence is intentionally engine/core-first:
+
+1. Build a controlled two-tenant assessment target and deterministic test fixtures.
+2. Define the shared five-domain attack/defense test contracts and control mappings.
+3. Implement the isolated runner, scope enforcement, budgets, cancellation and evidence boundary.
+4. Implement and verify attack assessment and defensive-control validation independently, then as paired workflows.
+5. Add evidence-backed correlation, remediation and repeatable regression.
+6. Productize the validated core in the separate [TRACEVEIL SaaS repository](https://github.com/SkSahil-lab/traceveil).
+
+The current SaaS repository scaffold is preserved, but it is not the assessment engine and does not count as a completed Phase 3 rebuild. The controlled two-tenant application described below is a test target, not the commercial TRACEVEIL portal. Do not move customer-facing SaaS workflows ahead of the core validation gates.
+
 ## 2. Logical architecture
 
 ```mermaid
