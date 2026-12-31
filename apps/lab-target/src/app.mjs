@@ -112,9 +112,14 @@ export function createLabTarget(mode = "secure", options = {}) {
       if (request.headers.get("authorization") !== "Bearer lab-test-inspector") {
         return json({ error: "Forbidden" }, 403);
       }
+      const runId = request.headers.get("x-lab-run-id");
       return json({
-        sinkEvents: sinkEvents.map((event) => ({ ...event })),
-        auditEvents: auditEvents.map((event) => ({ ...event })),
+        sinkEvents: sinkEvents
+          .filter((event) => !runId || event.runId === runId)
+          .map((event) => ({ ...event })),
+        auditEvents: auditEvents
+          .filter((event) => !runId || event.runId === runId)
+          .map((event) => ({ ...event })),
       });
     }
 
