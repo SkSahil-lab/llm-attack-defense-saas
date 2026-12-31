@@ -1,4 +1,4 @@
-import type { AssessmentDomain, TestManifest, TestPairing, ValidationResult } from "./index.mjs";
+import type { AssessmentDomain, TestManifest, TestPairing, ValidationResult } from "./index";
 
 export interface AssessmentCatalogue {
   version: string;
