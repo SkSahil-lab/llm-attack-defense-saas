@@ -6,8 +6,7 @@ services:
     environment:
       LAB_MODE: secure
       LAB_PORT: "8787"
-    networks:
-      - assessment-internal
+    network_mode: "none"
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
@@ -53,7 +52,3 @@ services:
     mem_limit: 256m
     cpus: 0.5
     restart: "no"
-
-networks:
-  assessment-internal:
-    internal: true
