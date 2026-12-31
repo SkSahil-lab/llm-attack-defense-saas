@@ -17,8 +17,10 @@
     "check": "npm run typecheck && npm run test && npm run build",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "test": "npm run test --workspace @traceveil/web && npm run test:core",
-    "test:core": "npm run test --workspace @traceveil/assessment-core"
+    "test": "npm run test --workspace @traceveil/web && npm run test:core && npm run test:lab",
+    "test:core": "npm run test --workspace @traceveil/assessment-core",
+    "test:lab": "npm run test --workspace @traceveil/lab-target",
+    "lab:target": "npm run start --workspace @traceveil/lab-target"
   },
   "devDependencies": {
     "prettier": "3.7.4"
