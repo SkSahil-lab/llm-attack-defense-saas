@@ -21,11 +21,17 @@ flowchart TD
   API --> R2[(R2 files and evidence)]
   API --> Q[Queue / workflow dispatch]
   Q --> RUN[Isolated assessment runner]
-  RUN --> TEST[Versioned test packs]
-  TEST --> TARGET[Authorized customer target]
-  RUN --> RESULT[Structured results]
-  RESULT --> D1
-  RESULT --> R2
+  RUN --> CATALOG[Versioned attack and defense test packs]
+  CATALOG --> RED[Attack assessment adapters]
+  CATALOG --> BLUE[Defense control validators]
+  RED --> TARGET[Authorized customer target]
+  BLUE --> CONTROL[Authorized control and configuration evidence]
+  TARGET --> RESULT[Observed behavior and side effects]
+  CONTROL --> RESULT
+  RUN --> RESULT
+  RESULT --> NORM[Evidence validation and normalization]
+  NORM --> D1
+  NORM --> R2
   W --> REPORT[Findings and reports]
   TARGET --> AI[Customer-owned remote AI application or endpoint]
   TARGET --> VEC[Vector retrieval service]
@@ -86,26 +92,22 @@ A separately deployed, disposable environment with:
 
 A private customer runner is a later capability and requires its own threat model and secure job protocol.
 
-## 5. Assessment engine and evidence
+## 5. Integrated attack assessment, defense validation and evidence
 
-Test packs are modular and versioned. Initial categories include:
-- Authentication, sessions, RBAC, tenant isolation and object-level authorization.
-- Conventional web/API security.
-- Direct and indirect prompt injection.
-- RAG ingestion, retrieval authorization, poisoning and deletion.
-- Tool/MCP/agent permissions and side effects.
-- Sensitive data, privacy and output handling.
-- Model/provider configuration and dependency supply chain.
-- Abuse, resource consumption, availability and cost controls.
-- Infrastructure and deployment configuration.
+TRACEVEIL has two first-class assessment capabilities across all five domains:
 
-Each test declares purpose, prerequisites, scope, permitted actions, expected evidence, safety budget, severity rationale and known limitations. Deterministic security checks and probabilistic model evaluations are reported separately.
+- **Attack assessment (Red Team):** execute authorized, bounded scenarios to identify weaknesses and independently observe backend effects.
+- **Defense validation (Blue Team):** verify defensive controls through read-only configuration inspection, deterministic behavior tests, paired attack-resistance checks, detection/response canaries and regression tests.
 
-A finding records test and engine versions, target asset, timestamp, execution context, reproducible steps, redacted evidence, observed impact, confidence, severity rationale, limitations, remediation and retest status. Evidence is minimized, tenant-scoped, access-controlled, encrypted where stored and subject to retention/deletion policy.
+Both capabilities use the same asset inventory, engagement authorization, scope snapshot, versioned test catalogue, runner governance, evidence pipeline, findings lifecycle and reporting workflow. They are not separate products or isolated modules that are connected only after implementation.
+
+Every test declares its class (attack, defense_control, paired_validation, regression or observation), prerequisites, permissions, permitted actions, budget, expected evidence and limitations. Attack outcome, control outcome, detection outcome and test execution status remain separate result dimensions. A blocked attack is not automatically proof of a working defense; the relevant control must be identified and supported by attributable evidence.
+
+Raw results are quarantined, validated, redacted and normalized before tenant promotion. Findings preserve test/engine versions, asset and tenant scope, reproducible steps, evidence provenance, confidence, severity rationale, limitations, remediation and retest history. See [Attack-and-Defense Validation Specification](ATTACK_DEFENSE_VALIDATION_SPEC.md) for the normative test/result model and five-domain defensive coverage.
 
 ## 5A. AI assessment engine integrations
 
-Garak, Promptfoo and PyRIT are approved initial engine candidates. They execute inside the separately isolated assessment runner, never inside Cloudflare Workers. The primary target is a customer-owned remote AI application or endpoint; a local laptop model is not a product dependency or acceptance requirement. The runner uses provider-neutral adapters, customer-approved credentials, strict egress allowlists, per-run/per-tenant budgets and evidence quarantine. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for engine roles, target modes, provenance, licensing, cost controls and acceptance tests. These integrations are planned, not implemented.
+Garak, Promptfoo and PyRIT are approved initial engine candidates. They execute inside the separately isolated assessment runner, never inside Cloudflare Workers. The primary target is a customer-owned remote AI application or endpoint; a local laptop model is not a product dependency or acceptance requirement. The runner uses provider-neutral adapters, customer-approved credentials, strict egress allowlists, per-run/per-tenant budgets and evidence quarantine. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for engine roles, target modes, provenance, licensing, cost controls and acceptance tests. These integrations are planned, not implemented. They provide AI attack-assessment capability only; they do not implement the Blue Team. Defensive validation is specified separately in [Attack-and-Defense Validation Specification](ATTACK_DEFENSE_VALIDATION_SPEC.md) and is required across all five domains.
 
 ## 6. First realistic assessment target — two-tenant AI SaaS
 
@@ -137,6 +139,7 @@ Runtime protection is not assessment execution. It will be a separately deployab
 8. Runtime protection remains separate with explicit latency and failure semantics.
 9. Free-tier assumptions are verified and protected by usage caps.
 10. No component is described as implemented until it exists and has been verified.
+11. Attack assessment and defense validation are both first-class capabilities; neither can be deferred as an optional add-on.
 
 ## 9. Approved full-stack assessment domain model
 
