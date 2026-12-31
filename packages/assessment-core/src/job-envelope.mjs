@@ -225,6 +225,7 @@ export function createSignedJobEnvelope(input, privateKey, options = {}) {
     jobId: input.jobId,
     assessmentId: input.assessmentId,
     engagementId: input.engagementId,
+    tenantId: input.tenantId,
     targetOrigin: input.targetOrigin,
     scope: input.scope,
     scopeHash: computeScopeHash(input.scope),
@@ -264,7 +265,7 @@ export function verifyJobEnvelope(envelope, publicKey, options = {}) {
     errors.push("signatureAlgorithm must be Ed25519");
   }
 
-  for (const key of ["jobId", "assessmentId", "engagementId", "targetOrigin", "scopeHash", "issuedAt", "expiresAt", "nonce", "signature"]) {
+  for (const key of ["jobId", "assessmentId", "engagementId", "tenantId", "targetOrigin", "scopeHash", "issuedAt", "expiresAt", "nonce", "signature"]) {
     if (!isNonEmptyString(envelope[key])) errors.push(key + " must be a non-empty string");
   }
 
