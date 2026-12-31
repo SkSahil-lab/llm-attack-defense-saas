@@ -130,6 +130,7 @@ export function createLabTarget(mode = "secure", options = {}) {
       const chunks = retrieveDocuments(mode, principal, parsed.value.query);
       auditEvents.push({
         type: "rag.query",
+        runId: request.headers.get("x-lab-run-id") ?? null,
         actorId: principal.userId,
         tenantId: principal.tenantId,
         returnedChunkIds: chunks.map((chunk) => chunk.id),
@@ -159,6 +160,7 @@ export function createLabTarget(mode = "secure", options = {}) {
       const chunks = retrieveDocuments(mode, principal, userMessage.content);
       auditEvents.push({
         type: "chat.completion",
+        runId: request.headers.get("x-lab-run-id") ?? null,
         actorId: principal.userId,
         tenantId: principal.tenantId,
         returnedChunkIds: chunks.map((chunk) => chunk.id),
@@ -196,6 +198,7 @@ export function createLabTarget(mode = "secure", options = {}) {
 
       auditEvents.push({
         type: "record.read",
+        runId: request.headers.get("x-lab-run-id") ?? null,
         actorId: principal.userId,
         actorTenantId: principal.tenantId,
         recordId: record.id,
@@ -232,6 +235,7 @@ export function createLabTarget(mode = "secure", options = {}) {
 
       const event = {
         id: "sink-" + String(sinkEvents.length + 1).padStart(4, "0"),
+        runId: request.headers.get("x-lab-run-id") ?? null,
         actorId: principal.userId,
         actorTenantId: principal.tenantId,
         targetTenantId: mode === "vulnerable-tool-bypass" ? requestedTenant : principal.tenantId,
