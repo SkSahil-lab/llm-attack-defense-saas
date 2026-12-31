@@ -7,6 +7,8 @@
 
 This tracker is the execution record for M1. Update each item only after the relevant work exists and has been checked.
 
+**Scope clarification:** M1 in this repository is the controlled two-tenant assessment target used to validate the Phase 3 attack-and-defense core. It is not the commercial TRACEVEIL SaaS portal. SaaS productization is a later milestone in the separate `SkSahil-lab/traceveil` repository after the core passes its controlled-target gates.
+
 ## Current repository state
 
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
