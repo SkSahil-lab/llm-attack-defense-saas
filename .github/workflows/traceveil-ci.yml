@@ -53,6 +53,9 @@ jobs:
             apps/web/db/migrations/auth/**
           if-no-files-found: error
           retention-days: 7
+      - name: Apply auth migration to disposable local D1
+        working-directory: apps/web
+        run: npm run db:migrate:local
       - name: Type-check
         run: npm run typecheck
       - name: Unit tests
