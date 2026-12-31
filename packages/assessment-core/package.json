@@ -15,6 +15,10 @@
     "./synthetic-adapter": {
       "types": "./src/synthetic-adapter.d.ts",
       "import": "./src/synthetic-adapter.mjs"
+    },
+    "./job-envelope": {
+      "types": "./src/job-envelope.d.ts",
+      "import": "./src/job-envelope.mjs"
     }
   },
   "scripts": {
