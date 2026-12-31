@@ -95,3 +95,21 @@
 
 ## Minimum release gates
 No customer-facing production release until tenant isolation and object authorization pass; authentication and privileged access are reviewed; runner isolation and egress are verified; secret/dependency/static checks are integrated; evidence access and deletion are tested; rate limits, quotas, cancellation and audit events work; release-blocking findings are resolved or explicitly risk-accepted; and incident/vulnerability reporting processes exist.
+
+## Full-stack assessment coverage requirements
+
+TRACEVEIL assesses the complete authorized application environment, not only its AI components. Each domain requires distinct test packs, asset models, evidence and limitations.
+
+- **Web application:** map routes, trust boundaries, authentication/session flows, roles and sensitive business operations. Test broken access control/IDOR, authentication/session weaknesses, injection, XSS, CSRF where applicable, SSRF, path traversal, unsafe file handling, cryptographic failures, security misconfiguration and vulnerable components. Use OWASP Top 10:2025 as risk taxonomy, ASVS for verifiable requirements and WSTG for methodology. A Top 10 checklist is not a complete penetration test or ASVS verification.
+- **API:** inventory versions, routes, methods, schemas, authentication and sensitive business flows. Test object-, property- and function-level authorization, authentication, unrestricted resource consumption, sensitive business-flow abuse, SSRF, misconfiguration, API inventory gaps and unsafe upstream API consumption. Record the OWASP API Security Top 10 version used.
+- **AI/agents:** assess model integrations, instructions, prompts, retrieval sources, vector stores, memory, tools, MCP servers and agent boundaries. Test prompt injection, sensitive-information disclosure, supply-chain risks, data/model poisoning, improper output handling, excessive agency, system prompt leakage, vector/RAG weaknesses, misinformation and unbounded consumption. Include agent identity, delegated authority, tool allowlists, argument validation, confirmation and side-effect controls. Map to versioned OWASP GenAI guidance and relevant MITRE ATLAS techniques.
+- **Cloud/infrastructure:** assess in-scope cloud identity/access, public exposure, storage permissions, network boundaries, secret handling, workload configuration, logging and deployment posture. Require explicit authorization and provider-specific read permissions; do not change configurations without separate approval. Source-code review alone cannot establish cloud security.
+- **Supply chain/DevSecOps:** assess dependency vulnerabilities, package provenance, lockfile integrity, exposed secrets, CI/CD permissions, build workflows, artifact/container risks and SBOM where available. Distinguish vulnerable dependencies from exploitability hypotheses and consider reachability/deployment context.
+
+### Cross-domain attack paths
+
+Correlate evidence-backed weaknesses across domains (for example, exposed credentials plus excessive cloud permissions, or an AI agent's tool plus a broken API authorization boundary). Preserve provenance, prerequisites, confidence and individual finding severity. Label unverified chains as hypotheses; do not claim end-to-end exploitability until safely validated. Do not inflate severity by simply adding scores; explain incremental business impact and assumptions.
+
+### Coverage, severity and reporting
+
+Maintain versioned mappings from each test to framework reference, domain, asset type, prerequisites and expected evidence. Report tested, passed, failed, blocked, not applicable and not assessed separately. Record tool versions, configuration, target scope, timestamps, evidence, false-positive disposition and blind spots. Do not claim OWASP compliance, certification, complete coverage or security guarantees solely from framework mapping or automated results.
