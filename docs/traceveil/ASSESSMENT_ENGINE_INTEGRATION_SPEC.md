@@ -1,7 +1,7 @@
 # TRACEVEIL Assessment Engine Integration Specification
 
 **Status:** Product-owner approved integration direction; engineering validation pending.  
-**Workstream:** Phase 3 — TRACEVEIL SaaS assessment platform  
+**Workstream:** Phase 3 rebuild — engine-neutral assessment core (SaaS productization follows)  
 **Scope:** AI/LLM/agent assessment engine integrations  
 **Last reviewed:** 2026-12-31
 
@@ -9,7 +9,7 @@
 
 ## 1. Decision summary
 
-TRACEVEIL will assess **remote, customer-owned AI applications and endpoints**. The user's laptop and a locally hosted model are not part of the product's required assessment infrastructure. Local Ollama is not a supported product dependency or an acceptance prerequisite.
+TRACEVEIL will assess **remote, customer-owned AI applications and endpoints**. The user's laptop and a locally hosted model are not part of the product's required assessment infrastructure. Local Ollama is not a supported product dependency or an acceptance prerequisite. The first integration and acceptance gates use a controlled synthetic target; customer-owned remote endpoints are introduced only after runner isolation, scope enforcement, evidence handling and safety gates pass. This keeps early development deterministic and avoids using customer systems as integration fixtures.
 
 The first AI engine candidates are:
 
