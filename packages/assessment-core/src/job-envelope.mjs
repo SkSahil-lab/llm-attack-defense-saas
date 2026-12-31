@@ -252,7 +252,7 @@ export function verifyJobEnvelope(envelope, publicKey, options = {}) {
   }
 
   const allowedEnvelopeKeys = [
-    "version", "signatureAlgorithm", "jobId", "assessmentId", "engagementId",
+    "version", "signatureAlgorithm", "jobId", "assessmentId", "engagementId", "tenantId",
     "targetOrigin", "scope", "scopeHash", "testIds", "budget", "issuedAt",
     "expiresAt", "nonce", "signature",
   ];
