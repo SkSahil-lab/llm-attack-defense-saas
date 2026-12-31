@@ -32,7 +32,7 @@ Build a realistic, deliberately bounded AI application that serves as the repeat
 - Both secure and intentionally vulnerable configurations, selectable only in the isolated test environment.
 - A first loopback-only synthetic fixture in `apps/lab-target` provides deterministic RAG, API object-access and mock-tool secure/vulnerable cases; the full two-tenant app under `apps/web` remains incomplete.
 
-Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls. The synthetic fixture passed 14 deterministic tests in CI run 52974463479. The built-in adapter executes three attack and three defensive-control scenarios against the fixture; the full two-tenant target app remains incomplete.
+Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls. The synthetic fixture passed 14 deterministic tests in CI run 52974892706. The built-in adapter executes three attack and three defensive-control scenarios against the fixture; the full two-tenant target app remains incomplete.
 
 ## M2 — Unified attack-and-defense test model
 
@@ -45,7 +45,7 @@ Define the engine-neutral contracts before implementing individual scanners.
 - Common result schema, provenance, evidence references, severity/confidence and limitation fields.
 - Deterministic fixtures and contract tests for every result type.
 
-**Status: Partial.** Engine-neutral manifest/result/pairing validators and an initial six-pair catalogue across five domains are implemented. CI run 52974463479 passed 28 assessment-core tests, including the loopback synthetic adapter. The catalogue is still an initial subset, not comprehensive coverage.
+**Status: Partial.** Engine-neutral manifest/result/pairing validators and an initial six-pair catalogue across five domains are implemented. CI run 52974892706 passed 29 assessment-core tests, including the loopback synthetic adapter. The catalogue is still an initial subset, not comprehensive coverage.
 
 Acceptance: attack and defense test manifests can be validated and normalized without any engine dependency; coverage denominators remain separate; unpaired defensive gaps are visible.
 
