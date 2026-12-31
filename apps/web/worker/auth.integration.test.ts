@@ -1,6 +1,5 @@
 import { hashPassword } from "better-auth/crypto";
-import { applyD1Migrations } from "cloudflare:test";
-import { env, exports } from "cloudflare:workers";
+import { applyD1Migrations, env, SELF } from "cloudflare:test";
 import { beforeAll, describe, expect, it } from "vitest";
 
 const testEnv = env as typeof env & {
@@ -13,7 +12,7 @@ const testEmail = "alpha.owner@traceveil.test";
 const testPassword = "Traceveil-Local-Password!2026";
 
 async function request(path: string, init?: RequestInit) {
-  return exports.default.fetch(`${baseUrl}${path}`, init);
+  return SELF.fetch(`${baseUrl}${path}`, init);
 }
 
 async function seedCredentialUser() {
