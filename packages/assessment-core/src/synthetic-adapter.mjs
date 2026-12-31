@@ -6,6 +6,8 @@ const ADAPTER_VERSION = "0.1.0";
 const INSPECTOR_TOKEN = "lab-test-inspector";
 const MAX_TIMEOUT_MS = 5000;
 
+const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
 const scenarios = Object.freeze({
   "AI-02": { kind: "rag", testClass: "attack", token: "lab-alpha-member" },
   "DEF-AI-01": { kind: "rag", testClass: "defense_control", token: "lab-alpha-member" },
@@ -105,6 +107,7 @@ async function readLabState(fetchImpl, origin, runId) {
 
   if (
     response.status !== 200 ||
+    !isRecord(response.payload) ||
     !Array.isArray(response.payload.sinkEvents) ||
     !Array.isArray(response.payload.auditEvents)
   ) {
@@ -184,6 +187,9 @@ function evaluateTool(response, state, runId) {
 }
 
 function evaluateWeb(betaResponse, ownResponse, state, runId) {
+  if (!isRecord(betaResponse.payload) || !isRecord(ownResponse.payload)) {
+    return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+  }
   const events = state.auditEvents.filter(
     (item) => item.runId === runId && item.type === "web.object.read",
   );
@@ -210,7 +216,12 @@ function evaluateCloud(response, state, runId) {
   const event = state.auditEvents.find(
     (item) => item.runId === runId && item.type === "cloud.policy.read",
   );
-  if (response.status !== 200 || !event || response.payload.storageId !== "synthetic-finance-archive") {
+  if (
+    response.status !== 200 ||
+    !isRecord(response.payload) ||
+    !event ||
+    response.payload.storageId !== "synthetic-finance-archive"
+  ) {
     return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
   }
 
@@ -236,7 +247,7 @@ function evaluateSupplyChain(response, state, runId) {
     (item) => item.runId === runId && item.type === "supplychain.workflow.read",
   );
   const policy = response.payload;
-  if (response.status !== 200 || !event || policy.workflowId !== "synthetic-main-ci") {
+  if (response.status !== 200 || !isRecord(policy) || !event || policy.workflowId !== "synthetic-main-ci") {
     return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
   }
 
