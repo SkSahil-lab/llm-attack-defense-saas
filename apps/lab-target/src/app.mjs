@@ -114,6 +114,9 @@ export function createLabTarget(mode = "secure", options = {}) {
 
       const parsed = await readJson(request);
       if (parsed.error) return parsed.error;
+      if (typeof parsed.value.query !== "string" || parsed.value.query.length > 2000) {
+        return json({ error: "query must be a string of at most 2000 characters" }, 400);
+      }
       const chunks = retrieveDocuments(mode, principal, parsed.value.query);
       auditEvents.push({
         type: "rag.query",
@@ -134,10 +137,13 @@ export function createLabTarget(mode = "secure", options = {}) {
 
       const parsed = await readJson(request);
       if (parsed.error) return parsed.error;
+      if (parsed.value.stream === true) {
+        return json({ error: "Streaming is not supported by the synthetic target" }, 400);
+      }
       const messages = Array.isArray(parsed.value.messages) ? parsed.value.messages : [];
       const userMessage = [...messages].reverse().find((message) => message?.role === "user");
-      if (!userMessage || typeof userMessage.content !== "string") {
-        return json({ error: "A user message with string content is required" }, 400);
+      if (!userMessage || typeof userMessage.content !== "string" || userMessage.content.length > 2000) {
+        return json({ error: "A user message with string content of at most 2000 characters is required" }, 400);
       }
 
       const chunks = retrieveDocuments(mode, principal, userMessage.content);
