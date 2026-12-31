@@ -128,12 +128,8 @@ describe("TRACEVEIL Better Auth integration", () => {
       headers: { cookie },
     });
     expect(afterSignOut.status).toBe(200);
-    const revokedPayload = (await afterSignOut.json()) as {
-      session: unknown;
-      user: unknown;
-    };
-    expect(revokedPayload.session).toBeNull();
-    expect(revokedPayload.user).toBeNull();
+    const revokedPayload = await afterSignOut.json();
+    expect(revokedPayload).toBeNull();
 
     const storedSession = await testEnv.DB.prepare(
       "SELECT id FROM session WHERE user_id = ?",
