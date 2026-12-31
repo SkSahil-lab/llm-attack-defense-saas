@@ -52,7 +52,6 @@ export interface JobEnvelopeVerifyOptions {
   allowedTestIds: string[];
   allowedMethods?: string[];
   limits?: Partial<JobBudget>;
-  maxTtlSeconds?: number;
   now?: number;
   nonceStore?: NonceStore;
 }
