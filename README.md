@@ -6,12 +6,11 @@ This repository is being rebuilt on the `phase3-rebuild` branch. Earlier Phase 3
 
 ## Product goal
 
-Build a customer-facing AI application security platform with two connected capabilities:
+Build a customer-facing **full-stack application and AI security assessment platform**. TRACEVEIL assesses authorized applications across five connected domains: web application, API, AI/agent, cloud/infrastructure and software supply chain. It correlates validated weaknesses into cross-domain attack paths, captures reproducible evidence, recommends remediation and verifies fixes.
 
-1. **AI security assessment** — assess authorized AI applications, collect reproducible evidence, report findings, recommend fixes and verify remediation.
-2. **AI runtime protection** — inspect AI traffic and enforce configured safeguards while applications are running. This is a later, separate workstream. Prior VaultGate work may inform its design, but integration is not assumed to be complete.
+**AI runtime protection** remains a later, separate workstream. Prior VaultGate work may inform its design, but integration is not assumed to be complete.
 
-The assessment product is the first delivery priority.
+The complete application-security assessment product—not only LLM testing—is the first delivery priority.
 
 ## How the three-part sprint connects
 
@@ -55,8 +54,8 @@ The application will use a cohesive premium design system, responsive layouts, c
 1. M0 — product charter, architecture, governance and security requirements (**documentation baseline complete**)
 2. M1 — premium two-tenant demonstration AI application
 3. M2 — TRACEVEIL platform foundation and customer/project workflows
-4. M3 — assessment engine and red-team test packs
-5. M4 — blue-team validation and regression
+4. M3 — five-domain assessment engine and versioned test packs
+5. M4 — blue-team validation, attack-path correlation and regression
 6. M5 — isolated runner and job orchestration
 7. M6 — findings, evidence and reporting
 8. M7 — runtime protection exploration and VaultGate integration assessment
@@ -73,9 +72,10 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [UI/UX design system](docs/traceveil/UI_UX_DESIGN_SYSTEM.md)
 - [M1 implementation specification](docs/traceveil/M1_IMPLEMENTATION_SPEC.md)
 - [M1 security test matrix](docs/traceveil/M1_SECURITY_TEST_MATRIX.md)
+- [Full-stack assessment framework](docs/traceveil/ASSESSMENT_FRAMEWORK.md)
 
 ## Safety and status
 
 All assessments require explicit authorization, defined targets, permitted test methods, rate limits and stop conditions. No testing of third-party or production systems is permitted without documented authorization.
 
-**Current status:** M0 documentation baseline complete. M1.0 foundation and the M1.1 responsive interface preview are present on `phase3-rebuild`: workspace navigation, Alpha/Beta visual switcher, onboarding and sign-in previews, assistant, documents, team/roles, activity and settings screens. Reusable UI primitives are in place. The initial Worker unit tests and CI validation workflow are committed; the latest run is pending, so no passing test or build is claimed. Real authentication, tenant isolation, D1 schema, private document storage, AI retrieval, controlled tool actions, TRACEVEIL portal, assessment runner and production deployment are not yet implemented.
+**Current status:** M0 documentation baseline complete. M1.0 foundation, M1.1 responsive interface preview and M1.2 guarded authentication scaffold are present on `phase3-rebuild`. CI run `52816574459` completed with failure: dependency installation, type-check and four unit tests passed; the production build failed in the Cloudflare Vite integration. No successful production build is claimed. Real sign-in/session lifecycle, D1 schema, tenant authorization, private document storage, AI retrieval, controlled tool actions, TRACEVEIL customer portal, five-domain assessment engines, isolated runner and production deployment remain incomplete.
