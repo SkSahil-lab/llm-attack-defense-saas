@@ -47,3 +47,8 @@ The app is configured for the Cloudflare Workers Vite integration, but UI work d
 ## Current limits
 
 The application has a premium UI preview, health endpoint and guarded Better Auth handler. A local D1 binding and migration command are configured, but local Worker-bound migration execution and the working sign-in/session lifecycle still require CI/runtime verification. Server-side organization membership checks, tenant-scoped repositories, Alpha/Beta fixtures and security tests are not yet implemented. The sign-in page remains a non-persistent preview until those pieces are complete.
+
+
+### Migration candidate generation
+
+CI generates Better Auth schema and a Drizzle migration candidate under `apps/web/.generated/auth-migrations/`. This directory is intentionally separate from `apps/web/db/migrations/auth/`, which contains only reviewed, committed migrations applied to the disposable local D1 database. Generated candidates are uploaded as short-lived CI artifacts for review and are not automatically applied.
