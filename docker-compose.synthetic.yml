@@ -4,7 +4,8 @@ services:
       context: .
       dockerfile: apps/lab-target/Dockerfile
     environment:
-      LAB_MODE: secure
+      LAB_MODE: ${LAB_MODE:-secure}
+      LAB_ALLOW_INSECURE_MODE: ${LAB_ALLOW_INSECURE_MODE:-0}
       LAB_PORT: "8787"
     network_mode: "none"
     read_only: true
@@ -39,6 +40,7 @@ services:
     environment:
       TRACEVEIL_JOB_FILE: /run/traceveil/job-envelope.json
       TRACEVEIL_PUBLIC_KEY_FILE: /run/traceveil/job-public.pem
+      TRACEVEIL_SANDBOX_PROFILE: docker-loopback-only-v1
     volumes:
       - ${TRACEVEIL_JOB_DIR:-./.local-runner}:/run/traceveil:ro
     read_only: true
