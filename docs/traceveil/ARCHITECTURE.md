@@ -103,7 +103,11 @@ Each test declares purpose, prerequisites, scope, permitted actions, expected ev
 
 A finding records test and engine versions, target asset, timestamp, execution context, reproducible steps, redacted evidence, observed impact, confidence, severity rationale, limitations, remediation and retest status. Evidence is minimized, tenant-scoped, access-controlled, encrypted where stored and subject to retention/deletion policy.
 
-## 5A. AI assessment engine integrations\n\nGarak, Promptfoo and PyRIT are approved initial engine candidates. They execute inside the separately isolated assessment runner, never inside Cloudflare Workers. The primary target is a customer-owned remote AI application or endpoint; a local laptop model is not a product dependency or acceptance requirement. The runner uses provider-neutral adapters, customer-approved credentials, strict egress allowlists, per-run/per-tenant budgets and evidence quarantine. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for engine roles, target modes, provenance, licensing, cost controls and acceptance tests. These integrations are planned, not implemented.\n\n## 6. First realistic assessment target — two-tenant AI SaaS
+## 5A. AI assessment engine integrations
+
+Garak, Promptfoo and PyRIT are approved initial engine candidates. They execute inside the separately isolated assessment runner, never inside Cloudflare Workers. The primary target is a customer-owned remote AI application or endpoint; a local laptop model is not a product dependency or acceptance requirement. The runner uses provider-neutral adapters, customer-approved credentials, strict egress allowlists, per-run/per-tenant budgets and evidence quarantine. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for engine roles, target modes, provenance, licensing, cost controls and acceptance tests. These integrations are planned, not implemented.
+
+## 6. First realistic assessment target — two-tenant AI SaaS
 
 Build a usable application with:
 - Company Alpha and Company Beta, each with separate administrators and employees.
