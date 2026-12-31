@@ -15,6 +15,9 @@ const testIdsByMode = {
   "vulnerable-rag-leak": ["AI-02", "DEF-AI-01"],
   "vulnerable-api-bola": ["API-03", "DEF-API-01"],
   "vulnerable-tool-bypass": ["AI-04", "DEF-AI-02"],
+  "vulnerable-web-object-authz": ["WEB-01", "DEF-WEB-01"],
+  "vulnerable-cloud-public-storage": ["CLOUD-01", "DEF-CLOUD-01"],
+  "vulnerable-ci-privilege": ["SUP-02", "DEF-SUP-02"],
 };
 const testIds = testIdsByMode[mode];
 if (!testIds) throw new Error("Unsupported LAB_MODE: " + mode);
