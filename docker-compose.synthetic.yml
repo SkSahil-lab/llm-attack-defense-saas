@@ -40,7 +40,7 @@ services:
       TRACEVEIL_JOB_FILE: /run/traceveil/job-envelope.json
       TRACEVEIL_PUBLIC_KEY_FILE: /run/traceveil/job-public.pem
     volumes:
-      - \${TRACEVEIL_JOB_DIR:-./.local-runner}:/run/traceveil:ro
+      - ${TRACEVEIL_JOB_DIR:-./.local-runner}:/run/traceveil:ro
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
