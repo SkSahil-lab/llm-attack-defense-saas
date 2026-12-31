@@ -29,13 +29,13 @@
 | C-10 | Owner is denied by an admin-only member-list check | `apps/web/worker/tenant.ts` returns 403 unless `membership.role === "admin"`. Better Auth's documented default owner role has full organization control; the route must use explicit Owner/Admin/Member permissions, not literal admin equality. Add owner-specific tests and verify role values against the pinned package. |
 | C-11 | Phase 3 must rebuild both attack and defense before SaaS productization | Added `ATTACK_DEFENSE_VALIDATION_SPEC.md`; clarified separate attack/control/detection/execution outcomes, five-domain coverage and paired-validation gaps. Roadmap now builds the controlled target, shared contracts, runner, Red Team, Blue Team and correlation before SaaS integration. Documentation only; no engines or validators implemented. |
 | C-12 | Previous roadmap ordered runner after engine and SaaS work too early | Reordered delivery so the isolated runner precedes active engine execution and the validated core precedes TRACEVEIL SaaS productization. Existing `traceveil` auth/tenancy scaffold is preserved but is not the Phase 3 core. |
-| C-13 | Better Auth integration test fixture and post-logout assertion were inaccurate | Better Auth credential accounts require `accountId` to equal the user's stable ID; the fixture used the email address. The test also expected an object after logout, while the observed endpoint response is JSON null. Both test assertions were corrected; CI run 52972605750 is pending. No auth implementation change was made for these fixture corrections. |
+| C-13 | Better Auth integration test fixture and post-logout assertion were inaccurate | Better Auth credential accounts require `accountId` to equal the user's stable ID; the fixture used the email address. The test also expected an object after logout, while the observed endpoint response is JSON null. Both test assertions were corrected. CI run 52972605750 passed on commit `397975d3fc321e216d316901abecf9bedc3b232c`; no auth implementation change was made for these fixture corrections. |
 
 ### Product branch test/CI snapshot
 
 - 11 test cases were declared across three product-branch test files at the inspected code head.
 - Product feature-branch CI runs 52958786699 and 52958885122 passed dependency installation, type-check, tests and build. This does not prove complete M1 behavior.
-- Phase 3 run 52972131661 exposed the inaccurate auth fixture/response assertions; corrections are on `feat/phase3-attack-defense` and run 52972605750 is pending. The assessment-core contract tests have not yet been confirmed as executed.
+- Phase 3 run 52972131661 exposed the inaccurate auth fixture/response assertions; corrections are on `feat/phase3-attack-defense`. Run 52972605750 passed schema/migration generation, local D1 migration, type-check, 7 Worker tests, 13 assessment-core contract tests and production build.
 - The product README was corrected to distinguish auth scaffolding, read-only tenant routes, static workspace screens and unimplemented workflows.
 - No browser click-through, remote D1 resource or production deployment has been verified.
 
