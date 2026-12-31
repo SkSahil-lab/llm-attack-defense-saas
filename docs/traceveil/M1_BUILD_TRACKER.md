@@ -2,7 +2,7 @@
 
 **Baseline branch:** `phase3-rebuild`  
 **Current continuation branch:** `feat/phase3-attack-defense`  
-**Status:** M0 documentation complete; M1 target scaffold and Better Auth runtime foundation exist; full target workflows and tenant authorization remain incomplete. The Phase 3 core now has an engine-neutral contract/catalogue package, a loopback-only synthetic target and a deterministic adapter for six attack/defense test IDs. CI run 52974892706 passed 7 Worker tests, 29 core contract/adapter tests, 14 lab-target tests, type-check, disposable local D1 migration and production build. These are synthetic fixture checks, not third-party engine runs or production-isolation verification.  
+**Status:** M0 documentation complete; M1 target scaffold and Better Auth runtime foundation exist; full target workflows and tenant authorization remain incomplete. The Phase 3 core now has an engine-neutral contract/catalogue package, a loopback-only synthetic target and a deterministic adapter for six attack/defense test IDs. CI run 52975328742 passed 7 Worker tests, 41 core contract/adapter/job-envelope tests, 14 lab-target tests, type-check, disposable local D1 migration and production build. These are synthetic fixture checks, not third-party engine runs or production-isolation verification.  
 **Hosting direction:** Cloudflare-first.  
 **Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
 
@@ -15,7 +15,7 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- The engine-neutral `@traceveil/assessment-core` package validates test manifests, independent result dimensions, attack/control pairings and five-domain catalogue coverage. The initial catalogue now contains six attack/defense pairs across five domains.
+- The engine-neutral `@traceveil/assessment-core` package validates test manifests, independent result dimensions, attack/control pairings and five-domain catalogue coverage. The initial catalogue now contains six attack/defense pairs across five domains; the package also contains a signed job-envelope validator with in-memory replay protection for tests.
 - Its synthetic adapter executes six deterministic test IDs for RAG ACL, API BOLA and agent tool authorization against `apps/lab-target`; it rejects non-loopback targets and returns normalized results/evidence references.
 - `apps/lab-target/` is a separate loopback-only synthetic fixture with secure and opt-in vulnerable RAG, API object-access and mock-tool modes. The complete workspace passed CI run 52974463479.
 - Product repository branch `feat/auth-and-tenancy` remains separate; its CI runs 52958786699 and 52958885122 passed at those commits. Those results do not prove full M1 acceptance or browser click-through.
