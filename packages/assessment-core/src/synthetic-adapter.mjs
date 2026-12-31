@@ -67,12 +67,27 @@ async function requestJson(fetchImpl, url, { method = "GET", token, runId, body 
     throw new Error("Synthetic target redirects are not permitted");
   }
 
-  const contentType = (response.headers.get("content-type") ?? "").toLowerCase();
-  if (!contentType.includes("application/json")) {
+  const contentType = (response.headers.get("content-type") ?? "")
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
+  if (contentType !== "application/json" && !contentType.endsWith("+json")) {
     throw new Error("Synthetic target returned a non-JSON response");
   }
 
-  return { status: response.status, payload: await response.json() };
+  const raw = await response.text();
+  if (new TextEncoder().encode(raw).byteLength > 32 * 1024) {
+    throw new Error("Synthetic target response exceeded the 32 KiB evidence limit");
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(raw);
+  } catch {
+    throw new Error("Synthetic target returned invalid JSON");
+  }
+
+  return { status: response.status, payload };
 }
 
 async function readLabState(fetchImpl, origin) {
