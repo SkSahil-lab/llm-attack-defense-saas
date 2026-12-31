@@ -176,6 +176,7 @@ These IDs reserve an initial defensive catalogue namespace. Before implementatio
 | Attack-and-defense product direction | Incorporated in this specification |
 | Shared lifecycle and independent result dimensions | Manifest/result contract validators implemented in `@traceveil/assessment-core`; 13 contract tests passed in CI run 52972605750; orchestration lifecycle not implemented |
 | Five-domain attack/defense test catalogue | Initial engine-neutral catalogue implemented with one attack and one defense-control manifest per domain; 21 contract/catalogue tests passed in CI run 52973103641; tests have not been executed against a target |
+| Synthetic target | Loopback-only fixture implemented for RAG, API object access and mock-tool scenarios; CI verification pending; no external model or egress |
 | Attack-to-control pairing | Pairing validator and five initial direct pairings implemented and covered by CI; persistent pairing registry not implemented |
 | Isolated runner | Not implemented |
 | Defensive control validators | Not implemented |
