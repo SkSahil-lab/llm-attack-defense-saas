@@ -81,6 +81,7 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [Attack-and-defense validation specification](docs/traceveil/ATTACK_DEFENSE_VALIDATION_SPEC.md)
 - [Assessment core contract package](packages/assessment-core/README.md)
 - [Synthetic assessment target](apps/lab-target/README.md)
+- [Runner job protocol specification](docs/traceveil/RUNNER_PROTOCOL_SPEC.md)
 - [Documentation reconciliation register](docs/traceveil/RECONCILIATION_REGISTER.md)
 
 ## Safety and status
