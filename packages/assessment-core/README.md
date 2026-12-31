@@ -12,7 +12,8 @@ This package is the first engine-neutral implementation slice of the Phase 3 reb
 - Requires detection evidence before a result can claim detected.
 - Includes an initial five-domain catalogue with explicit attack-to-defense relationships.
 - Executes six deterministic synthetic test IDs against the loopback lab target: AI-02, DEF-AI-01, API-03, DEF-API-01, AI-04 and DEF-AI-02.
-- Signs and verifies bounded Ed25519 job envelopes, scope hashes, target/test allowlists, TTL, budgets and replay nonces.
+- Signs and verifies tenant-bound Ed25519 job envelopes, scope hashes, target/test allowlists, TTL, budgets and replay nonces.
+- Executes signed synthetic jobs sequentially within signed path/method/request/time limits and returns normalized results plus evidence digests.
 - Restricts the synthetic adapter to http://127.0.0.1 ports 8787-8799 and returns normalized results plus evidence objects.
 - Includes dependency-free Node.js contract, catalogue and synthetic-adapter tests.
 
@@ -28,6 +29,6 @@ The root test command runs the existing Worker tests, this package's tests and t
 
 ## Explicit limitations
 
-The synthetic adapter is a deterministic local test harness, not the isolated production runner. The job-envelope module validates signed instructions but does not execute them or provide process isolation. Its in-memory nonce store is for tests only. It does not execute Promptfoo, Garak or PyRIT; call a real model; connect to customer targets; enforce container/network isolation; authorize real engagements; persist evidence; orchestrate jobs; or prove production control effectiveness. It runs only the named synthetic routes against the loopback fixture. Those production capabilities require separate implementation and security testing.
+The synthetic adapter and job executor are deterministic local test harnesses, not the isolated production runner. The job-envelope module validates signed instructions; the synthetic job executor applies limited in-process budgets, but neither provides process/container isolation or durable replay protection. The in-memory nonce store is for tests only. It does not execute Promptfoo, Garak or PyRIT; call a real model; connect to customer targets; enforce container/network isolation; authorize real engagements; persist evidence; orchestrate jobs; or prove production control effectiveness. It runs only the named synthetic routes against the loopback fixture. Those production capabilities require separate implementation and security testing.
 
 No scanner engine or third-party runtime dependency is included.
