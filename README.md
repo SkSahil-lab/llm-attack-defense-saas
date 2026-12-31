@@ -1,8 +1,8 @@
 # TRACEVEIL — Phase 3 Development
 
-**TRACEVEIL is the product. Phase 3 is the development workstream that builds it.**
+**TRACEVEIL is the product. Phase 3 rebuilds its integrated attack-and-defense assessment core before SaaS productization.**
 
-This repository is being rebuilt on the `phase3-rebuild` branch. Earlier Phase 3 experiments remain in the repository history and on the original branch; this rebuild does not delete or rewrite them.
+This repository contains the Phase 3 technical rebuild: combine the Red Team and Blue Team capabilities into one validated, engine-neutral assessment core. Earlier experiments remain in repository history and on the original branch; this rebuild does not delete or rewrite them. The customer-facing TRACEVEIL SaaS is maintained separately in [SkSahil-lab/traceveil](https://github.com/SkSahil-lab/traceveil) and is productized after the assessment core passes its controlled-target gates.
 
 ## Product goal
 
@@ -10,7 +10,7 @@ Build a customer-facing **full-stack application and AI security assessment plat
 
 **AI runtime protection** remains a later, separate workstream. Prior VaultGate work may inform its design, but integration is not assumed to be complete.
 
-The complete application-security assessment product—not only LLM testing—is the first delivery priority.
+The Phase 3 rebuild is not limited to LLM testing. It establishes both attack assessment and defensive-control validation across all five domains. The SaaS portal is a later integration layer, not a substitute for proving the assessment core.
 
 ## How the three-part sprint connects
 
@@ -18,9 +18,10 @@ The complete application-security assessment product—not only LLM testing—is
 |---|---|---|
 | Phase 1 — Red Team | Learn and catalogue AI attack techniques | Supplies candidate attack scenarios and test ideas |
 | Phase 2 — Blue Team | Learn and demonstrate defensive controls | Supplies candidate controls and validation ideas |
-| Phase 3 — TRACEVEIL | Build the actual security SaaS product | Turns selected, verified techniques into a governed assessment workflow |
+| Phase 3 — Rebuild | Combine and validate Red Team + Blue Team assessment capabilities | Produces reusable test packs, isolated execution, defensive validation and evidence-backed results |
+| TRACEVEIL SaaS productization | Build the customer-facing SaaS in the separate `traceveil` repository | Connects the validated assessment core to organizations, projects, scopes, jobs, findings and reports |
 
-Phase 1 and Phase 2 are learning/demo repositories. Their presence is not proof of production-grade security or independently verified effectiveness. See the Phase 2 scorecard for the distinction between module coverage and verified results.
+Phase 1 and Phase 2 are learning/demo workstreams. Their presence is not proof of production-grade security or independently verified effectiveness. Phase 3 must independently verify selected attack techniques and defensive controls against controlled targets before they are exposed through the SaaS.
 
 ## First realistic assessment target
 
@@ -51,15 +52,15 @@ The application will use a cohesive premium design system, responsive layouts, c
 
 ## Development priorities
 
-1. M0 — product charter, architecture, governance and security requirements (**documentation baseline complete**)
-2. M1 — premium two-tenant demonstration AI application
-3. M2 — TRACEVEIL platform foundation and customer/project workflows
-4. M3 — versioned five-domain attack and defense test catalogue
-5. M4 — isolated runner and job orchestration
-6. M5 — Red Team attack assessment across all five domains
-7. M6 — Blue Team defense validation across all five domains
-8. M7 — attack-path correlation, findings, remediation, retesting and reporting
-9. M8 — TRACEVEIL security validation and release readiness
+1. M0 — product definition, architecture, governance and security requirements (**documentation baseline complete**)
+2. M1 — controlled two-tenant assessment target
+3. M2 — unified attack-and-defense test model and five-domain catalogue
+4. M3 — isolated runner and evidence boundary
+5. M4 — Red Team attack assessment across all five domains
+6. M5 — Blue Team defense validation across all five domains
+7. M6 — integrated validation, correlation, remediation and reporting
+8. M7 — TRACEVEIL SaaS productization in the separate product repository
+9. M8 — product security and release readiness
 10. M9 — separate runtime-protection exploration and VaultGate integration assessment
 
 ## Documentation
@@ -84,4 +85,4 @@ The application will use a cohesive premium design system, responsive layouts, c
 
 All assessments require explicit authorization, defined targets, permitted test methods, rate limits and stop conditions. No testing of third-party or production systems is permitted without documented authorization.
 
-**Current status (2026-12-31):** M0 documentation baseline is complete. The local Phase 3 development preview has been confirmed to start in the owner's environment; this verifies the preview only, not end-to-end product behavior or premium UI acceptance. The separate TRACEVEIL product repository has an M1 authentication/tenancy feature branch with passing recorded CI runs, but M1 remains incomplete and unmerged. The Phase 3 docs branch contains the architecture, test catalogue and engine integration specifications. The integrated attack-and-defense validation model is now specified on `feat/phase3-attack-defense`; it is documentation only. The synthetic target, complete M1 application workflows, isolated runner, attack adapters, defense validators, evidence pipeline, customer assessment workflow and deployment remain unimplemented or unverified.
+**Current status (2026-12-31):** The local Phase 3 development preview has been confirmed to start in the owner's environment, but it remains a basic scaffold and is not evidence of completed product workflows. The Phase 3 rebuild now specifies an integrated attack-and-defense core across five domains and sequences it before TRACEVEIL SaaS productization. The current feature branch `feat/phase3-attack-defense` contains documentation changes only. The repository has a partial two-tenant target-app scaffold; the synthetic target's critical security flows are not complete. No isolated runner, integrated attack engine, defensive validator, evidence pipeline or end-to-end assessment has been implemented or verified. The separate `traceveil` SaaS repository has an incomplete auth/tenancy feature branch; it is preserved for later productization and remains unmerged. No deployment has occurred.
