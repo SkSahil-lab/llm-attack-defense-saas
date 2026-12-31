@@ -50,13 +50,25 @@ The `@traceveil/assessment-core/synthetic-job-runner` module verifies a signed e
 
 This is an in-process local prototype. It runs only the loopback synthetic target and does not provide a process/container security boundary. The signed tenant ID is carried into the job result, but durable tenant-owned evidence storage is not implemented. The verified CI run used the test-only in-memory nonce store.
 
+## Containerized synthetic runner validation
+
+A local Docker sandbox prototype is implemented under `apps/runner` and `docker-compose.synthetic.yml`.
+
+- The lab target uses `network_mode: none`; the runner shares that network namespace and reaches the target only through loopback.
+- The runner asserts it is non-root and has no non-loopback network interfaces.
+- Compose configures read-only root filesystems, dropped capabilities, `no-new-privileges`, CPU/memory/PID limits and a read-only signed-job/public-key mount.
+- No ports are published and the private signing key is not mounted into the runner.
+- CI run 52977703847 passed the secure target job plus the intentionally vulnerable RAG, API BOLA and agent-tool modes. The runner checks expected attack and defense outcomes before exiting successfully.
+
+This validates the synthetic container boundary only. It does not establish a production customer-target runner or a secure remote egress design.
+
 ## Production requirements not yet implemented
 
 The in-memory nonce store is not suitable for multi-process or restart-safe production replay protection. Production requires a durable, atomic nonce store with expiry and idempotency.
 
 This protocol module does **not** itself provide:
-- Disposable container/process isolation or non-root execution.
-- Network egress enforcement, DNS pinning or redirect revalidation at connection time.
+- Production-grade disposable isolation for untrusted third-party engines or customer-target execution (the current Docker sandbox is limited to the synthetic fixture).
+- Controlled remote-target egress proxy, DNS pinning or redirect revalidation at connection time (the synthetic sandbox has no external network).
 - CPU, memory, disk, process, file or network quotas.
 - Runner cancellation, kill-switch or cleanup.
 - Credential brokering or short-lived target credentials.
