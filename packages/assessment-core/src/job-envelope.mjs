@@ -55,6 +55,9 @@ function canonicalValue(value, seen) {
 
   let output;
   if (Array.isArray(value)) {
+    for (let index = 0; index < value.length; index += 1) {
+      if (!(index in value)) throw new Error("Canonical JSON cannot contain sparse arrays");
+    }
     output = "[" + value.map((item) => canonicalValue(item, seen)).join(",") + "]";
   } else {
     const prototype = Object.getPrototypeOf(value);
