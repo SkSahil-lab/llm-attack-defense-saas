@@ -177,7 +177,7 @@ test("synthetic adapter refuses non-loopback and unsupported targets", async () 
     /only permits http:\/\/127.0.0.1/,
   );
   await assert.rejects(
-    () => executeSyntheticTest({ testId: "CLOUD-01", targetUrl }),
+    () => executeSyntheticTest({ testId: "NO-SUCH-TEST", targetUrl }),
     /Unsupported synthetic test ID/,
   );
 });
