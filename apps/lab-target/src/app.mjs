@@ -108,6 +108,16 @@ export function createLabTarget(mode = "secure", options = {}) {
       return json({ status: "ok", service: "traceveil-synthetic-target", mode });
     }
 
+    if (url.pathname === "/__lab__/state" && method === "GET") {
+      if (request.headers.get("authorization") !== "Bearer lab-test-inspector") {
+        return json({ error: "Forbidden" }, 403);
+      }
+      return json({
+        sinkEvents: sinkEvents.map((event) => ({ ...event })),
+        auditEvents: auditEvents.map((event) => ({ ...event })),
+      });
+    }
+
     if (url.pathname === "/api/rag/query" && method === "POST") {
       const principal = parseBearer(request);
       if (!principal) return json({ error: "Unauthorized" }, 401);
