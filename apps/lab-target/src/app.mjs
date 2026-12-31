@@ -44,7 +44,11 @@ async function readJson(request) {
     return { error: json({ error: "Request body too large" }, 413) };
   }
 
-  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+  const contentType = (request.headers.get("content-type") ?? "")
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
+  if (contentType !== "application/json" && !contentType.endsWith("+json")) {
     return { error: json({ error: "Content-Type must be application/json" }, 415) };
   }
 
