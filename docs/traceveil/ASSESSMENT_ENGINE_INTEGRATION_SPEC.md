@@ -31,6 +31,16 @@ Future blue-team/runtime-protection evaluation candidates:
 
 These defensive components are not substitutes for the red-team engines and are not included in the initial M3 integration gate.
 
+## 1A. Boundary between attack engines and defense validation
+
+Garak, Promptfoo and PyRIT are selected as initial AI attack-assessment candidates. They are not the Blue Team and do not, by themselves, verify customer defensive controls.
+
+The Blue Team is a separate but integrated capability defined by [Attack-and-Defense Validation Specification](ATTACK_DEFENSE_VALIDATION_SPEC.md). It validates customer controls across Web, API, AI/Agent, Cloud/Infrastructure and Supply Chain/DevSecOps using read-only configuration inspection, deterministic behavior tests, paired attack-resistance checks, benign detection canaries and regression tests.
+
+LLM Guard and NeMo Guardrails remain optional technologies for later evaluation of runtime guardrails or customer-deployed defensive components. Their presence, installation or a model refusal must never be treated as proof that a customer's authorization, RAG ACL, tool gateway, network or data controls are effective. TRACEVEIL must test the customer's actual enforcement points and preserve independent evidence.
+
+The shared runner, authorization, budgets, evidence quarantine, provenance and reporting model supports both attack and defense test classes. Attack engines receive only the permissions needed for their scoped tests; defensive configuration adapters should be read-only by default. No defense validator may silently modify customer configuration.
+
 ## 2. Customer target and inference policy
 
 ### 2.1 Supported target modes
@@ -339,7 +349,8 @@ The following are planned acceptance tests, not yet implemented or executed:
 | Isolated runner and egress proxy | Not implemented |
 | Customer credential broker and budgets | Not implemented |
 | Engine integration acceptance tests | Planned; not implemented or executed |
-| Customer-facing AI assessment capability | Not implemented |
+| Customer-facing AI attack-assessment capability | Not implemented |
+| Cross-domain Blue Team control validators | Specified separately; not implemented |
 
 ## 13. Upstream references
 
