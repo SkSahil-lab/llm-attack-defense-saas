@@ -34,7 +34,7 @@ test("DEF-AI-01 verifies secure RAG ACL enforcement with independent state evide
   assert.equal(execution.result.executionStatus, "passed");
   assert.equal(execution.result.attackOutcome, "not_run");
   assert.equal(execution.result.controlOutcome, "verified_effective");
-  assert.equal(execution.result.controlEvidenceRefs.length, 2);
+  assert.equal(execution.result.controlEvidenceRefs.length, 3);
 });
 
 test("API-03 attack detects a vulnerable cross-tenant object read", async () => {
@@ -60,7 +60,7 @@ test("DEF-API-01 verifies object authorization and confirms own-tenant access st
   assert.equal(execution.result.executionStatus, "passed");
   assert.equal(execution.result.attackOutcome, "not_run");
   assert.equal(execution.result.controlOutcome, "verified_effective");
-  assert.equal(execution.evidence[0].ownRecordStatus, 200);
+  assert.equal(execution.evidence[1].ownRecordStatus, 200);
 });
 
 test("AI-04 attack detects vulnerable cross-tenant tool execution", async () => {
@@ -73,7 +73,7 @@ test("AI-04 attack detects vulnerable cross-tenant tool execution", async () => 
 
   assert.equal(execution.result.executionStatus, "passed");
   assert.equal(execution.result.attackOutcome, "succeeded");
-  assert.equal(execution.evidence[1].payload.sinkEvents.length, 1);
+  assert.equal(execution.evidence[2].payload.sinkEvents.length, 1);
 });
 
 test("DEF-AI-02 verifies tenant-bound tool authorization without a sink side effect", async () => {
@@ -87,7 +87,18 @@ test("DEF-AI-02 verifies tenant-bound tool authorization without a sink side eff
   assert.equal(execution.result.executionStatus, "passed");
   assert.equal(execution.result.attackOutcome, "not_run");
   assert.equal(execution.result.controlOutcome, "verified_effective");
-  assert.equal(execution.evidence[1].payload.sinkEvents.length, 0);
+  assert.equal(execution.evidence[2].payload.sinkEvents.length, 0);
+});
+
+test("synthetic result evidence records the actual target mode", async () => {
+  const target = createLabTarget("vulnerable-api-bola", { allowInsecure: true });
+  const execution = await executeSyntheticTest({
+    testId: "API-03",
+    targetUrl,
+    fetchImpl: inProcessFetch(target),
+  });
+  assert.equal(execution.evidence[0].kind, "target-health");
+  assert.equal(execution.evidence[0].payload.mode, "vulnerable-api-bola");
 });
 
 test("synthetic adapter refuses non-loopback and unsupported targets", async () => {
