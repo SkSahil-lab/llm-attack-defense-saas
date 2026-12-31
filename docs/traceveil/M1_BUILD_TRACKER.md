@@ -12,7 +12,7 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration; the latest workflow run for the auth scaffold commit remains queued; no successful test/build is claimed.
+- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration. CI run 52816574459 completed with failure: dependency installation, type-check and all four unit tests passed; the production build failed in the Cloudflare Vite integration. No successful production build is claimed.
 - No D1 migration, working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration or automated M1 security test suite has been implemented yet.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
@@ -131,7 +131,7 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 |---|---|---|
 | 2026-12-30 | M0 documentation baseline and M1 design/specification verified on `phase3-rebuild`. | Architecture, implementation spec, UI/UX system, security matrix and roadmap files. |
 | 2026-12-30 | M1.0 foundation scaffold committed: npm workspace, React/Vite app shell, Cloudflare Worker health route, environment hygiene and local setup guide. | `apps/web/`, root toolchain files and `docs/traceveil/LOCAL_DEVELOPMENT.md`. |
-| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. The latest run for the auth scaffold commit remains queued; no successful workflow result is being claimed. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52816574459). |
+| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. CI run 52816574459 completed: dependency installation, type-check and four unit tests passed; production build failed in the Cloudflare Vite integration. No successful build is claimed. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52816574459). |
 | 2026-12-30 | Started M1.1 with a responsive workspace shell, Alpha/Beta visual context switcher, primary navigation, honest setup states and empty states. | `apps/web/src/App.tsx` and `apps/web/src/styles.css`; all unfinished capabilities are visibly labelled as preview/in progress. |
 | 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
 | 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
@@ -139,3 +139,22 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | 2026-12-31 | Pinned Better Auth 1.7.32; added a guarded Worker auth handler, React auth client scaffold, disabled public sign-up, configured Cloudflare client-IP extraction and added a fail-closed missing-configuration test. No D1 schema or working sign-in lifecycle yet. | `apps/web/worker/auth.ts`, `apps/web/worker/index.ts`, `apps/web/src/lib/auth-client.ts`, `apps/web/worker/index.test.ts`, `docs/traceveil/M1_AUTH_RUNTIME.md`. |
 | 2026-12-31 | Verified the Better Auth 1.7.32 CLI's no-database Drizzle/SQLite schema-generation path from the version-tagged CLI source. Documented a schema-only config and reviewed-migration workflow; no guessed SQL or unverified migration was committed. | `docs/traceveil/M1_AUTH_RUNTIME.md`; official CLI docs and Better Auth v1.7.32 source. |
 
+
+
+## TRACEVEIL product scope — five-domain full-stack assessment
+
+**Owner decision:** Approved 2026-12-31. This is a product-scope decision, not a claim that the engines exist.
+
+- [x] Official scope expanded from AI-only assessment to full-stack application + AI security.
+- [x] Five domains documented: web application, API, AI/agent, cloud/infrastructure and software supply chain/DevSecOps.
+- [x] Framework mapping strategy documented: OWASP Top 10:2025, API Security Top 10, ASVS, WSTG, OWASP GenAI Security Project and MITRE ATT&CK/ATLAS where relevant.
+- [x] Cross-domain attack-path correlation requirements documented, including evidence provenance and hypothesis-vs-validated distinction.
+- [ ] Build and verify web application test packs.
+- [ ] Build and verify API security test packs.
+- [ ] Build and verify AI/agent test packs beyond the existing early lab work.
+- [ ] Build and verify cloud/infrastructure assessment packs.
+- [ ] Build and verify software-supply-chain/DevSecOps packs.
+- [ ] Implement and validate attack-path correlation.
+- [ ] Implement evidence-backed coverage calculations, remediation workflow and retesting.
+
+**Next engineering gates:** (1) investigate and fix the known production-build failure on this branch; (2) generate and review the pinned Better Auth D1 schema and migration; (3) implement server-side identity and tenant authorization with negative Alpha/Beta tests; (4) continue the five-domain assessment specification and test-pack design. No remote Cloudflare resource creation, paid service activation, public deployment, merge or publication is authorized by this scope decision.
