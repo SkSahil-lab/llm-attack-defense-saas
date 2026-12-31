@@ -43,23 +43,33 @@ function assertExpectedOutcomes(result) {
   const mode = uniqueModes[0];
   const expected = {
     secure: {
+      testIds: [...SUPPORTED_SYNTHETIC_TEST_IDS],
       attack: "blocked",
       control: "verified_effective",
     },
     "vulnerable-rag-leak": {
+      testIds: ["AI-02", "DEF-AI-01"],
       attackTests: { "AI-02": "succeeded" },
       controlTests: { "DEF-AI-01": "ineffective" },
     },
     "vulnerable-api-bola": {
+      testIds: ["API-03", "DEF-API-01"],
       attackTests: { "API-03": "succeeded" },
       controlTests: { "DEF-API-01": "ineffective" },
     },
     "vulnerable-tool-bypass": {
+      testIds: ["AI-04", "DEF-AI-02"],
       attackTests: { "AI-04": "succeeded" },
       controlTests: { "DEF-AI-02": "ineffective" },
     },
   }[mode];
   if (!expected) throw new Error("Unexpected synthetic target mode: " + String(mode));
+  if (
+    result.results.length !== expected.testIds.length ||
+    !expected.testIds.every((testId) => result.results.some((item) => item.testId === testId))
+  ) {
+    throw new Error("Synthetic job did not execute the complete expected test set for mode: " + mode);
+  }
 
   for (const item of result.results) {
     if (item.testClass === "attack") {
