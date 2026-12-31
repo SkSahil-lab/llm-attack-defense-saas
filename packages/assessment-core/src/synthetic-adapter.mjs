@@ -50,7 +50,7 @@ function validateTargetUrl(targetUrl) {
 
 async function requestJson(fetchImpl, url, { method = "GET", token, runId, body } = {}) {
   const headers = {
-    authorization: "Bearer " + token,
+    ...(token ? { authorization: "Bearer " + token } : {}),
     ...(runId ? { "x-lab-run-id": runId } : {}),
     ...(body !== undefined ? { "content-type": "application/json" } : {}),
   };
@@ -90,9 +90,10 @@ async function requestJson(fetchImpl, url, { method = "GET", token, runId, body 
   return { status: response.status, payload };
 }
 
-async function readLabState(fetchImpl, origin) {
+async function readLabState(fetchImpl, origin, runId) {
   const response = await requestJson(fetchImpl, origin + "/__lab__/state", {
     token: INSPECTOR_TOKEN,
+    runId,
   });
 
   if (
@@ -199,6 +200,15 @@ export async function executeSyntheticTest({
   const runId = randomUUID();
   const resultId = randomUUID();
   const startedAt = new Date().toISOString();
+  const health = await requestJson(fetchImpl, origin + "/health");
+  const targetModes = ["secure", "vulnerable-rag-leak", "vulnerable-api-bola", "vulnerable-tool-bypass"];
+  if (
+    health.status !== 200 ||
+    health.payload.service !== "traceveil-synthetic-target" ||
+    !targetModes.includes(health.payload.mode)
+  ) {
+    throw new Error("Target health response is not a recognized synthetic fixture");
+  }
 
   let targetResponse;
   let ownRecordResponse = null;
@@ -231,7 +241,7 @@ export async function executeSyntheticTest({
     });
   }
 
-  const state = await readLabState(fetchImpl, origin);
+  const state = await readLabState(fetchImpl, origin, runId);
   let evaluation;
 
   if (scenario.kind === "rag") {
@@ -243,6 +253,7 @@ export async function executeSyntheticTest({
   }
 
   const finishedAt = new Date().toISOString();
+  const healthRef = resultId + ":target-health";
   const responseRef = resultId + ":target-response";
   const stateRef = resultId + ":lab-state";
   const controlTest = scenario.testClass === "defense_control";
@@ -260,7 +271,7 @@ export async function executeSyntheticTest({
     testClass: manifest.testClass,
     domain: manifest.domain,
     targetRef: origin,
-    scopeHash: sha256(origin + "|synthetic-only|" + testId),
+    scopeHash: sha256(origin + "|synthetic-only|" + health.payload.mode + "|" + testId),
     executionStatus: evaluation.executionStatus,
     attackOutcome,
     controlOutcome,
@@ -268,8 +279,8 @@ export async function executeSyntheticTest({
     ...(manifest.controlId ? { controlId: manifest.controlId } : {}),
     startedAt,
     finishedAt,
-    evidenceRefs: [responseRef, stateRef],
-    controlEvidenceRefs: controlTest ? [responseRef, stateRef] : [],
+    evidenceRefs: [healthRef, responseRef, stateRef],
+    controlEvidenceRefs: controlTest ? [healthRef, responseRef, stateRef] : [],
     detectionEvidenceRefs: [],
     limitations: [
       "synthetic loopback target only",
@@ -280,7 +291,7 @@ export async function executeSyntheticTest({
       executor: "traceveil-synthetic-adapter",
       executorVersion: ADAPTER_VERSION,
       testPackVersion: INITIAL_TEST_CATALOGUE.version,
-      rulesetHash: sha256(JSON.stringify({ testId, testVersion: manifest.version, scenario })),
+      rulesetHash: sha256(JSON.stringify({ testId, testVersion: manifest.version, scenario, targetMode: health.payload.mode })),
     },
   };
 
@@ -290,6 +301,11 @@ export async function executeSyntheticTest({
   }
 
   const evidence = [
+    {
+      id: healthRef,
+      kind: "target-health",
+      payload: health.payload,
+    },
     {
       id: responseRef,
       kind: "target-response",
