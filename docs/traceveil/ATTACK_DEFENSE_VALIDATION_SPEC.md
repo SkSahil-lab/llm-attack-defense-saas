@@ -174,11 +174,11 @@ These IDs reserve an initial defensive catalogue namespace. Before implementatio
 |---|---|
 | Five-domain product scope | Documented and owner-approved |
 | Attack-and-defense product direction | Incorporated in this specification |
-| Shared lifecycle and independent result dimensions | Specified; not implemented |
-| Five-domain attack/defense test catalogue | Partially specified in existing matrices; needs expansion and implementation |
-| Attack-to-control pairing registry | Specified; not implemented |
+| Shared lifecycle and independent result dimensions | Contract validators implemented in `@traceveil/assessment-core`; orchestration lifecycle not implemented |
+| Five-domain attack/defense test catalogue | Partially specified; initial defensive test IDs reserved; execution not implemented |
+| Attack-to-control pairing | Relationship validator implemented; persistent pairing registry not implemented |
 | Isolated runner | Not implemented |
 | Defensive control validators | Not implemented |
 | Red-team engine adapters | Not implemented |
 | Evidence pipeline and retest comparison | Not implemented |
-| Customer-facing integrated workflow | Not implemented |
+| Customer-facing SaaS workflow | Deferred until the core passes controlled-target gates |
