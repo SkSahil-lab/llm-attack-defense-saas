@@ -11,6 +11,10 @@
     "./catalogue": {
       "types": "./src/catalogue.d.ts",
       "import": "./src/catalogue.mjs"
+    },
+    "./synthetic-adapter": {
+      "types": "./src/synthetic-adapter.d.ts",
+      "import": "./src/synthetic-adapter.mjs"
     }
   },
   "scripts": {
