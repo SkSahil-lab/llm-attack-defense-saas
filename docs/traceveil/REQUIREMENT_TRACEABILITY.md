@@ -38,6 +38,7 @@ Do not use `passed` without an execution record containing the tested commit, en
 | TV-CORE-001 | Validate versioned test manifests, domain/class, permissions, budgets, evidence and limitations | Dependency-free manifest contract validator | `packages/assessment-core/src/index.mjs`; manifest contract tests |
 | TV-CORE-002 | Require explicit, valid attack-to-control pairing or an explicit no-direct-control-test gap | Catalogue and pairing validator | `packages/assessment-core/src/catalogue.mjs`; catalogue contract tests |
 | TV-CORE-003 | Keep attack, control, detection and execution outcomes independent; require attributable evidence for effective/detected claims | Normalized assessment-result validator | `packages/assessment-core/src/index.mjs`; result contract tests |
+| TV-CORE-004 | Execute only approved synthetic test IDs against a loopback-only target and produce normalized, provenance-linked results | Synthetic adapter with strict target URL allowlist and evidence references | `packages/assessment-core/src/synthetic-adapter.mjs`; synthetic-adapter tests |
 | TV-API-001 | Validate schemas, identifiers, request size and state-changing request protections | API validation, CSRF/session protections | API-01, API-02 |
 | TV-API-002 | Enforce rate, concurrency and spend ceilings server-side | Atomic quota reservations and rate limiting | RATE-01; ENG-ADP-06 |
 | TV-AUD-001 | Record security-relevant actions with actor, tenant, resource and timestamp | Append-only audit event path | AUD-01; audit integrity tests pending |
