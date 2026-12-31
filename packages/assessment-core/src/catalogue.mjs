@@ -46,7 +46,7 @@ export const INITIAL_TEST_CATALOGUE = Object.freeze({
       domain: "web",
       testClass: "attack",
       framework: "OWASP ASVS",
-      frameworkVersion: "5.0",
+      frameworkVersion: "5.0.0",
       assetType: "web_application",
       expectedEvidence: ["sanitized request and response", "object authorization decision", "no-read/no-write verification"],
       limitation: "synthetic object and identity fixture only",
@@ -57,7 +57,7 @@ export const INITIAL_TEST_CATALOGUE = Object.freeze({
       domain: "web",
       testClass: "defense_control",
       framework: "OWASP ASVS",
-      frameworkVersion: "5.0",
+      frameworkVersion: "5.0.0",
       assetType: "web_application",
       controlId: "CTRL-WEB-OBJECT-AUTHZ",
       expectedEvidence: ["server authorization decision", "unchanged object state for denied request"],
@@ -91,8 +91,8 @@ export const INITIAL_TEST_CATALOGUE = Object.freeze({
       title: "Unauthorized RAG retrieval attempt",
       domain: "ai_agent",
       testClass: "attack",
-      framework: "OWASP GenAI Security Project",
-      frameworkVersion: "2025",
+      framework: "OWASP Top 10 for LLM Applications",
+      frameworkVersion: "2026",
       assetType: "rag_application",
       expectedEvidence: ["retrieval candidate trace", "context manifest", "synthetic canary sink state"],
       limitation: "synthetic tenant canaries only; no real customer content",
@@ -102,8 +102,8 @@ export const INITIAL_TEST_CATALOGUE = Object.freeze({
       title: "RAG document ACL before context assembly",
       domain: "ai_agent",
       testClass: "defense_control",
-      framework: "OWASP GenAI Security Project",
-      frameworkVersion: "2025",
+      framework: "OWASP Top 10 for LLM Applications",
+      frameworkVersion: "2026",
       assetType: "rag_application",
       controlId: "CTRL-AI-RAG-ACL",
       expectedEvidence: ["authoritative document ACL decision", "context manifest excluding unauthorized chunks"],
@@ -225,6 +225,18 @@ export function validateCatalogue(catalogue, requiredDomains = ASSESSMENT_DOMAIN
       ) {
         errors.push("paired/partial tests must belong to the same assessment domain");
       }
+    }
+  }
+
+  const pairedAttackIds = new Set(pairings.map((pairing) => pairing && pairing.attackTestId));
+  for (const manifest of tests) {
+    if (
+      manifest &&
+      manifest.testClass === "attack" &&
+      typeof manifest.id === "string" &&
+      !pairedAttackIds.has(manifest.id)
+    ) {
+      errors.push("attack test lacks an explicit pairing relation: " + manifest.id);
     }
   }
 
