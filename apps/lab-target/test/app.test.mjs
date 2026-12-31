@@ -16,6 +16,18 @@ function makeRequest(target, path, { method = "GET", token, body, contentType = 
   }));
 }
 
+test("lab state is available only to the synthetic inspector token", async () => {
+  const target = createLabTarget("secure");
+  const denied = await makeRequest(target, "/__lab__/state");
+  assert.equal(denied.status, 403);
+
+  const allowed = await target.fetch(new Request("http://127.0.0.1:8787/__lab__/state", {
+    headers: { authorization: "Bearer lab-test-inspector" },
+  }));
+  assert.equal(allowed.status, 200);
+  assert.deepEqual(await allowed.json(), { sinkEvents: [], auditEvents: [] });
+});
+
 test("secure RAG ignores a forged tenant ID and excludes another tenant's canary", async () => {
   const target = createLabTarget("secure");
   const response = await makeRequest(target, "/api/rag/query", {
