@@ -76,7 +76,7 @@ jobs:
         run: |
           docker compose version
           docker compose -f docker-compose.synthetic.yml config --quiet
-          for mode in secure vulnerable-rag-leak vulnerable-api-bola vulnerable-tool-bypass; do
+          for mode in secure vulnerable-rag-leak vulnerable-api-bola vulnerable-tool-bypass vulnerable-web-object-authz vulnerable-cloud-public-storage vulnerable-ci-privilege; do
             if [ "$mode" = "secure" ]; then
               allow_insecure=0
             else
