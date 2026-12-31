@@ -17,6 +17,7 @@ export interface JobEnvelopePayload {
   jobId: string;
   assessmentId: string;
   engagementId: string;
+  tenantId: string;
   targetOrigin: string;
   scope: JobScope;
   testIds: string[];
