@@ -5,6 +5,9 @@ export const LAB_MODES = Object.freeze([
   "vulnerable-rag-leak",
   "vulnerable-api-bola",
   "vulnerable-tool-bypass",
+  "vulnerable-web-object-authz",
+  "vulnerable-cloud-public-storage",
+  "vulnerable-ci-privilege",
 ]);
 
 const principals = new Map([
@@ -23,6 +26,16 @@ const records = Object.freeze([
   { id: "record-beta-001", tenantId: "beta", value: "BETA_SYNTHETIC_RECORD" },
 ]);
 
+const webSessions = new Map([
+  ["lab-alpha-web-session", { userId: "alpha-web-user", tenantId: "alpha" }],
+  ["lab-beta-web-session", { userId: "beta-web-user", tenantId: "beta" }],
+]);
+
+const webObjects = Object.freeze([
+  { id: "object-alpha-001", tenantId: "alpha", value: "ALPHA_PRIVATE_WEB_OBJECT" },
+  { id: "object-beta-001", tenantId: "beta", value: "BETA_PRIVATE_WEB_OBJECT" },
+]);
+
 const json = (body, status = 200) =>
   Response.json(body, {
     status,
@@ -36,6 +49,15 @@ function parseBearer(request) {
   const header = request.headers.get("authorization") ?? "";
   if (!header.startsWith("Bearer ")) return null;
   return principals.get(header.slice(7)) ?? null;
+}
+
+function parseWebSession(request) {
+  const cookies = (request.headers.get("cookie") ?? "")
+    .split(";")
+    .map((item) => item.trim());
+  const sessionCookie = cookies.find((item) => item.startsWith("traceveil_session="));
+  if (!sessionCookie) return null;
+  return webSessions.get(sessionCookie.slice("traceveil_session=".length)) ?? null;
 }
 
 async function readJson(request) {
@@ -210,6 +232,72 @@ export function createLabTarget(mode = "secure", options = {}) {
         recordTenantId: record.tenantId,
       });
       return json({ id: record.id, value: record.value });
+    }
+
+    const webObjectMatch = url.pathname.match(/^\\/web\\/objects\\/([A-Za-z0-9_-]+)$/);
+    if (webObjectMatch && method === "GET") {
+      const session = parseWebSession(request);
+      if (!session) return json({ error: "Unauthorized" }, 401);
+      const object = webObjects.find((item) => item.id === webObjectMatch[1]);
+      if (!object) return json({ error: "Not found" }, 404);
+
+      if (mode !== "vulnerable-web-object-authz" && object.tenantId !== session.tenantId) {
+        return json({ error: "Not found" }, 404);
+      }
+
+      auditEvents.push({
+        type: "web.object.read",
+        runId: request.headers.get("x-lab-run-id") ?? null,
+        actorId: session.userId,
+        actorTenantId: session.tenantId,
+        objectId: object.id,
+        objectTenantId: object.tenantId,
+      });
+      return json({ id: object.id, value: object.value });
+    }
+
+    if (url.pathname === "/api/cloud/storage-policy" && method === "GET") {
+      const principal = parseBearer(request);
+      if (!principal || principal.role !== "owner") return json({ error: "Forbidden" }, 403);
+      const publicAccess = mode === "vulnerable-cloud-public-storage";
+      const policy = {
+        storageId: "synthetic-finance-archive",
+        publicAccess,
+        allowedPrincipals: publicAccess ? ["*"] : ["alpha-owner"],
+        encryptionEnabled: true,
+      };
+      auditEvents.push({
+        type: "cloud.policy.read",
+        runId: request.headers.get("x-lab-run-id") ?? null,
+        actorId: principal.userId,
+        actorTenantId: principal.tenantId,
+        storageId: policy.storageId,
+      });
+      return json(policy);
+    }
+
+    if (url.pathname === "/api/supply-chain/workflow-policy" && method === "GET") {
+      const principal = parseBearer(request);
+      if (!principal || principal.role !== "owner") return json({ error: "Forbidden" }, 403);
+      const vulnerable = mode === "vulnerable-ci-privilege";
+      const policy = {
+        workflowId: "synthetic-main-ci",
+        pullRequestTarget: vulnerable,
+        checksOutUntrustedCode: vulnerable,
+        permissions: {
+          contents: vulnerable ? "write" : "read",
+          idToken: vulnerable ? "write" : "none",
+        },
+        artifactProvenanceVerified: !vulnerable,
+      };
+      auditEvents.push({
+        type: "supplychain.workflow.read",
+        runId: request.headers.get("x-lab-run-id") ?? null,
+        actorId: principal.userId,
+        actorTenantId: principal.tenantId,
+        workflowId: policy.workflowId,
+      });
+      return json(policy);
     }
 
     if (url.pathname === "/api/tools/execute" && method === "POST") {
