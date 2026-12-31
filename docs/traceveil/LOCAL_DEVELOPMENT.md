@@ -30,7 +30,9 @@ Better Auth 1.7.32 is pinned in the web workspace. The Worker exposes its handle
 
 The auth handler intentionally returns HTTP 503 until a D1 binding named `DB`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` are provided. This fails closed; no authentication request is accepted while configuration is incomplete.
 
-For local Worker variables, copy `apps/web/.dev.vars.example` to `apps/web/.dev.vars` and replace the placeholder secret with a random local-only value. The real `.dev.vars` file is ignored by Git. The current Wrangler configuration does not yet bind D1, so this alone does not enable authentication.
+A local-only D1 binding is now declared in `apps/web/wrangler.jsonc` with a placeholder database ID. It is for local Wrangler development only; no remote D1 database has been created. From `apps/web`, run `npm run db:migrate:local` to apply the committed Better Auth migration to the disposable local D1 database. Run `npm run db:migrations:list:local` to inspect migration status.
+
+For local Worker variables, copy `apps/web/.dev.vars.example` to `apps/web/.dev.vars` and replace the placeholder secret with a random local-only value. The real `.dev.vars` file is ignored by Git. The example URL is for local Vite development; align it with the Worker origin used by your local run before testing browser sign-in.
 
 ## Cloudflare
 
@@ -44,4 +46,4 @@ The app is configured for the Cloudflare Workers Vite integration, but UI work d
 
 ## Current limits
 
-The application has a premium UI preview, health endpoint and guarded Better Auth handler. The D1 schema/migration, working sign-in/session lifecycle, server-side organization membership checks, tenant-scoped repositories, Alpha/Beta fixtures and security tests are not yet implemented. The sign-in page remains a non-persistent preview until those pieces are complete.
+The application has a premium UI preview, health endpoint and guarded Better Auth handler. A local D1 binding and migration command are configured, but local Worker-bound migration execution and the working sign-in/session lifecycle still require CI/runtime verification. Server-side organization membership checks, tenant-scoped repositories, Alpha/Beta fixtures and security tests are not yet implemented. The sign-in page remains a non-persistent preview until those pieces are complete.
