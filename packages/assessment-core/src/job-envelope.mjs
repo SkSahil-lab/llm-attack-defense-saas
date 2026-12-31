@@ -17,7 +17,6 @@ const DEFAULT_LIMITS = Object.freeze({
   maxSpendUsd: 0,
 });
 
-const DEFAULT_NONCE_STORE = new MemoryNonceStore();
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -32,6 +31,8 @@ function isStringArray(value, minimum = 0) {
     value.length >= minimum &&
     value.every(isNonEmptyString);
 }
+
+const DEFAULT_NONCE_STORE = new MemoryNonceStore();
 
 function canonicalValue(value, seen) {
   if (
