@@ -1,6 +1,6 @@
 # TRACEVEIL Runner Job Protocol
 
-**Status:** Protocol implementation in progress; this document describes the current envelope validator and the remaining execution boundary.
+**Status:** Signed job-envelope protocol validator implemented and covered by CI; production runner and durable replay protection are not implemented.
 
 ## Purpose
 
@@ -41,6 +41,8 @@ The dependency-free `@traceveil/assessment-core/job-envelope` module provides:
 - Version, field, origin, test ID, scope, method, TTL and budget validation.
 - Replay checks through a nonce-store interface.
 - An in-memory nonce store for tests and local development.
+
+CI run 52975328742 passed 12 job-envelope tests as part of 41 assessment-core tests, plus the existing Worker and lab-target suites.
 
 ## Production requirements not yet implemented
 
