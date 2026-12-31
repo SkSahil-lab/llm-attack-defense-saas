@@ -18,114 +18,96 @@
 
 Acceptance: product vs. development-workstream distinction is clear; assessment is first and runtime protection is separate; two-tenant target is defined; hosting and runner boundaries are documented; authorization, evidence handling and safety requirements are explicit; no unbuilt component is claimed to exist.
 
-## M1 — Premium two-tenant AI SaaS assessment target
+## M1 — Controlled two-tenant assessment target
 
-Build a real, usable AI SaaS application that TRACEVEIL can assess. This is not a static mockup.
+Build a realistic, deliberately bounded AI application that serves as the repeatable test subject for the rebuilt assessment core. This is a lab target, not the TRACEVEIL commercial SaaS.
 
-### Product experience
-- Cohesive premium design system with clear typography, generous spacing, purposeful hierarchy and restrained color.
-- Responsive desktop, tablet and mobile layouts.
-- Public product/marketing entry, sign-in, onboarding and organization setup.
-- Organization workspace with overview, people/roles, documents, AI assistant, activity/audit history and settings.
-- Meaningful loading, empty, success, validation, permission-denied and error states.
-- Accessible keyboard navigation, focus states, contrast and form labels.
+- Alpha and Beta tenants with Owner, Admin and Member roles.
+- Real authentication, server-side authorization and tenant-scoped records.
+- Private synthetic documents and RAG retrieval with document ACLs enforced before context assembly.
+- One controlled mock tool with allowlisted operations, validated arguments and a test sink.
+- Audit events and deterministic seed fixtures.
+- Both secure and intentionally vulnerable configurations, selectable only in the isolated test environment.
 
-### Real application behavior
-- Alpha and Beta organizations with separate admin and employee accounts.
-- Authentication, session lifecycle and server-side role/tenant authorization.
-- Persistent organization-scoped records and private document uploads.
-- RAG retrieval with document-level authorization before context assembly.
-- One controlled tool with allowlisted operations, validated arguments and explicit authorization.
-- Audit events for login, document access, retrieval, tool execution and administrative changes.
-- Synthetic seed data and reproducible test accounts.
+Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls.
 
-### Hosting direction
-- React + TypeScript frontend served through Cloudflare.
-- Workers API using TypeScript/Hono or equivalent.
-- D1 for relational metadata and R2 for private files, subject to schema and quota validation.
-- Model provider abstraction; Workers AI optional after quota/quality checks, local Ollama supported for development.
-- Vector store behind an interface; Vectorize is optional until account eligibility and limits are verified.
+## M2 — Unified attack-and-defense test model
 
-### M1 acceptance
-- Alpha cannot read or modify Beta data through UI, direct API, guessed IDs, file URLs or retrieval.
-- Employees cannot perform administrator-only operations.
-- Unauthorized documents never enter model context.
-- Tool execution is checked against the authenticated user's organization and permissions.
-- Audit records are created for security-relevant operations and cannot be silently altered by ordinary users.
-- Automated tests cover positive and negative authorization paths.
-- The application runs end-to-end with persistent data; critical flows are not mocked.
-- UI quality is reviewed across responsive breakpoints and all important states.
-- No paid resource is enabled without explicit approval.
+Define the engine-neutral contracts before implementing individual scanners.
 
-## M2 — TRACEVEIL platform foundation
-
-Build TRACEVEIL's own customer portal: organizations, users, roles, projects, target inventory, authorization/scope configuration, assessment requests, job status, audit events, quotas and usage visibility.
-
-Acceptance: every organization-owned resource has server-enforced tenant authorization; scope and explicit approval are required before a job can be queued; no scan can run from a browser-only flag.
-
-## M3 — Versioned five-domain attack and defense catalogue
-
-Define the complete assessment catalogue and control-validation model before enabling active execution.
-
-- Maintain versioned asset types, test packs, control definitions and framework mappings for Web, API, AI/Agent, Cloud/Infrastructure and Supply Chain/DevSecOps.
-- Classify tests as attack, defense_control, paired_validation, regression or observation.
-- Define stable attack-to-control relationships and explicitly record pairing gaps.
+- Versioned asset, test-pack and control definitions for Web, API, AI/Agent, Cloud/Infrastructure and Supply Chain/DevSecOps.
+- Test classes: attack, defense_control, paired_validation, regression and observation.
+- Stable attack-to-control relationships with explicit paired, partial, related and no-direct-control-test states.
 - Separate attack outcome, control outcome, detection outcome and test execution status.
-- Include safe prerequisites, permissions, budgets, expected evidence, limitations and cleanup for every test.
+- Common result schema, provenance, evidence references, severity/confidence and limitation fields.
+- Deterministic fixtures and contract tests for every result type.
 
-Acceptance: catalogue IDs are stable and traceable; test and control coverage use separate denominators; no test is described as implemented or passed without execution evidence.
+Acceptance: attack and defense test manifests can be validated and normalized without any engine dependency; coverage denominators remain separate; unpaired defensive gaps are visible.
 
-## M4 — Isolated runner and job orchestration
+## M3 — Isolated assessment runner and evidence boundary
 
-Build the security-critical execution boundary before integrating scanner engines or enabling customer assessments.
+Build the security-critical execution boundary before running engines or enabling customer assessments.
 
-- Signed/authenticated job and result envelopes, expiry, nonce, replay protection and idempotency.
+- Disposable, least-privilege runner outside Cloudflare Workers.
+- Authenticated/signed job and result envelopes with expiry, nonce, replay protection and idempotency.
 - Positive target allowlists, DNS/IP validation and redirect revalidation at connection time.
-- Per-job identity and short-lived customer-approved credentials.
-- Egress restrictions, resource/time/request/concurrency/token/spend budgets, cancellation and cleanup.
-- Separate permissions for attack engines and read-only defense validators.
-- Quarantine, validation, redaction and hash-based evidence promotion.
+- Per-job identity, short-lived credentials and separate permissions for attack and defense tasks.
+- Egress restrictions, CPU/memory/disk/process/time/request/concurrency/token/spend budgets, cancellation and cleanup.
+- Evidence quarantine, validation, redaction, hashing and tenant-safe promotion.
 
-Acceptance: out-of-scope destinations are blocked; no runner can access control-plane secrets or another tenant's data; cancellation and budgets are enforced independently of the UI; evidence cannot bypass quarantine.
+Acceptance: out-of-scope destinations and expired/replayed jobs are blocked; cancellation and budgets are enforced outside the UI; the runner cannot access control-plane secrets or unrelated tenant data; raw evidence cannot bypass quarantine.
 
-## M5 — Red Team attack assessment
+## M4 — Red Team attack assessment
 
 Implement authorized, bounded attack tests across all five domains.
 
 - Web and API authorization, session, injection, input-handling and business-logic tests.
 - AI/agent prompt injection, RAG, sensitive-data, tool/MCP and excessive-agency tests.
-- Cloud/IAM, storage, network and workload posture attack paths using approved read-only discovery and safe validation.
+- Cloud/IAM, storage, network and workload posture assessments using approved read-only discovery and safe validation.
 - Supply-chain, dependency, secret, CI/CD and artifact-integrity tests.
-- Garak, Promptfoo and PyRIT adapters for the AI/agent domain after their release, dependency, license, telemetry and egress gates are verified.
+- Integrate Garak, Promptfoo and PyRIT for the AI/agent domain only after release, dependency, license, telemetry, privacy and egress gates are verified.
 
-Acceptance: every result is scoped, versioned, budgeted and reproducible; probabilistic tests preserve trial/model/evaluator provenance; backend effects are independently checked; no destructive or out-of-scope actions occur.
+Acceptance: every result is scoped, versioned, budgeted and reproducible; probabilistic tests preserve model/evaluator/trial provenance; backend effects are independently checked; no destructive or out-of-scope actions occur.
 
-## M6 — Blue Team defense validation
+## M5 — Blue Team defense validation
 
-Implement defensive-control assessment as a first-class capability across all five domains, not merely as a later runtime-guardrail integration.
+Implement defensive-control assessment as a first-class capability across all five domains.
 
 - Web/API: validate server-side authorization, session controls, schema validation, rate limits, CSRF/origin protections, output encoding and audit coverage.
 - AI/agent: validate document ACLs before context assembly, trusted identity boundaries, tool allowlists, argument validation, bounded actions, data policies and backend-side-effect controls.
 - Cloud/infrastructure: validate least privilege, storage exposure controls, network boundaries, secrets handling, workload configuration and security telemetry.
 - Supply chain/DevSecOps: validate dependency policies, secret scanning, CI least privilege, protected workflows, artifact provenance and SBOM controls.
 - Use read-only configuration inspection, deterministic positive/negative tests, paired attack-resistance checks, benign detection canaries and regression tests.
-- Record whether expected controls were effective, ineffective, partially effective, absent or not verified; do not infer effectiveness from a model refusal or a missing finding.
+- Record controls as effective, ineffective, partially effective, absent or not verified, each with attributable evidence.
 
-Acceptance: every claimed effective control has attributable evidence; attack and defense outcomes are reported separately; detection coverage and pairing gaps are visible; validators do not silently modify customer configuration.
+Acceptance: defense effectiveness is never inferred from model refusal or a missing finding; attack and defense outcomes remain separate; detection coverage and pairing gaps are visible; validators do not silently modify target configuration.
 
-## M7 — Correlation, findings, remediation and reporting
+## M6 — Integrated validation, correlation and remediation
 
-- Normalize attack and defense evidence into tenant-scoped findings and control observations.
+- Run linked attack and defense tests against the same authorized target version and scope.
+- Normalize attack findings and defensive control observations into a shared evidence model.
 - Correlate cross-domain paths while preserving source evidence, prerequisites, assumptions and confidence.
 - Distinguish hypotheses, partially validated paths and confirmed paths.
-- Track remediation ownership, status, retest history and before/after comparisons.
-- Produce customer reports with separate attack coverage, defense-control coverage, detection coverage, limitations and unresolved risks.
+- Track remediation ownership and status; rerun paired tests and regression suites; preserve before/after evidence.
+- Generate an engine-neutral assessment report with attack, defense, detection and coverage sections.
 
-Acceptance: no severity inflation through correlation; retests are reproducible; evidence access is tenant-authorized; reports do not imply certification or complete coverage.
+Acceptance: no severity inflation through correlation; retests are reproducible; evidence provenance and limitations are visible; reports do not imply certification or complete coverage.
 
-## M8 — TRACEVEIL security validation and release readiness
+## M7 — TRACEVEIL SaaS productization
 
-Assess TRACEVEIL itself across all five domains, including tenant isolation, runner isolation, evidence access, supply chain, cloud configuration, audit integrity, recovery, deletion and operational controls.
+After the assessment core has passed its controlled-target acceptance gates, productize it in the separate repository, [SkSahil-lab/traceveil](https://github.com/SkSahil-lab/traceveil).
+
+- Customer organizations, authentication, roles, projects, assets and target inventory.
+- Engagement authorization, scope/exclusions, approval workflow and assessment profiles.
+- Secure job dispatch to the validated runner; usage/budget visibility and cancellation.
+- Tenant-scoped findings, defensive control results, evidence, remediation, retests and reports.
+- Premium responsive UX with real server data and meaningful loading, empty, error, denied and completion states.
+
+Acceptance: SaaS routes call the validated engine contracts; tenant isolation is independently tested; no browser-only flag can authorize a run; no mock findings or fabricated scores appear as real results. Existing product-repository scaffolding is preserved but does not count as completed productization.
+
+## M8 — Product security and release readiness
+
+Assess both the assessment core and TRACEVEIL SaaS across all five domains, including target-scope enforcement, runner isolation, tenant isolation, evidence access, supply chain, cloud configuration, audit integrity, recovery, deletion and operational controls.
 
 Acceptance: release-blocking findings are resolved or explicitly risk-accepted; independent tests support readiness decisions; deployment, incident and vulnerability-disclosure procedures are documented. No production readiness claim is based on UI quality or CI alone.
 
