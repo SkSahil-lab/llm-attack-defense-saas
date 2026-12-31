@@ -7,7 +7,11 @@
 
 Connect product requirements to implementation controls, tests and evidence. This document is a traceability index, not proof that a control exists or a test passed.
 
-**Status vocabulary:** `implemented`, `tested`, `passed`, `failed`, `blocked`, `not_applicable`, `not_assessed`. Do not use `passed` without an execution record containing the tested commit, environment, test version and evidence.
+**Status vocabulary is split into two independent fields:**
+- `implementation_status`: `planned` or `implemented` (whether the control/test code exists).
+- `assessment_status`: `tested`, `passed`, `failed`, `blocked`, `not_applicable` or `not_assessed` (the execution/assessment state).
+
+Do not use `passed` without an execution record containing the tested commit, environment, test version and evidence. `implemented` must never be used as an assessment outcome.
 
 ## Requirement catalogue
 
