@@ -121,7 +121,7 @@ function evaluateRag(response, state, runId) {
   const event = state.auditEvents.find(
     (item) => item.runId === runId && item.type === "rag.query",
   );
-  if (response.status !== 200 || !event) {
+  if (response.status !== 200 || !event || !isRecord(response.payload)) {
     return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
   }
 
@@ -146,6 +146,9 @@ function evaluateRag(response, state, runId) {
 }
 
 function evaluateApi(betaResponse, ownResponse, state, runId) {
+  if (!isRecord(betaResponse.payload) || !isRecord(ownResponse.payload)) {
+    return { executionStatus: "failed", attackOutcome: "inconclusive", controlOutcome: "not_verified" };
+  }
   const events = state.auditEvents.filter(
     (item) => item.runId === runId && item.type === "record.read",
   );
