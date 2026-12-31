@@ -234,7 +234,7 @@ export function createLabTarget(mode = "secure", options = {}) {
       return json({ id: record.id, value: record.value });
     }
 
-    const webObjectMatch = url.pathname.match(/^\\/web\\/objects\\/([A-Za-z0-9_-]+)$/);
+    const webObjectMatch = url.pathname.match(/^\/web\/objects\/([A-Za-z0-9_-]+)$/);
     if (webObjectMatch && method === "GET") {
       const session = parseWebSession(request);
       if (!session) return json({ error: "Unauthorized" }, 401);
