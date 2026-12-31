@@ -6,7 +6,7 @@ This repository is being rebuilt on the `phase3-rebuild` branch. Earlier Phase 3
 
 ## Product goal
 
-Build a customer-facing **full-stack application and AI security assessment platform**. TRACEVEIL assesses authorized applications across five connected domains: web application, API, AI/agent, cloud/infrastructure and software supply chain. It correlates validated weaknesses into cross-domain attack paths, captures reproducible evidence, recommends remediation and verifies fixes.
+Build a customer-facing **full-stack application and AI security assessment platform**. TRACEVEIL assesses authorized applications across five connected domains: web application, API, AI/agent, cloud/infrastructure and software supply chain. Attack assessment (Red Team) and defense validation (Blue Team) are first-class capabilities across all five domains. The product correlates evidence-backed weaknesses and control results into understandable risk paths, captures reproducible evidence, recommends remediation and verifies fixes.
 
 **AI runtime protection** remains a later, separate workstream. Prior VaultGate work may inform its design, but integration is not assumed to be complete.
 
@@ -54,12 +54,13 @@ The application will use a cohesive premium design system, responsive layouts, c
 1. M0 — product charter, architecture, governance and security requirements (**documentation baseline complete**)
 2. M1 — premium two-tenant demonstration AI application
 3. M2 — TRACEVEIL platform foundation and customer/project workflows
-4. M3 — five-domain assessment engine and versioned test packs
-5. M4 — blue-team validation, attack-path correlation and regression
-6. M5 — isolated runner and job orchestration
-7. M6 — findings, evidence and reporting
-8. M7 — runtime protection exploration and VaultGate integration assessment
-9. M8 — security validation and readiness review
+4. M3 — versioned five-domain attack and defense test catalogue
+5. M4 — isolated runner and job orchestration
+6. M5 — Red Team attack assessment across all five domains
+7. M6 — Blue Team defense validation across all five domains
+8. M7 — attack-path correlation, findings, remediation, retesting and reporting
+9. M8 — TRACEVEIL security validation and release readiness
+10. M9 — separate runtime-protection exploration and VaultGate integration assessment
 
 ## Documentation
 
@@ -76,10 +77,11 @@ The application will use a cohesive premium design system, responsive layouts, c
 - [M1 security test matrix](docs/traceveil/M1_SECURITY_TEST_MATRIX.md)
 - [Full-stack assessment framework](docs/traceveil/ASSESSMENT_FRAMEWORK.md)
 - [Assessment engine integration specification](docs/traceveil/ASSESSMENT_ENGINE_INTEGRATION_SPEC.md)
+- [Attack-and-defense validation specification](docs/traceveil/ATTACK_DEFENSE_VALIDATION_SPEC.md)
 - [Documentation reconciliation register](docs/traceveil/RECONCILIATION_REGISTER.md)
 
 ## Safety and status
 
 All assessments require explicit authorization, defined targets, permitted test methods, rate limits and stop conditions. No testing of third-party or production systems is permitted without documented authorization.
 
-**Current status:** M0 documentation baseline complete. M1.0 foundation, M1.1 responsive interface preview and M1.2 guarded authentication scaffold are present on `phase3-rebuild`. CI run `52905219990` passed dependency installation, type-check, four Worker unit tests and the production build. A separate CI run is now exercising Better Auth schema and SQLite migration generation; its generated output still requires review. Real sign-in/session lifecycle, D1 schema, tenant authorization, private document storage, AI retrieval, controlled tool actions, TRACEVEIL customer portal, five-domain assessment engines, isolated runner and production deployment remain incomplete.
+**Current status (2026-12-31):** M0 documentation baseline is complete. The local Phase 3 development preview has been confirmed to start in the owner's environment; this verifies the preview only, not end-to-end product behavior or premium UI acceptance. The separate TRACEVEIL product repository has an M1 authentication/tenancy feature branch with passing recorded CI runs, but M1 remains incomplete and unmerged. The Phase 3 docs branch contains the architecture, test catalogue and engine integration specifications. The integrated attack-and-defense validation model is now specified on `feat/phase3-attack-defense`; it is documentation only. The synthetic target, complete M1 application workflows, isolated runner, attack adapters, defense validators, evidence pipeline, customer assessment workflow and deployment remain unimplemented or unverified.
