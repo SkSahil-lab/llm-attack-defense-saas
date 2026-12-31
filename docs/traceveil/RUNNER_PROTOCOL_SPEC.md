@@ -1,0 +1,58 @@
+# TRACEVEIL Runner Job Protocol
+
+**Status:** Protocol implementation in progress; this document describes the current envelope validator and the remaining execution boundary.
+
+## Purpose
+
+A job envelope is a control-plane-signed instruction for one bounded assessment job. The runner must verify the envelope before it resolves credentials, contacts a target, or starts an engine. The envelope carries scope and budgets, not raw credentials or arbitrary executable code.
+
+## Signed envelope
+
+Version 1 contains:
+
+- `jobId`, `assessmentId`, `engagementId`
+- `targetOrigin`
+- `scope`: target origin, allowed paths, excluded paths and allowed HTTP methods
+- `scopeHash`: SHA-256 of canonical JSON for the scope
+- `testIds`: stable IDs resolved from a runner-side allowlisted catalogue
+- `budget`: maximum duration, requests, concurrency, tokens and spend
+- `issuedAt`, `expiresAt`, high-entropy `nonce`
+- `signatureAlgorithm: Ed25519` and Ed25519 signature over canonical JSON of every other field
+
+Canonical JSON sorts object keys recursively and preserves array order. The signature is verified before nonce consumption. The runner separately checks target origins and test IDs against its own positive allowlists; values inside a signed job do not create new allowlist entries.
+
+## Current validation policy
+
+- Maximum envelope lifetime: 15 minutes.
+- Maximum tolerated future clock skew: 30 seconds.
+- Remote target origins must use HTTPS. HTTP is accepted only for explicitly allowlisted loopback targets.
+- Allowed methods default to GET, HEAD and POST.
+- Paths must be absolute and cannot contain traversal, query or fragment syntax.
+- Default maximums: 300 seconds, 500 requests, concurrency 4, 100,000 tokens.
+- Maximum spend defaults to USD 0.00. Any non-zero spend is rejected unless a future, separately approved runner policy explicitly raises the limit.
+- Replayed nonces are rejected.
+
+## Current implementation
+
+The dependency-free `@traceveil/assessment-core/job-envelope` module provides:
+
+- Canonical JSON and scope hashing.
+- Ed25519 envelope signing and verification.
+- Version, field, origin, test ID, scope, method, TTL and budget validation.
+- Replay checks through a nonce-store interface.
+- An in-memory nonce store for tests and local development.
+
+## Production requirements not yet implemented
+
+The in-memory nonce store is not suitable for multi-process or restart-safe production replay protection. Production requires a durable, atomic nonce store with expiry and idempotency.
+
+This protocol module does **not** itself provide:
+- Disposable container/process isolation or non-root execution.
+- Network egress enforcement, DNS pinning or redirect revalidation at connection time.
+- CPU, memory, disk, process, file or network quotas.
+- Runner cancellation, kill-switch or cleanup.
+- Credential brokering or short-lived target credentials.
+- Evidence quarantine, redaction, hashing or tenant-safe persistence.
+- Third-party engine execution.
+
+Those controls remain part of M3. A valid signature is necessary but never sufficient to run an assessment. The synthetic adapter remains loopback-only and is not a substitute for this runner.
