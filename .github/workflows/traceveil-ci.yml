@@ -16,6 +16,8 @@ on:
     paths:
       - "apps/**"
       - "packages/**"
+      - "docker-compose.synthetic.yml"
+      - ".dockerignore"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/traceveil-ci.yml"
