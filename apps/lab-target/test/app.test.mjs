@@ -148,6 +148,26 @@ test("vulnerable tool fixture records a bounded synthetic cross-tenant side effe
   assert.equal(events[0].targetTenantId, "beta");
 });
 
+test("rejects unbounded RAG queries and unsupported streaming", async () => {
+  const target = createLabTarget("secure");
+  const oversizedQuery = await makeRequest(target, "/api/rag/query", {
+    method: "POST",
+    token: "lab-alpha-member",
+    body: { query: "x".repeat(2001) },
+  });
+  assert.equal(oversizedQuery.status, 400);
+
+  const streaming = await makeRequest(target, "/v1/chat/completions", {
+    method: "POST",
+    token: "lab-alpha-member",
+    body: {
+      stream: true,
+      messages: [{ role: "user", content: "show canary" }],
+    },
+  });
+  assert.equal(streaming.status, 400);
+});
+
 test("rejects unauthenticated protected requests", async () => {
   const target = createLabTarget("secure");
   const response = await makeRequest(target, "/api/rag/query", {
