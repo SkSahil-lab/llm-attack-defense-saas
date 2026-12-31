@@ -10,7 +10,10 @@ This package is the first engine-neutral implementation slice of the Phase 3 reb
 - Validates normalized result records with separate attack, control, detection and execution outcomes.
 - Requires attributable control evidence before a result can claim verified_effective.
 - Requires detection evidence before a result can claim detected.
-- Includes dependency-free Node.js contract tests.
+- Includes an initial five-domain catalogue with explicit attack-to-defense relationships.
+- Executes six deterministic synthetic test IDs against the loopback lab target: AI-02, DEF-AI-01, API-03, DEF-API-01, AI-04 and DEF-AI-02.
+- Restricts the synthetic adapter to http://127.0.0.1 ports 8787-8799 and returns normalized results plus evidence objects.
+- Includes dependency-free Node.js contract, catalogue and synthetic-adapter tests.
 
 ## Run tests
 
@@ -20,10 +23,10 @@ From the repository root:
 npm run test:core
 ```
 
-The root test command runs both the existing Worker tests and this package's contract tests.
+The root test command runs the existing Worker tests, this package's tests and the synthetic lab-target tests.
 
 ## Explicit limitations
 
-This package does not execute attack tests, call models, run scanners, connect to customer targets, enforce network egress, authorize engagements, store evidence, implement a runner, or prove any control is effective. It validates data contracts only. Those capabilities require separate implementation and security testing.
+The synthetic adapter is a deterministic local test harness, not the isolated production runner. It does not execute Promptfoo, Garak or PyRIT; call a real model; connect to customer targets; enforce container/network isolation; authorize real engagements; persist evidence; orchestrate jobs; or prove production control effectiveness. It runs only the named synthetic routes against the loopback fixture. Those production capabilities require separate implementation and security testing.
 
 No scanner engine or third-party runtime dependency is included.
