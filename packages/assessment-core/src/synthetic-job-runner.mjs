@@ -175,11 +175,11 @@ export async function executeSignedSyntheticJob(envelope, publicKey, options = {
     evidenceDigests,
     ...(executionError ? { error: { code: "execution_aborted", message: executionError } } : {}),
     limitations: [
-      "in-process synthetic executor only",
+      "execution logic is in-process; isolation depends on the supplied runtime",
       "loopback synthetic target only",
-      "no container or process isolation",
       "no durable evidence storage or replay store",
       "no external model inference or spend",
+      "not approved for customer-target assessments",
     ],
   };
 }
