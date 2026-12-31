@@ -3,7 +3,7 @@
 **Package:** `better-auth@1.7.32` (exactly pinned)  
 **Worker route:** `/api/auth/*`  
 **Database binding name:** `DB` (D1)  
-**Status:** Runtime handler scaffolded; schema generation and migration generation passed CI. The generated SQL migration is reviewed and committed; it has been validated with SQLite 3.46.1, but not yet applied to D1. Real authentication is not yet enabled.
+**Status:** Runtime handler scaffolded; schema and migration generation passed CI. The reviewed SQL migration is committed and SQLite-validated. A local-only D1 binding is configured; applying the migration to local Worker-bound D1 and verifying the full runtime/browser lifecycle remain separate gates. No remote D1 resource exists.
 
 ## Implemented
 
@@ -19,7 +19,7 @@
 
 ## Deliberately not implemented
 
-- No D1 binding or database resource has been created.
+- A local-only D1 binding named `DB` is declared in `apps/web/wrangler.jsonc` with a placeholder ID. It is for local development only; no remote D1 database/resource has been created.
 - The generated Better Auth core + Organization SQL migration is committed under `db/migrations/auth/0000_better-auth-initial.sql`; it has not been applied to D1.
 - No public sign-up, user seeding, invitations or organization creation flow.
 - No auth UI calls are wired into the sign-in preview.
