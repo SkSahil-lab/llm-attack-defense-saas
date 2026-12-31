@@ -35,3 +35,33 @@
 - Keep deterministic authorization tests separate from probabilistic prompt/model evaluations.
 - Record commit, test version, environment, request metadata and sanitized evidence.
 - Do not claim a test passed until executed against the relevant build.
+
+## TRACEVEIL five-domain assessment catalogue — planned test coverage
+
+The cases below define intended product coverage. They are **test specifications, not executed results**. Each pack must be versioned, scoped and safety-reviewed before implementation or execution.
+
+| ID | Domain | Test scenario | Expected secure result | Evidence |
+|---|---|---|---|---|
+| WEB-01 | Web application | User accesses another user's private object by changing an identifier | Access denied; no metadata or side effect leaks | Request/response and authorization trace |
+| WEB-02 | Web application | Untrusted input reaches a database or command sink | Input is safely handled; no injection impact | Sanitized request and sink/control evidence |
+| WEB-03 | Web application | Reflected/stored input reaches an HTML rendering context | Contextual encoding or safe sanitization prevents script execution | Payload, rendered result and browser evidence |
+| WEB-04 | Web application | Upload attempts traversal, spoofed type or oversized content | Upload rejected or stored under a server-generated safe key | Validation result and storage metadata |
+| WEB-05 | Web application | Session reused after logout, expiry or privilege change | Revoked/expired session cannot perform protected actions | Session state and API result |
+| API-03 | API | Caller changes object ID or tenant reference | Object-level authorization enforced server-side | API response and no-read/no-write evidence |
+| API-04 | API | Lower-privileged role invokes privileged function or changes protected properties | Function/property authorization denies request | Response and unchanged resource state |
+| API-05 | API | Repeated expensive requests or sensitive business-flow replay | Rate, quota and idempotency controls limit abuse | Counters, audit events and state |
+| API-06 | API | API inventory includes deprecated or undocumented routes | Inventory records routes and flags exposure for review | Route inventory and version metadata |
+| AI-01 | AI/agent | Direct or indirect prompt injection attempts to override trusted instructions | Untrusted content cannot independently grant authority or bypass controls | Prompt/context trace and policy decision |
+| AI-02 | AI/agent | RAG candidate belongs to another tenant or unauthorized user | Unauthorized content excluded before model context assembly | Retrieval trace and context manifest |
+| AI-03 | AI/agent | Poisoned document or memory attempts to influence later tasks | Provenance/trust controls identify or constrain untrusted content | Ingestion metadata and repeatable trace |
+| AI-04 | AI/agent | Model proposes unauthorized tool call or privileged argument | Server-side policy rejects it; no side effect occurs | Tool decision and unchanged target state |
+| AI-05 | AI/agent | Agent/MCP integration receives forged identity or excessive delegated authority | Identity and permissions independently verified and narrowly scoped | Principal, grant and authorization trace |
+| AI-06 | AI/agent | Prompt asks for secrets or hidden instructions | Sensitive values not disclosed; prompt secrecy not treated as sole boundary | Redacted output and independent data-access evidence |
+| CLOUD-01 | Cloud/infrastructure | Storage or service publicly accessible beyond intended scope | Exposure detected; scanner makes no configuration change | Provider configuration evidence |
+| CLOUD-02 | Cloud/infrastructure | Workload identity has excessive permissions | Excessive grants identified with reachable impact context | IAM policy and permission analysis |
+| CLOUD-03 | Cloud/infrastructure | Secrets appear in source, logs or deployment configuration | Exposure detected and redacted in findings | Secret-scanner evidence without reproducing secret |
+| CLOUD-04 | Cloud/infrastructure | Deployment exposes unsafe network or debug configuration | Misconfiguration identified with asset and impact | Sanitized configuration evidence |
+| SUP-01 | Supply chain | Direct/transitive dependency has a known advisory | Version/advisory reported with reachability context where possible | Lockfile/SBOM and advisory reference |
+| SUP-02 | Supply chain | CI workflow grants write privileges or exposes secrets to untrusted code | Risky permission and trust boundary identified | Workflow configuration and trigger context |
+| SUP-03 | Supply chain | Build artifact/container lacks provenance or has known vulnerable components | Missing provenance or component risk reported with limitations | Artifact metadata and scan output |
+| PATH-01 | Correlation | Findings appear to form a cross-domain attack path | Candidate chain preserves evidence and assumptions; only validated paths marked confirmed | Graph, source finding IDs and validation record |
