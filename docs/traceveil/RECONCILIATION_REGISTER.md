@@ -8,7 +8,8 @@
 
 - `SkSahil-lab/traceveil` is the actual product repository.
 - `SkSahil-lab/traceveil` branch `feat/auth-and-tenancy` is the active M1 implementation candidate; it has not been merged into `main`.
-- `SkSahil-lab/llm-attack-defense-saas` branch `phase3-rebuild` is the Phase 3 specification and development workstream.
+- `SkSahil-lab/llm-attack-defense-saas` branch `phase3-rebuild` is the Phase 3 rebuild baseline; `feat/phase3-attack-defense` is the current unmerged continuation branch for the integrated attack/defense specification.
+- The Phase 3 rebuild validates the assessment core before productization in the separate `SkSahil-lab/traceveil` SaaS repository.
 - This repository's historical `main` branch is not the current rebuild baseline.
 - No application source is copied into the specification repository. Phase 3 docs describe the product and point to its implementation repository/branch.
 
@@ -21,16 +22,18 @@
 | C-3 | Role taxonomies and semantics need alignment | Product role vocabulary is Owner/Admin/Member. The current tenant route checks only literal `admin`. Better Auth's Organization plugin has default `owner`, `admin` and `member` roles. |
 | C-4 | Workspace UI remains a preview | `App.tsx` still contains static Alpha/Beta switching and preview-account content. The AuthGate is present, but workspace content is not connected to live organization state. |
 | C-5 | Runtime paths/tooling corrected | Worker files are under `apps/web/worker/`; auth migration under `apps/web/db/migrations/auth/`; Better Auth is pinned to 1.7.32. |
-| C-6 | Product feature-branch CI was not triggered | The workflow originally ran only for pushes to `main`; a push-trigger correction has been committed to `feat/auth-and-tenancy`. Run 52958786699 was in progress at the latest check; its conclusion is not known. |
+| C-6 | Product feature-branch CI trigger and results | The workflow trigger was corrected on `feat/auth-and-tenancy`. Runs 52958786699 and 52958885122 completed successfully for dependency installation, type-check, tests and build. These runs do not establish browser click-through or complete M1 acceptance. |
 | C-7 | M3 five-domain scope lag | Corrected in this documentation branch; AI engines now have a dedicated integration specification. |
 | C-8 | Negative authorization tests are incomplete | Existing tests do not cover forged identity/role/organization claims or all owner lifecycle boundaries. |
 | C-9 | Numeric policy thresholds are not approved | Upload ingestion and member-removal routes are not implemented. Proposed upload, retention, kill-switch and budget numbers are not customer commitments. |
 | C-10 | Owner is denied by an admin-only member-list check | `apps/web/worker/tenant.ts` returns 403 unless `membership.role === "admin"`. Better Auth's documented default owner role has full organization control; the route must use explicit Owner/Admin/Member permissions, not literal admin equality. Add owner-specific tests and verify role values against the pinned package. |
+| C-11 | Phase 3 must rebuild both attack and defense before SaaS productization | Added `ATTACK_DEFENSE_VALIDATION_SPEC.md`; clarified separate attack/control/detection/execution outcomes, five-domain coverage and paired-validation gaps. Roadmap now builds the controlled target, shared contracts, runner, Red Team, Blue Team and correlation before SaaS integration. Documentation only; no engines or validators implemented. |
+| C-12 | Previous roadmap ordered runner after engine and SaaS work too early | Reordered delivery so the isolated runner precedes active engine execution and the validated core precedes TRACEVEIL SaaS productization. Existing `traceveil` auth/tenancy scaffold is preserved but is not the Phase 3 core. |
 
 ### Product branch test/CI snapshot
 
 - 11 test cases were declared across three product-branch test files at the inspected code head.
-- The branch-specific workflow trigger has now been corrected. A CI run was queued/in progress; do not claim a pass until the final conclusion is available.
+- Product feature-branch CI runs 52958786699 and 52958885122 passed dependency installation, type-check, tests and build. This does not prove complete M1 behavior.
 - The product README was corrected to distinguish auth scaffolding, read-only tenant routes, static workspace screens and unimplemented workflows.
 - No browser click-through, remote D1 resource or production deployment has been verified.
 
@@ -80,13 +83,13 @@ Do not publish unimplemented SLAs or unverified guarantees.
 
 ## 6. Prioritized follow-up
 
-1. Fix Owner/Admin/Member permission handling and add owner-specific tests.
-2. Finish M1 workspace integration and browser click-through.
-3. Verify current feature-branch CI and local Worker-bound D1 migration.
-4. Complete requirement-to-test traceability and reconcile test IDs.
-5. Expand RoE and runner-security requirements before external-target execution.
-6. Calibrate severity/confidence/evidence reporting after adjudicated results exist.
-7. Add test-pack manifest provenance and engine adapter schema.
+1. Complete the controlled two-tenant target and deterministic fixtures.
+2. Finish attack/defense manifest, control, pairing and result contracts.
+3. Build and independently verify the isolated runner and evidence boundary.
+4. Implement Red Team attack tests across five domains.
+5. Implement Blue Team control validators and detection tests across five domains.
+6. Add correlation, remediation, regression and reporting.
+7. Productize the validated core in the separate TRACEVEIL SaaS repository; preserve existing auth/tenancy work without treating it as complete.
 8. Update build trackers only from observed code, runtime and CI evidence.
 
 This register is an audit and planning artifact. It does not itself implement or verify any control.
