@@ -27,7 +27,7 @@ flowchart TD
   RESULT --> D1
   RESULT --> R2
   W --> REPORT[Findings and reports]
-  TARGET --> AI[Model provider / Workers AI / local model]
+  TARGET --> AI[Customer-owned remote AI application or endpoint]
   TARGET --> VEC[Vector retrieval service]
 ```
 
@@ -40,7 +40,7 @@ flowchart TD
 | Relational data | Cloudflare D1 (SQLite) for early organization, user, project, target, job and finding metadata | D1 is not PostgreSQL; schema and query design must account for SQLite/D1 semantics |
 | File and evidence storage | Cloudflare R2 | Private buckets, short-lived access, strict tenant authorization, content limits, malware-aware handling and retention controls |
 | Async dispatch | Cloudflare Queues or Workflows after quota and retry behavior are verified | Queue messages are untrusted input; idempotency, deduplication and bounded retries are required |
-| AI inference | Provider abstraction; Workers AI can be an optional hosted provider, with local Ollama for development | Never assume free allocation is unlimited; keep provider keys server-side and enforce budgets |
+| AI target connectivity | Provider-neutral adapters to customer-owned remote AI application endpoints and explicitly authorized customer model/API endpoints | No local model is required; customer credentials stay server-side and inference is budgeted |
 | Vector retrieval | Provider-neutral interface; evaluate Vectorize eligibility/quotas before selecting it | Do not make core authorization depend on vector metadata; enforce document ACLs before context assembly |
 | Assessment execution | Separate disposable isolated runner, not a normal Worker request | No customer assessment code or untrusted payloads execute in the control plane |
 | CI and source control | GitHub Actions and repository security checks | Secrets are stored in CI secret storage, never committed |
@@ -103,7 +103,7 @@ Each test declares purpose, prerequisites, scope, permitted actions, expected ev
 
 A finding records test and engine versions, target asset, timestamp, execution context, reproducible steps, redacted evidence, observed impact, confidence, severity rationale, limitations, remediation and retest status. Evidence is minimized, tenant-scoped, access-controlled, encrypted where stored and subject to retention/deletion policy.
 
-## 6. First realistic assessment target — two-tenant AI SaaS
+## 5A. AI assessment engine integrations\n\nGarak, Promptfoo and PyRIT are approved initial engine candidates. They execute inside the separately isolated assessment runner, never inside Cloudflare Workers. The primary target is a customer-owned remote AI application or endpoint; a local laptop model is not a product dependency or acceptance requirement. The runner uses provider-neutral adapters, customer-approved credentials, strict egress allowlists, per-run/per-tenant budgets and evidence quarantine. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for engine roles, target modes, provenance, licensing, cost controls and acceptance tests. These integrations are planned, not implemented.\n\n## 6. First realistic assessment target — two-tenant AI SaaS
 
 Build a usable application with:
 - Company Alpha and Company Beta, each with separate administrators and employees.
