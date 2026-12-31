@@ -137,6 +137,18 @@ test("rejects a job with a non-zero spend or token budget", async () => {
   assert.ok(result.errors.includes("budget.maxTokens exceeds runner policy"));
 });
 
+test("rejects any non-zero spend budget even if caller policy is misconfigured", async () => {
+  const target = createLabTarget("secure");
+  const envelope = makeEnvelope(["AI-02"], {
+    budget: { maxSpendUsd: 0.01 },
+  });
+  const result = await run(envelope, target, new MemoryNonceStore(), {
+    limits: { maxSpendUsd: 1 },
+  });
+  assert.equal(result.accepted, false);
+  assert.ok(result.errors.includes("budget.maxSpendUsd exceeds runner policy"));
+});
+
 test("rejects replay of a previously accepted signed job", async () => {
   const target = createLabTarget("secure");
   const envelope = makeEnvelope(["AI-02"]);
