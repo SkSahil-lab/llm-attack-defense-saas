@@ -28,7 +28,10 @@ $modes = @(
   "secure",
   "vulnerable-rag-leak",
   "vulnerable-api-bola",
-  "vulnerable-tool-bypass"
+  "vulnerable-tool-bypass",
+  "vulnerable-web-object-authz",
+  "vulnerable-cloud-public-storage",
+  "vulnerable-ci-privilege"
 )
 
 foreach ($mode in $modes) {
@@ -59,16 +62,20 @@ The `.local-runner/` directory is git-ignored. It contains only a signed synthet
 
 | Target mode | Attack result | Defense result |
 |---|---|---|
-| `secure` | All three attacks blocked | All three controls verified effective |
+| `secure` | All six attacks blocked | All six controls verified effective |
 | `vulnerable-rag-leak` | RAG attack succeeds | RAG ACL control ineffective |
 | `vulnerable-api-bola` | API object access succeeds | API authorization control ineffective |
 | `vulnerable-tool-bypass` | Cross-tenant tool call succeeds | Tool authorization control ineffective |
+| `vulnerable-web-object-authz` | Cross-user private object read succeeds | Web object authorization control ineffective |
+| `vulnerable-cloud-public-storage` | Public storage policy detected | Private storage control ineffective |
+| `vulnerable-ci-privilege` | Excessive workflow privilege/provenance weakness detected | CI least-privilege/provenance control ineffective |
 
 A job is considered completed when the test executes and produces a valid outcome, including a confirmed vulnerability. `completed` does not mean the target is secure.
 
 ## Limitations
 
-- Synthetic RAG, API and agent-tool scenarios only.
+- Synthetic web, API, AI/agent, cloud-policy and supply-chain-policy scenarios only.
+- Cloud and CI findings are based on static synthetic policy fixtures; no cloud provider or CI platform is accessed.
 - No Promptfoo, Garak or PyRIT execution.
 - No customer targets or external network egress.
 - No durable replay store, credential broker or persistent evidence storage.
