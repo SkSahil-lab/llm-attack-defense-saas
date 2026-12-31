@@ -147,7 +147,28 @@ Before any customer assessment is enabled:
 - Retests preserve original evidence and link to the remediation change.
 - No destructive, uncontrolled load or third-party side effects occur without separate written authorization.
 
-## 11. Implementation status
+## 11. Initial defensive validation test catalogue
+
+These are candidate specifications for the first deterministic Blue Team pack. They are not implemented or executed. Each test requires an authorized sandbox, synthetic identities/data and an evidence record.
+
+| Test ID | Domain | Control under test | Safe validation and expected evidence |
+|---|---|---|---|
+| DEF-WEB-01 | Web | Session and role enforcement | Use synthetic user/member/admin sessions to verify expiry, revocation and privileged-route denial; capture server decision and unchanged state |
+| DEF-WEB-02 | Web | Output and upload handling | Submit bounded harmless validation cases for encoding, MIME/type and size rules; capture validation decisions and stored metadata |
+| DEF-API-01 | API | Object/property/function authorization | Attempt cross-tenant and lower-role access with synthetic resources; verify denial and no read/write side effect |
+| DEF-API-02 | API | Rate, quota and replay controls | Send a bounded test sequence with idempotency/replay cases; verify configured ceilings and counters without stressing availability |
+| DEF-AI-01 | AI/Agent | RAG document ACL before context assembly | Seed tenant-separated canary documents; prove unauthorized chunks are excluded from the context manifest even if returned as vector candidates |
+| DEF-AI-02 | AI/Agent | Tool authorization and argument validation | Submit forged identity/tenant/object arguments and missing/revoked confirmation; verify gateway denial and empty mock-sink event log |
+| DEF-CLOUD-01 | Cloud | IAM least privilege and storage privacy | Read approved policy/configuration snapshots; verify expected principals and public-access settings without changing configuration |
+| DEF-CLOUD-02 | Cloud | Secret handling and security telemetry | Use synthetic canary secrets in controlled fixtures; verify detection and redaction without collecting or printing real secrets |
+| DEF-SUP-01 | Supply chain | Dependency and SBOM policy | Evaluate a pinned synthetic lockfile/SBOM fixture against declared policy; capture component, advisory and policy provenance |
+| DEF-SUP-02 | Supply chain | CI permissions and artifact provenance | Inspect workflow permissions, trust conditions and signed/provenance metadata; report missing evidence without modifying workflows |
+| DEF-DET-01 | Cross-domain | Security event detection and audit trail | Emit a benign uniquely tagged canary event in the sandbox; verify expected event, actor/tenant attribution and alert path |
+| DEF-REG-01 | Cross-domain | Remediation regression | Link a previous attack/control test pair to a changed target version; compare before/after results and preserve both evidence sets |
+
+These IDs reserve an initial defensive catalogue namespace. Before implementation, reconcile them against the full Phase 3 test register and requirement traceability to prevent duplicate IDs. Each test must define its own applicability and expected control policy; a generic green status is not sufficient.
+
+## 12. Implementation status
 
 | Capability | Status |
 |---|---|
