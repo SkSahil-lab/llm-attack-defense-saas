@@ -62,7 +62,15 @@ Coverage denominators must be explicit and limited to the applicable, versioned 
 6. Add remediation tracking, retesting, reporting and coverage transparency.
 7. Independently assess TRACEVEIL itself before production readiness.
 
-## 8. AI assessment engine integration\n\nThe initial AI engine candidates are Garak (automated vulnerability probes), Promptfoo (adversarial evaluations and regression suites) and PyRIT (multi-turn red-team orchestration). They are candidates approved for integration planning; none is represented as installed, executed or production-ready. The primary assessment target is a customer-owned remote AI application endpoint. Local model inference on a developer laptop is not required or part of product acceptance.\n\nAll engines run in a separately isolated runner, not in Cloudflare Workers. Provider-neutral target adapters, customer-controlled credentials, scope enforcement, egress restrictions, atomic usage budgets, redaction and evidence quarantine are mandatory prerequisites. Hosted inference, judge APIs, runner compute and egress may incur costs even when engine software is open source.\n\nSee [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for the normative adapter contract, target modes, license review, safety gates and planned acceptance tests.\n\n## 9. Learning and product-engineering tracks
+## 8. AI assessment engine integration
+
+The initial AI engine candidates are Garak (automated vulnerability probes), Promptfoo (adversarial evaluations and regression suites) and PyRIT (multi-turn red-team orchestration). They are candidates approved for integration planning; none is represented as installed, executed or production-ready. The primary assessment target is a customer-owned remote AI application endpoint. Local model inference on a developer laptop is not required or part of product acceptance.
+
+All engines run in a separately isolated runner, not in Cloudflare Workers. Provider-neutral target adapters, customer-controlled credentials, scope enforcement, egress restrictions, atomic usage budgets, redaction and evidence quarantine are mandatory prerequisites. Hosted inference, judge APIs, runner compute and egress may incur costs even when engine software is open source.
+
+See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md) for the normative adapter contract, target modes, license review, safety gates and planned acceptance tests.
+
+## 9. Learning and product-engineering tracks
 
 Each major test pack supports two parallel outcomes:
 - **Product track:** a repeatable, safe, versioned assessment capability with structured evidence.
