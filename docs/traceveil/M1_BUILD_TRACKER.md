@@ -12,7 +12,7 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration. Initial CI run 52816574459 failed at production build after dependency installation, type-check and four unit tests passed. The exact cause was the Cloudflare Vite plugin v2 requirement for `cloudflare.config.ts`; a configuration fix is committed and follow-up CI run 52905219990 is queued. No successful production build is claimed.
+- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration. CI run 52905219990 passed all eight steps, including dependency installation, type-check, four Worker unit tests and production build. This verifies the current foundation build only; authentication and tenant isolation remain incomplete.
 - No D1 migration, working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration or automated M1 security test suite has been implemented yet.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
@@ -42,7 +42,8 @@ Each listed document was fetched successfully from the `phase3-rebuild` branch o
 - [ ] Complete formatting, linting, type-checking and test commands (format/type-check/build/test scripts and three Worker endpoint tests now exist; linting and executed verification remain outstanding).
 - [x] Add safe environment-variable examples; ignore real credentials and local Cloudflare state.
 - [x] Add a local development guide that does not require Cloudflare credentials for UI work.
-- [ ] Verify clean install, lint, type-check and build in a reproducible environment.
+- [ ] Verify clean install and formatting/lint checks in a reproducible environment.
+- [x] GitHub CI run 52905219990 passed dependency install, type-check, four Worker tests and production build.
 
 **Exit gate:** A clean checkout can install dependencies and run the empty application locally without production secrets.
 
@@ -131,7 +132,7 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 |---|---|---|
 | 2026-12-30 | M0 documentation baseline and M1 design/specification verified on `phase3-rebuild`. | Architecture, implementation spec, UI/UX system, security matrix and roadmap files. |
 | 2026-12-30 | M1.0 foundation scaffold committed: npm workspace, React/Vite app shell, Cloudflare Worker health route, environment hygiene and local setup guide. | `apps/web/`, root toolchain files and `docs/traceveil/LOCAL_DEVELOPMENT.md`. |
-| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. CI run 52816574459 completed: dependency installation, type-check and four unit tests passed; production build failed because the Cloudflare Vite plugin v2 requires `cloudflare.config.ts`. A follow-up config fix is committed; run 52905219990 is queued. No successful build is claimed. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52816574459). |
+| 2026-12-30 | Added a branch-scoped CI workflow for type-check and production-build validation. CI run 52816574459 failed at production build after dependency installation, type-check and four unit tests passed. The Cloudflare Vite v2 config issue was fixed; CI run 52905219990 then passed all eight steps, including production build. | `.github/workflows/traceveil-ci.yml`; [latest run](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52816574459). |
 | 2026-12-30 | Started M1.1 with a responsive workspace shell, Alpha/Beta visual context switcher, primary navigation, honest setup states and empty states. | `apps/web/src/App.tsx` and `apps/web/src/styles.css`; all unfinished capabilities are visibly labelled as preview/in progress. |
 | 2026-12-30 | Expanded M1.1 UI preview to include onboarding, sign-in, assistant, documents, roles, activity and settings screens; added reusable UI primitives and actionable navigation. | `apps/web/src/App.tsx`, `apps/web/src/components/ui.tsx` and `apps/web/src/styles.css`; all server-dependent controls remain disabled or labelled preview-only. |
 | 2026-12-30 | Aligned Cloudflare Vite plugin with current Vite 8 integration guidance and pinned CI to Node 26.13.1/npm 12.2.3. | `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`; official Cloudflare docs and package release records reviewed. |
@@ -160,4 +161,6 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 **Next engineering gates:** (1) investigate and fix the known production-build failure on this branch; (2) generate and review the pinned Better Auth D1 schema and migration; (3) implement server-side identity and tenant authorization with negative Alpha/Beta tests; (4) continue the five-domain assessment specification and test-pack design. No remote Cloudflare resource creation, paid service activation, public deployment, merge or publication is authorized by this scope decision.
 
 
-| 2026-12-31 | Investigated the production-build failure from the exact CI log. Cloudflare Vite plugin 2.2.3 requires `cloudflare.config.ts` and no longer reads `wrangler.jsonc` directly. Added the typed Cloudflare CLI config, pinned `cf` 1.4.0 as an app development dependency, and ignored generated `.cloudflare/` output. Follow-up CI run 52905219990 is queued; build result is not yet verified. | `apps/web/cloudflare.config.ts`, `apps/web/package.json`, `.gitignore`; [run 52905219990](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52905219990); [Cloudflare migration guide](https://developers.cloudflare.com/cf/wrangler/migrate/). |
+| 2026-12-31 | Fixed the Cloudflare Vite v2 config transition by adding `cloudflare.config.ts`, pinning `cf` 1.4.0 and ignoring generated `.cloudflare/` output. CI run 52905219990 passed all eight steps, including production build. | `apps/web/cloudflare.config.ts`, `apps/web/package.json`, `.gitignore`; [run 52905219990](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52905219990). |
+
+| 2026-12-31 | Added a schema-only Better Auth config, pinned standalone `auth@1.7.32`, Drizzle Kit/ORM development tools, schema and migration scripts, and CI artifact upload for generated output. The generator has not yet been run successfully or reviewed; no SQL migration is claimed complete. | `apps/web/worker/auth-schema.config.ts`, `apps/web/drizzle.config.ts`, `apps/web/package.json`, `.github/workflows/traceveil-ci.yml`. |
