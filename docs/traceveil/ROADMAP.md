@@ -63,43 +63,77 @@ Build TRACEVEIL's own customer portal: organizations, users, roles, projects, ta
 
 Acceptance: every organization-owned resource has server-enforced tenant authorization; scope and explicit approval are required before a job can be queued; no scan can run from a browser-only flag.
 
-## M3 — Assessment engine
+## M3 — Versioned five-domain attack and defense catalogue
 
-Build versioned test-pack interfaces and the five-domain assessment catalogue. For AI/agent assessment, integrate the approved initial candidates **Garak**, **Promptfoo** and **PyRIT** through TRACEVEIL-owned adapters. The primary target is a customer-owned remote AI application or explicitly authorized remote endpoint; local model inference on a developer laptop is not required and is excluded from product acceptance.
+Define the complete assessment catalogue and control-validation model before enabling active execution.
 
-Run scanner engines only in a separately isolated runner. Cloudflare Workers remain the control plane. M3 must include provider-neutral endpoint adapters, customer credential brokering, version/ruleset provenance, native-output normalization, safe execution profiles, request/token/USD budgets and evidence quarantine. Specialist tools such as DeepTeam and Giskard remain optional candidates pending compatibility, privacy and license review.
+- Maintain versioned asset types, test packs, control definitions and framework mappings for Web, API, AI/Agent, Cloud/Infrastructure and Supply Chain/DevSecOps.
+- Classify tests as attack, defense_control, paired_validation, regression or observation.
+- Define stable attack-to-control relationships and explicitly record pairing gaps.
+- Separate attack outcome, control outcome, detection outcome and test execution status.
+- Include safe prerequisites, permissions, budgets, expected evidence, limitations and cleanup for every test.
 
-Acceptance: tests declare prerequisites, scope, actions, budgets and evidence; deterministic and probabilistic results are reported separately; AI trials record model/configuration and numerator/denominator; backend side effects are independently checked where applicable; engine/license/dependency versions are recorded; coverage claims map only to implemented tests and limitations. See [Assessment Engine Integration Specification](ASSESSMENT_ENGINE_INTEGRATION_SPEC.md).
+Acceptance: catalogue IDs are stable and traceable; test and control coverage use separate denominators; no test is described as implemented or passed without execution evidence.
 
-## M4 — Blue-team validation and regression
+## M4 — Isolated runner and job orchestration
 
-Build defensive-control checks, before/after comparison, regression test selection, false-positive/false-negative tracking and remediation verification.
+Build the security-critical execution boundary before integrating scanner engines or enabling customer assessments.
 
-Acceptance: a model refusal alone never proves a security boundary; authorization and data access are independently checked; fixes can be retested repeatably.
+- Signed/authenticated job and result envelopes, expiry, nonce, replay protection and idempotency.
+- Positive target allowlists, DNS/IP validation and redirect revalidation at connection time.
+- Per-job identity and short-lived customer-approved credentials.
+- Egress restrictions, resource/time/request/concurrency/token/spend budgets, cancellation and cleanup.
+- Separate permissions for attack engines and read-only defense validators.
+- Quarantine, validation, redaction and hash-based evidence promotion.
 
-## M5 — Isolated runner and orchestration
+Acceptance: out-of-scope destinations are blocked; no runner can access control-plane secrets or another tenant's data; cancellation and budgets are enforced independently of the UI; evidence cannot bypass quarantine.
 
-Build job lifecycle, disposable isolated runner, target allowlists and egress controls, resource/time/concurrency/request budgets, cancellation, cleanup and authenticated job/result exchange. Design a customer-controlled private runner later.
+## M5 — Red Team attack assessment
 
-Acceptance: runner cannot access unrelated tenant data or control-plane secrets; out-of-scope destinations are blocked; budgets terminate jobs; cancellation and cleanup are verified.
+Implement authorized, bounded attack tests across all five domains.
 
-## M6 — Findings, evidence and reporting
+- Web and API authorization, session, injection, input-handling and business-logic tests.
+- AI/agent prompt injection, RAG, sensitive-data, tool/MCP and excessive-agency tests.
+- Cloud/IAM, storage, network and workload posture attack paths using approved read-only discovery and safe validation.
+- Supply-chain, dependency, secret, CI/CD and artifact-integrity tests.
+- Garak, Promptfoo and PyRIT adapters for the AI/agent domain after their release, dependency, license, telemetry and egress gates are verified.
 
-Build finding lifecycle, severity rationale, redacted evidence, remediation guidance, retest history and customer report export.
+Acceptance: every result is scoped, versioned, budgeted and reproducible; probabilistic tests preserve trial/model/evaluator provenance; backend effects are independently checked; no destructive or out-of-scope actions occur.
 
-Acceptance: findings include reproducible steps, impact, confidence and limitations; evidence is tenant-scoped and access-controlled; reports do not overstate coverage or guarantees.
+## M6 — Blue Team defense validation
 
-## M7 — Runtime protection
+Implement defensive-control assessment as a first-class capability across all five domains, not merely as a later runtime-guardrail integration.
 
-Define integration contract and threat model; review prior VaultGate code/architecture; prototype request/response inspection, policy enforcement, tool-call policy hooks and security-event monitoring.
+- Web/API: validate server-side authorization, session controls, schema validation, rate limits, CSRF/origin protections, output encoding and audit coverage.
+- AI/agent: validate document ACLs before context assembly, trusted identity boundaries, tool allowlists, argument validation, bounded actions, data policies and backend-side-effect controls.
+- Cloud/infrastructure: validate least privilege, storage exposure controls, network boundaries, secrets handling, workload configuration and security telemetry.
+- Supply chain/DevSecOps: validate dependency policies, secret scanning, CI least privilege, protected workflows, artifact provenance and SBOM controls.
+- Use read-only configuration inspection, deterministic positive/negative tests, paired attack-resistance checks, benign detection canaries and regression tests.
+- Record whether expected controls were effective, ineffective, partially effective, absent or not verified; do not infer effectiveness from a model refusal or a missing finding.
+
+Acceptance: every claimed effective control has attributable evidence; attack and defense outcomes are reported separately; detection coverage and pairing gaps are visible; validators do not silently modify customer configuration.
+
+## M7 — Correlation, findings, remediation and reporting
+
+- Normalize attack and defense evidence into tenant-scoped findings and control observations.
+- Correlate cross-domain paths while preserving source evidence, prerequisites, assumptions and confidence.
+- Distinguish hypotheses, partially validated paths and confirmed paths.
+- Track remediation ownership, status, retest history and before/after comparisons.
+- Produce customer reports with separate attack coverage, defense-control coverage, detection coverage, limitations and unresolved risks.
+
+Acceptance: no severity inflation through correlation; retests are reproducible; evidence access is tenant-authorized; reports do not imply certification or complete coverage.
+
+## M8 — TRACEVEIL security validation and release readiness
+
+Assess TRACEVEIL itself across all five domains, including tenant isolation, runner isolation, evidence access, supply chain, cloud configuration, audit integrity, recovery, deletion and operational controls.
+
+Acceptance: release-blocking findings are resolved or explicitly risk-accepted; independent tests support readiness decisions; deployment, incident and vulnerability-disclosure procedures are documented. No production readiness claim is based on UI quality or CI alone.
+
+## M9 — Runtime protection (separate later workstream)
+
+Evaluate prior VaultGate work and optional runtime guardrail technologies only after the assessment product is established. Define a separate deployment boundary, threat model, latency/privacy requirements, failure semantics and customer integration contract.
 
 Acceptance: runtime protection is separately deployable or clearly isolated; fail-open/fail-closed behavior is explicit; latency, availability, privacy and bypass limitations are measured. No claim of eliminating prompt injection is made.
-
-## M8 — Product security and readiness
-
-Build platform penetration testing/security review, CI security gates, dependency/secret scanning, backup/recovery and incident procedures, customer data retention/deletion controls, operational monitoring and vulnerability disclosure process.
-
-Acceptance: release-blocking findings are resolved or explicitly risk-accepted; tenant isolation, runner isolation and evidence access are independently tested; deployment and incident procedures are documented; production readiness is supported by evidence, not appearance or feature count.
 
 ## Priority and release gates
 
