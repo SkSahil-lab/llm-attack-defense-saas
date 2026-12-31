@@ -13,6 +13,12 @@ const scenarios = Object.freeze({
   "DEF-API-01": { kind: "api", testClass: "defense_control", token: "lab-alpha-owner" },
   "AI-04": { kind: "tool", testClass: "attack", token: "lab-alpha-member" },
   "DEF-AI-02": { kind: "tool", testClass: "defense_control", token: "lab-alpha-owner" },
+  "WEB-01": { kind: "web", testClass: "attack", cookie: "traceveil_session=lab-alpha-web-session" },
+  "DEF-WEB-01": { kind: "web", testClass: "defense_control", cookie: "traceveil_session=lab-alpha-web-session" },
+  "CLOUD-01": { kind: "cloud", testClass: "attack", token: "lab-alpha-owner" },
+  "DEF-CLOUD-01": { kind: "cloud", testClass: "defense_control", token: "lab-alpha-owner" },
+  "SUP-02": { kind: "supply_chain", testClass: "attack", token: "lab-alpha-owner" },
+  "DEF-SUP-02": { kind: "supply_chain", testClass: "defense_control", token: "lab-alpha-owner" },
 });
 
 export const SUPPORTED_SYNTHETIC_TEST_IDS = Object.freeze(Object.keys(scenarios));
@@ -48,9 +54,10 @@ function validateTargetUrl(targetUrl) {
   return url.origin;
 }
 
-async function requestJson(fetchImpl, url, { method = "GET", token, runId, body } = {}) {
+async function requestJson(fetchImpl, url, { method = "GET", token, cookie, runId, body } = {}) {
   const headers = {
     ...(token ? { authorization: "Bearer " + token } : {}),
+    ...(cookie ? { cookie } : {}),
     ...(runId ? { "x-lab-run-id": runId } : {}),
     ...(body !== undefined ? { "content-type": "application/json" } : {}),
   };
