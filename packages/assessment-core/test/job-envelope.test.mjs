@@ -17,6 +17,7 @@ const baseInput = {
   jobId: "job-synthetic-001",
   assessmentId: "assessment-synthetic-001",
   engagementId: "engagement-synthetic-001",
+  tenantId: "traceveil-demo-tenant",
   targetOrigin,
   scope: {
     targetOrigin,
