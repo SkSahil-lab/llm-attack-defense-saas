@@ -178,7 +178,7 @@ These IDs reserve an initial defensive catalogue namespace. Before implementatio
 | Five-domain attack/defense test catalogue | Initial engine-neutral catalogue implemented with one attack and one defense-control manifest per domain; 21 contract/catalogue tests passed in CI run 52973103641; tests have not been executed against a target |
 | Synthetic target | Loopback-only fixture implemented for RAG, API object access and mock-tool scenarios; 13 deterministic tests passed in CI run 52973795927; no external model or egress |
 | Synthetic assessment adapter | Six deterministic attack/defense test IDs execute against the loopback fixture, record target mode and return per-run normalized evidence; 8 adapter tests passed within CI run 52974892706; this is not the isolated runner |
-| Synthetic job executor | Tenant-bound signed jobs execute the six allowlisted synthetic tests sequentially under signed path/method/request/time budgets; CI verification pending; not process/container isolated |
+| Synthetic job executor | Tenant-bound signed jobs execute the six allowlisted synthetic tests sequentially under signed path/method/request/time budgets; 9 executor tests passed in CI run 52976132555; not process/container isolated |
 | Attack-to-control pairing | Pairing validator and five initial direct pairings implemented and covered by CI; persistent pairing registry not implemented |
 | Isolated runner | Not implemented |
 | Defensive control validators | Not implemented |
