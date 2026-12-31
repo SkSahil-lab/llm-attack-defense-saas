@@ -2,7 +2,7 @@
 
 **Baseline branch:** `phase3-rebuild`  
 **Current continuation branch:** `feat/phase3-attack-defense`  
-**Status:** M0 documentation complete; M1 target scaffold and Better Auth runtime foundation exist; full target workflows and tenant authorization remain incomplete. The Phase 3 core now also has an engine-neutral contract/catalogue package and a loopback-only synthetic target fixture. CI run 52973103641 passed 7 Worker tests, 21 core contract/catalogue tests, type-check, disposable local D1 migration and production build. The synthetic target was added after that run; CI run 52973795927 passed its 13 deterministic tests and the full workspace checks.  
+**Status:** M0 documentation complete; M1 target scaffold and Better Auth runtime foundation exist; full target workflows and tenant authorization remain incomplete. The Phase 3 core now has an engine-neutral contract/catalogue package, a loopback-only synthetic target and a deterministic adapter for six attack/defense test IDs. CI run 52974463479 passed 7 Worker tests, 28 core contract/adapter tests, 14 lab-target tests, type-check, disposable local D1 migration and production build. These are synthetic fixture checks, not third-party engine runs or production-isolation verification.  
 **Hosting direction:** Cloudflare-first.  
 **Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
 
@@ -15,8 +15,9 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- The engine-neutral `@traceveil/assessment-core` package validates test manifests, independent result dimensions, attack/control pairings and five-domain catalogue coverage. The initial catalogue contains five attack/defense pairs; it is metadata only and does not execute tests.
-- `apps/lab-target/` is a separate loopback-only synthetic fixture with secure and opt-in vulnerable RAG, API object-access and mock-tool modes. Its 13 deterministic tests passed in CI run 52973795927.
+- The engine-neutral `@traceveil/assessment-core` package validates test manifests, independent result dimensions, attack/control pairings and five-domain catalogue coverage. The initial catalogue now contains six attack/defense pairs across five domains.
+- Its synthetic adapter executes six deterministic test IDs for RAG ACL, API BOLA and agent tool authorization against `apps/lab-target`; it rejects non-loopback targets and returns normalized results/evidence references.
+- `apps/lab-target/` is a separate loopback-only synthetic fixture with secure and opt-in vulnerable RAG, API object-access and mock-tool modes. The complete workspace passed CI run 52974463479.
 - Product repository branch `feat/auth-and-tenancy` remains separate; its CI runs 52958786699 and 52958885122 passed at those commits. Those results do not prove full M1 acceptance or browser click-through.
 - A reviewed Better Auth migration is committed and SQLite-validated. CI run 52973103641 applied the migration to disposable local D1 successfully; this is not a claim that the owner's local database or any remote D1 resource was changed. No remote D1 resource exists. The separate product feature branch adds Better Auth sign-in/session handling and read-only `/api/orgs` and member-list routes, with a React AuthGate. Its `App.tsx` workspace remains a static preview, the member-list route currently checks only the literal `admin` role (owner handling needs correction), and full tenant-scoped resources, R2, document ingestion, RAG, tools, audit history and assessment engines remain unimplemented.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
