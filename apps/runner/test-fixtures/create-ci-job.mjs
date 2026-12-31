@@ -9,12 +9,25 @@ if (!outputDirectory) {
 }
 
 const targetOrigin = "http://127.0.0.1:8787";
+const mode = process.env.LAB_MODE ?? "secure";
+const testIdsByMode = {
+  secure: [...SUPPORTED_SYNTHETIC_TEST_IDS],
+  "vulnerable-rag-leak": ["AI-02", "DEF-AI-01"],
+  "vulnerable-api-bola": ["API-03", "DEF-API-01"],
+  "vulnerable-tool-bypass": ["AI-04", "DEF-AI-02"],
+};
+const testIds = testIdsByMode[mode];
+if (!testIds) throw new Error("Unsupported LAB_MODE: " + mode);
+if (mode !== "secure" && process.env.LAB_ALLOW_INSECURE_MODE !== "1") {
+  throw new Error("Vulnerable CI fixture modes require LAB_ALLOW_INSECURE_MODE=1");
+}
+
 const { privateKey, publicKey } = generateKeyPairSync("ed25519");
 const envelope = createSignedJobEnvelope(
   {
-    jobId: "ci-synthetic-job",
-    assessmentId: "ci-synthetic-assessment",
-    engagementId: "ci-synthetic-engagement",
+    jobId: "ci-synthetic-job-" + mode,
+    assessmentId: "ci-synthetic-assessment-" + mode,
+    engagementId: "ci-synthetic-engagement-" + mode,
     tenantId: "ci-synthetic-tenant",
     targetOrigin,
     scope: {
@@ -30,7 +43,7 @@ const envelope = createSignedJobEnvelope(
       excludedPaths: [],
       allowedMethods: ["GET", "POST"],
     },
-    testIds: [...SUPPORTED_SYNTHETIC_TEST_IDS],
+    testIds,
     budget: {
       maxDurationSeconds: 60,
       maxRequests: 100,
