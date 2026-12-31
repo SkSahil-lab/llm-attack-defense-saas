@@ -15,16 +15,19 @@ A static prototype, mock API, local-only browser storage or hard-coded dashboard
 M1 is the assessment target, not the TRACEVEIL security platform itself.
 
 - M1 target app: organization workspace, team, documents, AI assistant, controlled tool and activity.
-- TRACEVEIL M2 portal: customer organizations, projects, targets, authorized assessment workflows, findings and reports.
+- Synthetic lab fixture: a separate loopback-only, in-memory target used for deterministic attack/defense integration tests before the full M1 target is complete. It is not deployable and is not the TRACEVEIL SaaS.
+- TRACEVEIL SaaS: customer organizations, projects, targets, authorized assessment workflows, findings and reports, productized only after the Phase 3 assessment core passes its controlled-target gates.
 - The two applications must have separate identity/configuration boundaries. Do not reuse M1 customer sessions as TRACEVEIL platform sessions.
 
 ## 3. Proposed runtime layout
 
 ```text
 apps/
-  web/                 React + TypeScript + Vite frontend
+  web/                 React + TypeScript + Vite two-tenant assessment target
   web/worker/          Cloudflare Worker API (actual scaffold path)
+  lab-target/          Loopback-only synthetic target with secure/vulnerable fixtures
 packages/
+  assessment-core/     Engine-neutral test, pairing and result contracts
   contracts/           Shared request/response schemas and types
   ui/                  Reusable accessible UI components
   config/              Shared lint/type/test configuration
@@ -38,6 +41,10 @@ docs/
 ```
 
 Use the Cloudflare Vite plugin with React + Vite for the full-stack Worker/static-assets integration. Follow current Cloudflare guidance and verify generated configuration against the installed plugin version. Exact workspace tooling is pinned during implementation.
+
+### Synthetic lab fixture boundary
+
+The separate `apps/lab-target` workspace provides deterministic synthetic Alpha/Beta documents, records and mock tool actions. It supports a minimal non-streaming OpenAI-compatible `/v1/chat/completions` endpoint plus explicit RAG, record and tool test routes. It binds only to `127.0.0.1`, uses in-memory fixtures, makes no model or external network calls, and requires an explicit opt-in for vulnerable modes. It is a test fixture for the assessment core, not a replacement for the full M1 Worker application.
 
 ## 4. Cloudflare service responsibilities
 
