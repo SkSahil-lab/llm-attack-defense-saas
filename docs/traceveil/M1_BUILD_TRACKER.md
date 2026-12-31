@@ -2,7 +2,7 @@
 
 **Baseline branch:** `phase3-rebuild`  
 **Current continuation branch:** `feat/phase3-attack-defense`  
-**Status:** M0 documentation complete; M1 target scaffold and Better Auth runtime foundation exist; full target workflows and tenant authorization remain incomplete. The Phase 3 core now has an engine-neutral contract/catalogue package, a loopback-only synthetic target and a deterministic adapter for six attack/defense test IDs. CI run 52974463479 passed 7 Worker tests, 28 core contract/adapter tests, 14 lab-target tests, type-check, disposable local D1 migration and production build. These are synthetic fixture checks, not third-party engine runs or production-isolation verification.  
+**Status:** M0 documentation complete; M1 target scaffold and Better Auth runtime foundation exist; full target workflows and tenant authorization remain incomplete. The Phase 3 core now has an engine-neutral contract/catalogue package, a loopback-only synthetic target and a deterministic adapter for six attack/defense test IDs. CI run 52974892706 passed 7 Worker tests, 29 core contract/adapter tests, 14 lab-target tests, type-check, disposable local D1 migration and production build. These are synthetic fixture checks, not third-party engine runs or production-isolation verification.  
 **Hosting direction:** Cloudflare-first.  
 **Rule:** Do not create billable Cloudflare resources, deploy publicly, or enable paid services without explicit owner approval.
 
