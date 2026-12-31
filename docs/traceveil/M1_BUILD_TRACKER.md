@@ -12,8 +12,8 @@ This tracker is the execution record for M1. Update each item only after the rel
 - Product, architecture, governance, UI/UX and security-test documentation are present under `docs/traceveil/`.
 - The repository still contains the earlier Phase 3 learning/stage material.
 - M1 web application shell, Worker health endpoint and guarded Better Auth handler are present under `apps/web/`; current screens are explicitly non-persistent previews.
-- Four deterministic Worker tests cover health, unknown routes, method handling and fail-closed auth configuration. CI runs 52905219990, 52908601540 and 52909216593 are recorded for the Phase 3 rebuild branch. These runs verify the foundation/schema-generation pipeline only; they do not prove that a separate product-repository feature branch passed CI or that the full customer workflow is complete.
-- A reviewed Better Auth migration is committed and SQLite-validated. A local-only D1 binding is declared in `apps/web/wrangler.jsonc`; successful application to that Worker-bound local D1 instance still requires recorded verification. No remote D1 resource exists. Working sign-in/session lifecycle, tenant authorization, R2 bucket configuration, document ingestion, model integration and the automated M1 security test suite remain unimplemented.
+- The Phase 3 rebuild branch has four deterministic Worker foundation tests and recorded CI runs 52905219990, 52908601540 and 52909216593. Separately, product repository branch `feat/auth-and-tenancy` declares 11 tests across auth and tenant test files. Its CI workflow trigger was corrected to run on feature-branch pushes; runs 52958786699 and 52958885122 passed dependency installation, type-check, tests and build. These results validate the branch at those commits only; they do not prove full M1 acceptance or browser click-through.
+- A reviewed Better Auth migration is committed and SQLite-validated on the Phase 3 rebuild branch. A local-only D1 binding is declared; successful application to the Worker-bound local D1 instance still requires recorded verification. No remote D1 resource exists. The separate product feature branch adds Better Auth sign-in/session handling and read-only `/api/orgs` and member-list routes, with a React AuthGate. Its `App.tsx` workspace remains a static preview, the member-list route currently checks only the literal `admin` role (owner handling needs correction), and full tenant-scoped resources, R2, document ingestion, RAG, tools, audit history and assessment engines remain unimplemented.
 - The Cloudflare account exists according to the project owner, originally created during VaultGate work. Its current resources, plan, account ID and permissions have not been inspected from this project.
 
 ## M0 — Documentation baseline
@@ -145,6 +145,24 @@ For local development, the owner may later need to run the Cloudflare CLI login 
 | 2026-12-31 | After committing the reviewed SQL migration and Drizzle journal, follow-up CI run 52909216593 (run #35) passed all 11 steps, including schema generation, migration generation, artifact upload, type-check, unit tests and production build. | [run #35](https://github.com/SkSahil-lab/llm-attack-defense-saas/actions/runs/52909216593); migration file verified on `phase3-rebuild`. |
 
 
+
+## Parallel product-repository M1 candidate — status snapshot
+
+**Source of truth for product code:** `SkSahil-lab/traceveil`, branch `feat/auth-and-tenancy`. This branch is six commits ahead of `main` and is not merged.
+
+- [x] Better Auth 1.7.32 sign-in/sign-out API and React AuthGate scaffold added.
+- [x] Public sign-up disabled; session is resolved server-side.
+- [x] Read-only `/api/orgs` and organization member-list endpoints added.
+- [x] Initial auth/tenant tests declared (11 tests across three files).
+- [x] Feature-branch CI trigger corrected; runs 52958786699 and 52958885122 passed `npm ci`, typecheck, tests and build.
+- [x] README now documents the true implementation status and Windows PowerShell local browser setup.
+- [ ] Fix owner/admin/member authorization semantics. The current member-list route allows only literal `admin`; Better Auth has a distinct `owner` role.
+- [ ] Replace the static Alpha/Beta switcher and preview identity in `App.tsx` with the authenticated user's server-returned organization and role.
+- [ ] Add owner, forged identity/role, multiple-membership and no-side-effect authorization tests.
+- [ ] Verify local Worker-bound D1 migrations and perform browser click-through.
+- [ ] Implement persistent workspace records, documents, RAG, controlled tools and audit history.
+
+**Hands-on status:** A local browser preview and sign-in experiment are now possible from this product branch after local D1 setup. It is not yet a complete interactive SaaS workspace. No Cloudflare remote resource or public deployment has been created.
 
 ## TRACEVEIL product scope — five-domain full-stack assessment
 
