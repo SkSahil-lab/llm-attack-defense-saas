@@ -8,7 +8,18 @@
 
 TRACEVEIL is an AI application security SaaS product. It helps organizations assess authorized AI applications, understand weaknesses, validate defenses, track remediation and — in a later workstream — apply runtime safeguards.
 
-TRACEVEIL is the product name. Phase 3 is the development workstream used to build it. They are not separate products.
+TRACEVEIL is the product name. Phase 3 is the development workstream that rebuilds and validates the integrated attack-and-defense assessment core first. The customer-facing SaaS productization follows in the separate TRACEVEIL application repository. These are two ordered engineering layers of the same product, not separate commercial products.
+
+## Build sequence
+
+The approved delivery sequence is:
+
+1. Rebuild the assessment core: controlled target, five-domain attack test packs, defensive-control validation, isolated execution, evidence normalization, correlation and retesting.
+2. Validate the core against controlled synthetic targets with repeatable attack and defense results.
+3. Productize the validated core in the separate TRACEVEIL SaaS application: customer organizations, projects, authorization/scope, job orchestration, findings, evidence, remediation and reports.
+4. Assess TRACEVEIL itself before production readiness.
+
+The existing SaaS repository scaffold is preserved as an early foundation. Its existence does not move SaaS productization ahead of the Phase 3 attack-and-defense core or prove that the product is complete.
 
 ## Customer outcomes
 
