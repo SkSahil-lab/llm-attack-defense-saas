@@ -2,7 +2,7 @@ name: TRACEVEIL foundation checks
 
 on:
   push:
-    branches: [phase3-rebuild]
+    branches: [phase3-rebuild, feat/phase3-attack-defense]
     paths:
       - "apps/web/**"
       - "packages/**"
@@ -10,7 +10,7 @@ on:
       - "package-lock.json"
       - ".github/workflows/traceveil-ci.yml"
   pull_request:
-    branches: [phase3-rebuild]
+    branches: [phase3-rebuild, feat/phase3-attack-defense]
     paths:
       - "apps/web/**"
       - "packages/**"
