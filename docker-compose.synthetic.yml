@@ -1,0 +1,59 @@
+services:
+  lab-target:
+    build:
+      context: .
+      dockerfile: apps/lab-target/Dockerfile
+    environment:
+      LAB_MODE: secure
+      LAB_PORT: "8787"
+    networks:
+      - assessment-internal
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    mem_limit: 128m
+    cpus: 0.5
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  runner:
+    build:
+      context: .
+      dockerfile: apps/runner/Dockerfile
+    depends_on:
+      lab-target:
+        condition: service_healthy
+    network_mode: "service:lab-target"
+    environment:
+      TRACEVEIL_JOB_FILE: /run/traceveil/job-envelope.json
+      TRACEVEIL_PUBLIC_KEY_FILE: /run/traceveil/job-public.pem
+    volumes:
+      - \${TRACEVEIL_JOB_DIR:-./.local-runner}:/run/traceveil:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 32
+    mem_limit: 256m
+    cpus: 0.5
+    restart: "no"
+
+networks:
+  assessment-internal:
+    internal: true
