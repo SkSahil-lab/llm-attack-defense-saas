@@ -36,6 +36,16 @@ test("rejects a catalogue missing a defense-control test for a domain", () => {
   assert.ok(result.errors.includes("domain cloud_infrastructure has no defense_control test"));
 });
 
+test("rejects an attack test with no explicit pairing status", () => {
+  const catalogue = {
+    ...INITIAL_TEST_CATALOGUE,
+    pairings: INITIAL_TEST_CATALOGUE.pairings.filter((item) => item.attackTestId !== "AI-02"),
+  };
+  const result = validateCatalogue(catalogue);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes("attack test lacks an explicit pairing relation: AI-02"));
+});
+
 test("rejects a pairing that references an unknown control test", () => {
   const catalogue = {
     ...INITIAL_TEST_CATALOGUE,
