@@ -2,7 +2,7 @@
 
 **Status:** Approved delivery direction. Dates are intentionally not committed.
 
-**Implementation snapshot (2026-12-31):** M0 documentation baseline complete; M1 and M2 partially implemented; M3 isolated runner not implemented; M4/M5 have only deterministic synthetic attack/defense execution for three AI/API scenarios; M6 correlation/remediation and M7 SaaS productization are not implemented.
+**Implementation snapshot (2026-12-31):** M0 documentation baseline complete; M1 and M2 partially implemented; M3 signed job-envelope protocol partially implemented but isolated runner not implemented; M4/M5 have only deterministic synthetic attack/defense execution for three AI/API scenarios; M6 correlation/remediation and M7 SaaS productization are not implemented.
 **Hosting direction:** Cloudflare-first for the web application and suitable control-plane services; isolated assessment execution is a separate workload.
 
 ## M0 — Product definition, architecture and governance
@@ -45,13 +45,13 @@ Define the engine-neutral contracts before implementing individual scanners.
 - Common result schema, provenance, evidence references, severity/confidence and limitation fields.
 - Deterministic fixtures and contract tests for every result type.
 
-**Status: Partial.** Engine-neutral manifest/result/pairing validators and an initial six-pair catalogue across five domains are implemented. CI run 52974892706 passed 29 assessment-core tests, including the loopback synthetic adapter. The catalogue is still an initial subset, not comprehensive coverage.
+**Status: Partial.** Engine-neutral manifest/result/pairing validators and an initial six-pair catalogue across five domains are implemented. CI run 52975328742 passed 41 assessment-core tests, including the loopback synthetic adapter and signed job-envelope protocol. The catalogue is still an initial subset, not comprehensive coverage.
 
 Acceptance: attack and defense test manifests can be validated and normalized without any engine dependency; coverage denominators remain separate; unpaired defensive gaps are visible.
 
 ## M3 — Isolated assessment runner and evidence boundary
 
-**Status: Not implemented.** The current synthetic adapter is an in-process, loopback-only test harness; it is not an isolated runner and must not be used for customer assessments.
+**Status: Partial.** An Ed25519-signed job-envelope validator now checks canonical signatures, scope hashes, positive target/test allowlists, expiry, replay nonces and zero-spend defaults (12 protocol tests passed in CI run 52975328742). The in-memory nonce store is test-only. The current synthetic adapter remains an in-process, loopback-only test harness; no isolated runner exists and neither component may be used for customer assessments.
 
 Build the security-critical execution boundary before running engines or enabling customer assessments.
 
