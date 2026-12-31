@@ -30,7 +30,7 @@ Build a realistic, deliberately bounded AI application that serves as the repeat
 - Both secure and intentionally vulnerable configurations, selectable only in the isolated test environment.
 - A first loopback-only synthetic fixture in `apps/lab-target` provides deterministic RAG, API object-access and mock-tool secure/vulnerable cases; the full two-tenant app under `apps/web` remains incomplete.
 
-Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls. The synthetic fixture's CI verification is still pending.
+Acceptance: tests can deterministically demonstrate tenant isolation, role enforcement, retrieval boundaries and tool authorization; no real customer data, external side effects or paid inference are required. The local preview is not accepted as proof of these controls. The synthetic fixture passed 13 deterministic tests in CI run 52973795927; the full two-tenant target app remains incomplete.
 
 ## M2 — Unified attack-and-defense test model
 
