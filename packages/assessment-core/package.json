@@ -19,6 +19,10 @@
     "./job-envelope": {
       "types": "./src/job-envelope.d.ts",
       "import": "./src/job-envelope.mjs"
+    },
+    "./synthetic-job-runner": {
+      "types": "./src/synthetic-job-runner.d.ts",
+      "import": "./src/synthetic-job-runner.mjs"
     }
   },
   "scripts": {
