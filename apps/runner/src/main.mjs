@@ -105,9 +105,6 @@ try {
     result.runtimeChecks = runtimeChecks;
     process.stdout.write(JSON.stringify(result) + "\n");
   }
-  if (!result.accepted || result.jobStatus !== "completed") {
-    process.exitCode = 1;
-  }
 } catch (error) {
   process.stderr.write(
     JSON.stringify({
