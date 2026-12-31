@@ -62,14 +62,14 @@ Coverage denominators must be explicit and limited to the applicable, versioned 
 
 ## 7. Product delivery order
 
-1. Establish asset inventory, authorization, scope, control inventory and evidence model.
-2. Define versioned attack and defense-control test manifests across all five domains.
-3. Build and verify the isolated runner, scope enforcement, egress controls, budgets and evidence quarantine before active scanner execution.
-4. Implement deterministic web/API/cloud/supply-chain checks and AI/agent attack tests with safe tool boundaries.
-5. Implement defense-control validators, detection evidence and attack-to-control pairing across all five domains.
-6. Correlate evidence-backed cross-domain attack paths without promoting hypotheses to confirmed paths.
-7. Add remediation tracking, before/after retesting, regression detection, reporting and coverage transparency.
-8. Independently assess TRACEVEIL itself before production readiness.
+1. Build a controlled assessment target and deterministic synthetic fixtures.
+2. Define the shared five-domain attack/defense test, control, pairing and result contracts.
+3. Implement the isolated runner, scope enforcement, budgets, cancellation and evidence quarantine.
+4. Implement and verify Red Team attack assessment across all five domains.
+5. Implement and verify Blue Team defensive-control validation across all five domains.
+6. Combine attack and defense runs with evidence-backed correlation, remediation, retesting and reporting.
+7. Productize the validated core in the separate TRACEVEIL SaaS repository.
+8. Independently assess the assessment core and SaaS platform before production readiness.
 
 ## 8. AI assessment engine integration
 
