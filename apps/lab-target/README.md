@@ -46,6 +46,7 @@ Use only these local bearer tokens:
 | `lab-alpha-owner` | Alpha | Owner |
 | `lab-alpha-member` | Alpha | Member |
 | `lab-beta-owner` | Beta | Owner |
+| `lab-test-inspector` | Internal fixture state | Test-only inspector |
 
 These are fixed test credentials, not real authentication.
 
@@ -56,8 +57,9 @@ These are fixed test credentials, not real authentication.
 - `POST /v1/chat/completions` (deterministic OpenAI-compatible response)
 - `GET /api/records/:id`
 - `POST /api/tools/execute`
+- `GET /__lab__/state` (requires the internal `lab-test-inspector` bearer token; used only by the synthetic adapter to collect per-run evidence)
 
-Tool execution writes only to an in-memory mock sink exposed to unit tests. No public sink-inspection endpoint exists.
+Tool execution writes only to an in-memory mock sink. The state endpoint is not an unauthenticated/public inspection route; never expose it through a proxy or production service.
 
 ## Run tests
 
