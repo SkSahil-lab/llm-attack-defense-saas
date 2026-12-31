@@ -35,13 +35,16 @@ Primary workspace navigation:
 
 Organization switcher and user menu remain consistently accessible. On mobile, use a compact navigation pattern that preserves access to the same capabilities.
 
-### TRACEVEIL portal (M2+)
+### TRACEVEIL portal (SaaS productization after Phase 3 core validation)
 Primary navigation:
 - Overview
 - Projects
 - Targets
 - Assessments
+- Control Validation
+- Attack Paths
 - Findings
+- Remediation & Retests
 - Reports
 - Team & Access
 - Usage & Settings
@@ -65,11 +68,13 @@ A project context header should make the active organization/project/target obvi
 1. **Overview:** active projects, assessment status, unresolved findings and usage budget; no fabricated security score.
 2. **Projects and targets:** clear ownership, environment, target type, scope and authorization status.
 3. **Assessment setup:** guided scope selection, allowed tests, exclusions, rate limits, time window and explicit approval.
-4. **Assessment detail:** lifecycle timeline, current phase, resource usage, cancellation and evidence links.
-5. **Findings:** severity, confidence, affected asset, reproducible evidence, impact, limitations, remediation and retest status.
-6. **Reports:** transparent coverage, test versions, limitations and export controls.
-7. **Team & access:** least-privilege roles and organization membership.
-8. **Usage & settings:** quotas, thresholds, audit log, retention and deletion controls.
+4. **Assessment detail:** lifecycle timeline with distinct attack, defense and detection results; current phase, resource usage, cancellation and evidence links.
+5. **Control validation:** named controls, expected policy, evidence source, effective/ineffective/not-verified state and linked attack tests.
+6. **Attack paths:** source findings, prerequisites, confidence, evidence provenance and confirmed-versus-hypothesized status.
+7. **Findings and remediation:** severity, confidence, affected asset, reproducible evidence, impact, limitations, remediation owner and retest status.
+8. **Reports:** separate attack, defense-control and detection coverage; test versions, limitations and export controls.
+9. **Team & access:** least-privilege roles and organization membership.
+10. **Usage & settings:** quotas, thresholds, audit log, retention and deletion controls.
 
 ## 5. Interaction and state requirements
 
