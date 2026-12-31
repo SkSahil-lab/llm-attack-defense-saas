@@ -134,6 +134,10 @@ export async function executeSignedSyntheticJob(envelope, publicKey, options = {
       });
       results.push(execution.result);
       evidence.push(...execution.evidence);
+      if (Date.now() - startedAtMs > job.budget.maxDurationSeconds * 1000) {
+        executionError = "Signed job duration budget exhausted";
+        break;
+      }
     } catch (error) {
       executionError = error instanceof Error ? error.message : "Synthetic job execution failed";
       break;
