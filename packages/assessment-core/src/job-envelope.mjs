@@ -32,8 +32,6 @@ function isStringArray(value, minimum = 0) {
     value.every(isNonEmptyString);
 }
 
-const DEFAULT_NONCE_STORE = new MemoryNonceStore();
-
 function canonicalValue(value, seen) {
   if (
     value === null ||
@@ -107,6 +105,8 @@ export class MemoryNonceStore {
     return removed;
   }
 }
+
+const DEFAULT_NONCE_STORE = new MemoryNonceStore();
 
 function validOrigin(origin) {
   if (!isNonEmptyString(origin)) return false;
